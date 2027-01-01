@@ -344,7 +344,7 @@
  {
   "id": "d-motor-paderbornbeari",
   "name": "Paderborn bearing data",
-  "url": "https://mb.uni-paderborn.de/kat/forschung/kat-datacenter/bearing-datacenter",
+  "url": "https://mb.uni-paderborn.de/en/kat/research/bearing-datacenter/data-sets-and-download",
   "what": "Motor current and vibration for real and artificial bearing damage",
   "rate": "64 kHz",
   "access": "CC BY-NC",
@@ -362,7 +362,7 @@
  {
   "id": "d-machine-nasaprognostic",
   "name": "NASA prognostics repository",
-  "url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/",
+  "url": "https://data.phmsociety.org/nasa/",
   "what": "Engines (C-MAPSS), bearings run to failure, milling and more",
   "rate": "various",
   "access": "Open",
@@ -387,12 +387,12 @@
   "field": "wind"
  },
  {
-  "id": "d-wind-lahautebornewi",
-  "name": "La Haute Borne wind farm",
-  "url": "https://opendata-renewables.engie.com/",
-  "what": "Control system data of turbines in France",
+  "id": "d-wind-hilloftowie",
+  "name": "Hill of Towie wind farm",
+  "url": "https://zenodo.org/records/14870023",
+  "what": "Control system data and alarm logs of 21 turbines in Scotland, 2016 to 2024",
   "rate": "10 minutes",
-  "access": "Open",
+  "access": "CC BY 4.0",
   "field": "wind"
  },
  {
