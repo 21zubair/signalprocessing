@@ -1,0 +1,182 @@
+[
+ {
+  "id": "mitdb",
+  "name": "MIT-BIH Arrhythmia Database",
+  "url": "https://physionet.org/content/mitdb/1.0.0/",
+  "what": "48 half-hour ECG recordings with two channels from 47 people, about 110,000 beats labelled by cardiologists",
+  "rate": "360 Hz",
+  "access": "Open, ODC-BY",
+  "field": "ecg"
+ },
+ {
+  "id": "eegmmidb",
+  "name": "EEG Motor Movement/Imagery",
+  "url": "https://physionet.org/content/eegmmidb/1.0.0/",
+  "what": "64-channel EEG while people move or imagine moving fists and feet, with rest recordings",
+  "rate": "160 Hz",
+  "access": "Open",
+  "field": "eeg"
+ },
+ {
+  "id": "ninapro",
+  "name": "Ninapro",
+  "url": "https://ninapro.hevs.ch",
+  "what": "Ten datasets of muscle signals during hand movements, from people with and without amputation",
+  "rate": "depends on the dataset",
+  "access": "Free for research, cite the papers",
+  "field": "emg"
+ },
+ {
+  "id": "har",
+  "name": "Smartphone activities and postural transitions",
+  "url": "https://archive.ics.uci.edu/dataset/341",
+  "what": "Acceleration and rotation from a phone at the waist of 30 people who walk, climb, sit, stand and lie; raw signals included",
+  "rate": "50 Hz",
+  "access": "Open, give credit",
+  "field": "imu"
+ },
+ {
+  "id": "librispeech",
+  "name": "LibriSpeech",
+  "url": "https://openslr.org/12",
+  "what": "About 1,000 hours of read English from audiobooks, with text",
+  "rate": "16 kHz",
+  "access": "CC BY 4.0",
+  "field": "speech"
+ },
+ {
+  "id": "watkins",
+  "name": "Watkins Marine Mammal Sounds",
+  "url": "https://cis.whoi.edu/science/B/whalesounds/about.cfm",
+  "what": "About 2,000 recordings and 15,000 clips of more than 60 species of whales, dolphins and seals",
+  "rate": "varies",
+  "access": "Free for personal and academic use",
+  "field": "sonar"
+ },
+ {
+  "id": "cwru",
+  "name": "CWRU Bearing Data Center",
+  "url": "https://engineering.case.edu/bearingdatacenter/download-data-file",
+  "what": "Motor bearings, healthy and with seeded damage, at several loads",
+  "rate": "12 and 48 kHz",
+  "access": "Free download",
+  "field": "machine"
+ },
+ {
+  "id": "stead",
+  "name": "STEAD",
+  "url": "https://github.com/smousavi05/stead",
+  "what": "About 1.2 million one-minute seismograms with three components, labelled as local earthquake or noise",
+  "rate": "100 Hz",
+  "access": "Free, cite the paper",
+  "field": "seis"
+ },
+ {
+  "id": "gwosc",
+  "name": "Gravitational Wave Open Science Center",
+  "url": "https://gwosc.org/data",
+  "what": "Strain data of LIGO, Virgo and KAGRA, in files of 4,096 s and as short cuts around each event",
+  "rate": "16,384 and 4,096 Hz",
+  "access": "CC BY 4.0",
+  "field": "gw"
+ },
+ {
+  "id": "mast",
+  "name": "MAST: Kepler and TESS",
+  "url": "https://archive.stsci.edu",
+  "what": "Brightness of stars over months and years, with known planets to test on",
+  "rate": "every 1 to 30 minutes for Kepler",
+  "access": "Free",
+  "field": "exo"
+ },
+ {
+  "id": "coops",
+  "name": "NOAA Tides and Currents",
+  "url": "https://tidesandcurrents.noaa.gov/api/",
+  "what": "Water levels from tide gauges in the United States through a web interface, as CSV or JSON",
+  "rate": "1 minute, 6 minutes, hourly",
+  "access": "Free",
+  "field": "tide"
+ },
+ {
+  "id": "gml",
+  "name": "Carbon dioxide at Mauna Loa",
+  "url": "https://gml.noaa.gov/ccgg/trends/data.html",
+  "what": "Monthly values since 1958, and weekly and daily ones, as text or CSV",
+  "rate": "monthly to daily",
+  "access": "Free",
+  "field": "climate"
+ },
+ {
+  "id": "radioml",
+  "name": "RadioML 2018.01A",
+  "url": "https://deepsig.squarespace.com/datasets-old",
+  "what": "Over 2.5 million short radio signals with 24 kinds of modulation at 26 noise levels",
+  "rate": "1,024 I/Q samples each",
+  "access": "CC BY-NC-SA 4.0",
+  "field": "comms"
+ },
+ {
+  "id": "fastmri",
+  "name": "fastMRI",
+  "url": "https://fastmri.med.nyu.edu/",
+  "what": "Raw scanner data (k-space) and images of knees, brains, prostates and breasts",
+  "rate": "k-space",
+  "access": "Apply and sign an agreement",
+  "field": "mri"
+ },
+ {
+  "id": "lodopab",
+  "name": "LoDoPaB-CT",
+  "url": "https://zenodo.org/records/3384092",
+  "what": "Over 40,000 chest slices from about 800 patients with simulated low-dose projections",
+  "rate": "1,000 projections simulated per slice",
+  "access": "Open, 55 GB",
+  "field": "ct"
+ },
+ {
+  "id": "bidmc",
+  "name": "BIDMC PPG and Respiration",
+  "url": "https://physionet.org/content/bidmc/1.0.0/",
+  "what": "53 recordings of 8 minutes with pulse, breathing and ECG",
+  "rate": "125 Hz",
+  "access": "Open, ODC-BY",
+  "field": "ppg"
+ },
+ {
+  "id": "dandi",
+  "name": "DANDI Archive",
+  "url": "https://dandiarchive.org/",
+  "what": "Neurophysiology shared by many laboratories, including spikes from microelectrodes",
+  "rate": "depends on the dataset",
+  "access": "Open",
+  "field": "spike"
+ },
+ {
+  "id": "maestro",
+  "name": "MAESTRO",
+  "url": "https://magenta.tensorflow.org/datasets/maestro",
+  "what": "About 200 hours of piano playing, with every key press recorded beside the sound",
+  "rate": "44.1 to 48 kHz",
+  "access": "CC BY-NC-SA 4.0",
+  "field": "music"
+ },
+ {
+  "id": "ncbi",
+  "name": "GenBank",
+  "url": "https://www.ncbi.nlm.nih.gov/genbank/",
+  "what": "Annotated collection of all public DNA sequences",
+  "rate": "one letter per base",
+  "access": "Free",
+  "field": "dna"
+ },
+ {
+  "id": "copernicus",
+  "name": "Copernicus Data Space",
+  "url": "https://dataspace.copernicus.eu/",
+  "what": "Images and radar of land, sea and air from the Sentinel satellites",
+  "rate": "depends on the satellite",
+  "access": "Free",
+  "field": "image"
+ }
+]

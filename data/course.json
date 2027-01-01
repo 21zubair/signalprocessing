@@ -1,0 +1,82 @@
+[
+ {
+  "id": "signal",
+  "title": "What a signal is",
+  "lead": "A quantity that changes, and carries something we want to know."
+ },
+ {
+  "id": "sampling",
+  "title": "Sampling",
+  "lead": "How often to look, and what goes wrong if you look too rarely."
+ },
+ {
+  "id": "quantization",
+  "title": "Quantization",
+  "lead": "Every converter rounds. The question is how much you notice."
+ },
+ {
+  "id": "systems",
+  "title": "Systems and convolution",
+  "lead": "One response to one click tells you everything about a linear system."
+ },
+ {
+  "id": "fourier",
+  "title": "The Fourier transform",
+  "lead": "Any signal as a sum of sines, and how to read the result."
+ },
+ {
+  "id": "windows",
+  "title": "Leakage and windows",
+  "lead": "Cutting a piece out of a signal changes its spectrum."
+ },
+ {
+  "id": "filters",
+  "title": "Filters",
+  "lead": "Keep one band, remove another, and know what it costs."
+ },
+ {
+  "id": "noise",
+  "title": "Noise, averaging and correlation",
+  "lead": "How to find what you cannot see."
+ },
+ {
+  "id": "psd",
+  "title": "Power spectra you can trust",
+  "lead": "One FFT of noise is noise. Average first."
+ },
+ {
+  "id": "timefreq",
+  "title": "Time and frequency together",
+  "lead": "Which note was played, and when."
+ },
+ {
+  "id": "wavelets",
+  "title": "Wavelets",
+  "lead": "Short windows for high notes, long windows for low notes."
+ },
+ {
+  "id": "envelope",
+  "title": "Envelope and demodulation",
+  "lead": "The message is often in how a fast wave swells and fades."
+ },
+ {
+  "id": "kalman",
+  "title": "Tracking with a model",
+  "lead": "Combine what you expect with what you measure."
+ },
+ {
+  "id": "images",
+  "title": "Signals in two dimensions",
+  "lead": "An image is a signal with two axes."
+ },
+ {
+  "id": "features",
+  "title": "Feature engineering",
+  "lead": "From thousands of samples to a few numbers that matter."
+ },
+ {
+  "id": "decision",
+  "title": "From features to a decision",
+  "lead": "A model is only as good as the test you put it through."
+ }
+]

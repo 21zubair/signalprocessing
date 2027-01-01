@@ -1,0 +1,3 @@
+RMS           healthy  1.01   faulty  1.25   change +23 %
+crest factor  healthy  4.70   faulty  7.44   change +58 %
+kurtosis      healthy  3.04   faulty  9.74   change +220 %

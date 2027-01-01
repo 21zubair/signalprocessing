@@ -1,0 +1,2 @@
+error of the sensor: 2.05 m
+error of the filter: 0.68 m

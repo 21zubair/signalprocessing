@@ -1,0 +1,3 @@
+boxcar    at 140 Hz:  -43.1 dB, beside it at 146 Hz:  -44.5 dB
+hann      at 140 Hz:  -60.0 dB, beside it at 146 Hz: -109.5 dB
+blackman  at 140 Hz:  -60.0 dB, beside it at 146 Hz: -116.9 dB

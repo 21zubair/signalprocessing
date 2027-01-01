@@ -1,0 +1,7 @@
+200 Hz: [ 1.     0.309 -0.809 -0.809  0.309  1.     0.309 -0.809]
+1200 Hz: [ 1.     0.309 -0.809 -0.809  0.309  1.     0.309 -0.809]
+2200 Hz: [ 1.     0.309 -0.809 -0.809  0.309  1.     0.309 -0.809]
+200 Hz sampled at 1000 Hz is seen at 200 Hz
+800 Hz sampled at 1000 Hz is seen at 200 Hz
+1200 Hz sampled at 1000 Hz is seen at 200 Hz
+1900 Hz sampled at 1000 Hz is seen at 100 Hz

@@ -1,0 +1,2 @@
+stripes repeat every 8.0 pixels
+error before: 0.284  after: 0.02

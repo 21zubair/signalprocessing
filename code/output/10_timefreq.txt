@@ -1,0 +1,3 @@
+at 0.51 s: seen 457 Hz, true 456 Hz
+at 0.99 s: seen 695 Hz, true 696 Hz
+at 1.50 s: seen 953 Hz, true 952 Hz

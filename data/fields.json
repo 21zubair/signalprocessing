@@ -1,0 +1,771 @@
+[
+ {
+  "id": "climate",
+  "name": "Climate records",
+  "group": "Earth and sky",
+  "lo": 1e-09,
+  "hi": 1e-06,
+  "q": "How fast does it change, once the seasons are taken out?",
+  "about": "Gas concentration, temperature and sea level are sampled for decades. The yearly cycle is often larger than the change of a single year, so trend and season must be separated before either can be read.",
+  "sensor": "Gas analysers, buoys, satellites",
+  "rate": "monthly to hourly",
+  "steps": [
+   "Check for gaps and for changes of instrument",
+   "Fit trend and seasonal harmonics together",
+   "Look at what is left: is it noise or structure?",
+   "Give the trend with an error that allows for correlated noise"
+  ],
+  "methods": [
+   "lsq",
+   "stl",
+   "acf"
+  ],
+  "trap": "Neighbouring months are not independent. An ordinary regression then gives an error bar that is much too small.",
+  "look": "Raise the scatter until you can no longer see the rise by eye. The fit still finds it.",
+  "data": [
+   "gml"
+  ]
+ },
+ {
+  "id": "tide",
+  "name": "Tides",
+  "group": "Earth and sky",
+  "lo": 1e-09,
+  "hi": 0.0001,
+  "q": "How high will the sea be next Tuesday?",
+  "about": "The sea level is a sum of tones whose frequencies are known exactly from the motion of Moon and Sun. Only height and phase differ from port to port. This is why a record of the past predicts years ahead.",
+  "sensor": "Tide gauges: float, pressure or radar",
+  "rate": "1 to 10 per hour",
+  "steps": [
+   "Collect at least one month",
+   "Fit sines at the known astronomical frequencies",
+   "Add them up for any future date",
+   "The remainder is the weather"
+  ],
+  "methods": [
+   "fft",
+   "lsq",
+   "window"
+  ],
+  "trap": "Two tides that differ by 25 minutes only separate after about 15 days. With less data their heights are mixed up.",
+  "look": "Shorten the record below 15 days and watch the peaks of M2 and S2 melt into one.",
+  "data": [
+   "coops"
+  ]
+ },
+ {
+  "id": "exo",
+  "name": "Planets of other stars",
+  "group": "Earth and sky",
+  "lo": 1e-07,
+  "hi": 0.001,
+  "q": "Does this star have a planet?",
+  "about": "A planet in front of its star takes away a small part of the light: about 1 % for a Jupiter and 0.01 % for an Earth in front of a star like the Sun. A single dip is lost in noise, a hundred dips that repeat on time are not.",
+  "sensor": "Space telescopes with CCD cameras",
+  "rate": "one image every 20 s to 30 min",
+  "steps": [
+   "Remove slow changes of star and telescope",
+   "Fold the light curve at each trial period",
+   "Fit a box-shaped dip",
+   "Check odd against even dips: twin stars look alike"
+  ],
+  "methods": [
+   "fold",
+   "matched",
+   "detrend"
+  ],
+  "trap": "A method that removes slow changes can also remove the transit. Hide the dips before you detrend.",
+  "look": "Lower the dip below 400 ppm. It disappears from the trace, and the folded search still finds the orbit.",
+  "data": [
+   "mast"
+  ]
+ },
+ {
+  "id": "seis",
+  "name": "Earthquakes",
+  "group": "Earth and sky",
+  "lo": 0.0003,
+  "hi": 100.0,
+  "q": "When did it start, and how far away?",
+  "about": "Fast pressure waves (P) arrive first and slower shear waves (S) later. The delay grows with distance, about one second for every 8 km. Three stations give the place.",
+  "sensor": "Seismometers, accelerometers, fibre cables",
+  "rate": "20 to 200 Hz",
+  "steps": [
+   "Band-pass, often 1 to 20 Hz for local events",
+   "Short-term over long-term average as a trigger",
+   "Pick P and S",
+   "Locate and estimate the magnitude"
+  ],
+  "methods": [
+   "stalta",
+   "filter",
+   "stft"
+  ],
+  "trap": "A causal filter delays the onset and a zero-phase filter smears it ahead of the true arrival. Say which one you used.",
+  "look": "Move the distance and watch the gap between P and S. Then raise the ground noise until P is missed.",
+  "data": [
+   "stead"
+  ]
+ },
+ {
+  "id": "gw",
+  "name": "Gravitational waves",
+  "group": "Earth and sky",
+  "lo": 10.0,
+  "hi": 5000.0,
+  "q": "Did two black holes merge?",
+  "about": "A passing wave changes the 4 km arms of the detector by far less than the width of a proton. The expected waveform is known from relativity, so the data are compared with a large bank of computed waveforms.",
+  "sensor": "Laser interferometers",
+  "rate": "16,384 Hz",
+  "steps": [
+   "Whiten: divide by the noise spectrum",
+   "Correlate with every template",
+   "Demand the same event in two detectors",
+   "Estimate how often noise alone would do this"
+  ],
+  "methods": [
+   "matched",
+   "whiten",
+   "stft"
+  ],
+  "trap": "Real detector noise is strongly coloured and has glitches. This simulation uses white noise, as if it had been whitened.",
+  "look": "At noise 1.5 the chirp can hardly be seen. The template with the right mass still stands out.",
+  "data": [
+   "gwosc"
+  ]
+ },
+ {
+  "id": "ecg",
+  "name": "Heart",
+  "group": "Body and brain",
+  "lo": 0.05,
+  "hi": 150,
+  "q": "How fast and how regular does the heart beat?",
+  "about": "Each beat leaves a small P wave, a sharp QRS complex and a T wave. Baseline drift from breathing lies below them and mains hum and muscle noise above, so a band-pass does much of the work.",
+  "sensor": "Skin electrodes, 1 to 12 leads",
+  "rate": "250 to 1,000 Hz",
+  "steps": [
+   "Band-pass, about 5 to 15 Hz for finding beats",
+   "Slope, square, moving average",
+   "Threshold that adapts to the signal",
+   "Intervals between beats, then rhythm"
+  ],
+  "methods": [
+   "filter",
+   "pantompkins",
+   "wavelet"
+  ],
+  "trap": "A filter that is good for finding beats distorts the shape. Doctors who read the ST segment need the low end down to 0.05 Hz.",
+  "look": "Set the mains hum to its maximum. The upper trace is hard to read and the lower one does not change.",
+  "data": [
+   "mitdb"
+  ]
+ },
+ {
+  "id": "ppg",
+  "name": "Pulse oximetry",
+  "group": "Body and brain",
+  "lo": 0.5,
+  "hi": 10,
+  "q": "How much oxygen does the blood carry?",
+  "about": "Blood with oxygen absorbs red and infrared light differently. Only the part that pulses with the heart comes from the arteries, so the ratio of the two pulsing parts gives the saturation.",
+  "sensor": "Two LEDs and a photodiode",
+  "rate": "25 to 500 Hz",
+  "steps": [
+   "Divide each colour by its mean",
+   "Band-pass around the pulse",
+   "Ratio of red to infrared",
+   "Calibration curve to per cent"
+  ],
+  "methods": [
+   "filter",
+   "ratio",
+   "adaptive"
+  ],
+  "trap": "The line used here, 110 − 25 R, is a teaching formula. Real devices are calibrated on people, and errors differ with skin tone.",
+  "look": "Lower the saturation: the cloud turns, because red gains strength against infrared.",
+  "data": [
+   "bidmc"
+  ]
+ },
+ {
+  "id": "eeg",
+  "name": "Brain waves",
+  "group": "Body and brain",
+  "lo": 0.1,
+  "hi": 100,
+  "q": "Is the person awake, asleep or having a seizure?",
+  "about": "Millions of neurons add up to some ten microvolts at the scalp. Most of the power falls with frequency, and rhythms such as alpha near 10 Hz stand out from this slope as bumps.",
+  "sensor": "Scalp electrodes, 1 to 256 channels",
+  "rate": "128 to 1,000 Hz",
+  "steps": [
+   "Choose the reference and remove bad channels",
+   "Remove eye and muscle artefacts",
+   "Average the spectrum over many segments",
+   "Separate the rhythm from the sloping background"
+  ],
+  "methods": [
+   "welch",
+   "ica",
+   "wavelet",
+   "csp"
+  ],
+  "trap": "Power in a band can rise because the background rises, with no rhythm at all. Look at the whole spectrum first.",
+  "look": "Set the alpha strength to 0. The band still has power, and the program still reports a \"peak\".",
+  "data": [
+   "eegmmidb"
+  ]
+ },
+ {
+  "id": "emg",
+  "name": "Muscles",
+  "group": "Body and brain",
+  "lo": 10,
+  "hi": 500,
+  "q": "When does the muscle start, and is it tired?",
+  "about": "Many muscle fibres fire at irregular times, so the signal looks like noise whose strength follows the effort. The information is in the envelope and the slow change of the spectrum.",
+  "sensor": "Surface or needle electrodes",
+  "rate": "1,000 to 4,000 Hz",
+  "steps": [
+   "Band-pass 20 to 450 Hz",
+   "Rectify or take a moving RMS",
+   "Threshold from the resting level",
+   "Median frequency for fatigue"
+  ],
+  "methods": [
+   "rms",
+   "filter",
+   "medfreq"
+  ],
+  "trap": "A long averaging window gives a smooth curve and a late onset. State the window length with every onset time.",
+  "look": "Lower the effort to 0.1 mV and see how far the detected start moves.",
+  "data": [
+   "ninapro"
+  ]
+ },
+ {
+  "id": "spike",
+  "name": "Single neurons",
+  "group": "Body and brain",
+  "lo": 300,
+  "hi": 7000.0,
+  "q": "Which neuron fired, and when?",
+  "about": "A fine electrode hears several neurons at once. Each has its own spike shape at that position, so shapes can be sorted into neurons.",
+  "sensor": "Microelectrodes, up to thousands of sites",
+  "rate": "20 to 30 kHz",
+  "steps": [
+   "Band-pass 300 to 6,000 Hz",
+   "Threshold from the median, not the standard deviation",
+   "Cut out and align each spike",
+   "Cluster the shapes"
+  ],
+  "methods": [
+   "threshold",
+   "pca",
+   "cluster"
+  ],
+  "trap": "The standard deviation rises with the firing rate. The median of |x| divided by 0.6745 is a far better measure of the background.",
+  "look": "Raise the background until the two clouds touch. From there on, sorting gives wrong neurons.",
+  "data": [
+   "dandi"
+  ]
+ },
+ {
+  "id": "speech",
+  "name": "Speech",
+  "group": "Sound",
+  "lo": 80,
+  "hi": 8000.0,
+  "q": "What was said, and by whom?",
+  "about": "The vocal folds give a buzz with a pitch, and the mouth shapes it through resonances called formants. The pitch carries melody and the formants carry the vowel.",
+  "sensor": "Microphones",
+  "rate": "8 to 16 kHz",
+  "steps": [
+   "Cut into frames of 20 to 30 ms",
+   "Spectrum on a mel scale",
+   "Cepstrum or a learned network",
+   "Model of the sequence"
+  ],
+  "methods": [
+   "stft",
+   "mfcc",
+   "acf"
+  ],
+  "trap": "Autocorrelation also peaks at twice and three times the period. Octave errors are the most common pitch mistake.",
+  "look": "Switch the vowel and listen: the pitch stays, the spectrogram changes. Then do the opposite.",
+  "data": [
+   "librispeech"
+  ]
+ },
+ {
+  "id": "music",
+  "name": "Music",
+  "group": "Sound",
+  "lo": 20,
+  "hi": 20000.0,
+  "q": "Which note is this, and is it in tune?",
+  "about": "A string vibrates at a whole ladder of frequencies. The lowest gives the note and the strength of the others gives the sound of the instrument.",
+  "sensor": "Microphones, pickups",
+  "rate": "44.1 or 48 kHz",
+  "steps": [
+   "Window and transform",
+   "Find the peaks, refine between the bins",
+   "Group harmonics into notes",
+   "Track the notes over time"
+  ],
+  "methods": [
+   "fft",
+   "parabolic",
+   "cqt"
+  ],
+  "trap": "One FFT bin here is 0.67 Hz wide, about 2.6 cents at A4. Fitting a parabola through three points reads far finer than that.",
+  "look": "A tuner needs 1 cent. Move the slider by one and read the estimate.",
+  "data": [
+   "maestro"
+  ]
+ },
+ {
+  "id": "sonar",
+  "name": "Sonar and whales",
+  "group": "Sound",
+  "lo": 10.0,
+  "hi": 1000000.0,
+  "q": "How deep is the water, and who is calling?",
+  "about": "Radio dies within metres in sea water and sound travels for kilometres. A long chirp puts more energy in the water, and correlation squeezes it back into a short pulse.",
+  "sensor": "Hydrophones, sonar arrays",
+  "rate": "up to 1 MHz",
+  "steps": [
+   "Send a chirp",
+   "Correlate the echo with it",
+   "Turn delay into distance with the speed of sound",
+   "Combine hydrophones to find the direction"
+  ],
+  "methods": [
+   "matched",
+   "beamform",
+   "stft"
+  ],
+  "trap": "The speed of sound changes with temperature, salt and depth, from about 1,450 to 1,550 m/s. A fixed 1,500 gives errors of some per cent.",
+  "look": "Raise the sea noise until the echo cannot be seen or heard. The match still finds the floor.",
+  "data": [
+   "watkins"
+  ]
+ },
+ {
+  "id": "machine",
+  "name": "Rotating machines",
+  "group": "Machines and power",
+  "lo": 0.5,
+  "hi": 40000.0,
+  "q": "Which part is damaged, before it breaks?",
+  "about": "A damaged bearing gives a small shock each time a ball rolls over the defect. The shocks excite a resonance at some kilohertz, and the rate at which they repeat names the damaged part.",
+  "sensor": "Accelerometers, acoustic emission, current",
+  "rate": "10 to 100 kHz",
+  "steps": [
+   "Measure speed and load with the vibration",
+   "Choose the band where the shocks ring",
+   "Envelope, then its spectrum",
+   "Compare with the frequencies of the geometry"
+  ],
+  "methods": [
+   "envelope",
+   "kurtogram",
+   "order",
+   "filter"
+  ],
+  "trap": "Balls slip by one or two per cent, so the line is not exactly at the computed frequency and blurs at high harmonics.",
+  "look": "Compare the plain spectrum with the envelope spectrum. The fault rate is only clear in the second.",
+  "data": [
+   "cwru"
+  ]
+ },
+ {
+  "id": "bridge",
+  "name": "Bridges and buildings",
+  "group": "Machines and power",
+  "lo": 0.05,
+  "hi": 100.0,
+  "q": "Has the structure lost stiffness?",
+  "about": "Wind and traffic shake a bridge all day at no cost. It answers at its natural frequencies, and these fall when stiffness is lost.",
+  "sensor": "Accelerometers, strain gauges, fibre",
+  "rate": "50 to 200 Hz",
+  "steps": [
+   "Record for many minutes",
+   "Average the spectra",
+   "Follow frequency, damping and mode shape",
+   "Correct for temperature"
+  ],
+  "methods": [
+   "welch",
+   "modal",
+   "parabolic"
+  ],
+  "trap": "Temperature alone can move the frequencies by several per cent over a year, as much as real damage.",
+  "look": "The frequency follows the square root of stiffness: 40 % of stiffness lost lowers it by only 23 %.",
+  "data": []
+ },
+ {
+  "id": "grid",
+  "name": "Power grid",
+  "group": "Machines and power",
+  "lo": 1,
+  "hi": 5000.0,
+  "q": "Is the voltage clean?",
+  "about": "Chargers, drives and solar inverters draw current in pulses and add harmonics to the 50 or 60 Hz wave. Harmonics heat transformers and disturb other devices.",
+  "sensor": "Voltage and current transformers",
+  "rate": "6.4 to 25.6 kHz",
+  "steps": [
+   "Lock the window to whole periods",
+   "Transform exactly 10 periods at 50 Hz",
+   "Read the harmonics",
+   "Compute the distortion"
+  ],
+  "methods": [
+   "fft",
+   "pll",
+   "window"
+  ],
+  "trap": "If the window is not a whole number of periods, the fundamental leaks over all harmonics.",
+  "look": "Add 5th harmonic until the wave has flat tops. That is what a building full of power supplies looks like.",
+  "data": []
+ },
+ {
+  "id": "comms",
+  "name": "Digital radio",
+  "group": "Radio, light and echo",
+  "lo": 3000.0,
+  "hi": 300000000000.0,
+  "q": "Which bits were sent?",
+  "about": "Bits are sent as pairs of amplitudes, in phase and a quarter period later. The receiver sees them as points on a plane, blurred by noise, and decides for the nearest.",
+  "sensor": "Antenna, mixer, converter",
+  "rate": "at least the bandwidth, often twice or more",
+  "steps": [
+   "Mix down to baseband",
+   "Matched filter",
+   "Recover carrier and clock",
+   "Equalise, decide, correct errors"
+  ],
+  "methods": [
+   "iq",
+   "matched",
+   "adaptive",
+   "ofdm"
+  ],
+  "trap": "Signal to noise must name its bandwidth. The same link has a different value per sample, per symbol and per bit.",
+  "look": "Go down to 5 dB and count: the clouds overlap and some bits are wrong. Error correction would repair most.",
+  "data": [
+   "radioml"
+  ]
+ },
+ {
+  "id": "radar",
+  "name": "Car radar",
+  "group": "Radio, light and echo",
+  "lo": 3000000.0,
+  "hi": 300000000000.0,
+  "q": "How far is it, and how fast?",
+  "about": "The radar sweeps its frequency. The echo comes back with an old frequency, and the difference is proportional to distance. The Fourier transform becomes a tape measure.",
+  "sensor": "Antenna arrays at 24 or 77 GHz",
+  "rate": "beat signal at some MHz",
+  "steps": [
+   "Mix echo with the outgoing sweep",
+   "Transform along one sweep: distance",
+   "Transform across many sweeps: speed",
+   "Transform across antennas: angle"
+  ],
+  "methods": [
+   "fft",
+   "window",
+   "cfar",
+   "beamform"
+  ],
+  "trap": "Zero padding draws a smoother curve and does not separate two cars. Only more bandwidth does: 150 MHz gives 1 m.",
+  "look": "Bring the second car to within 1 m. The peaks merge however low the noise is.",
+  "data": []
+ },
+ {
+  "id": "lidar",
+  "name": "Lidar",
+  "group": "Radio, light and echo",
+  "lo": 150000000000000.0,
+  "hi": 600000000000000.0,
+  "q": "What shape is the world around me?",
+  "about": "A laser pulse of a few nanoseconds flies out and back. One nanosecond is 15 cm. Far targets return only a few photons, so many pulses are averaged.",
+  "sensor": "Laser and avalanche photodiode",
+  "rate": "1 GHz and more",
+  "steps": [
+   "Record the echo of each pulse",
+   "Average, or count photons",
+   "Matched filter",
+   "Refine the peak between the samples"
+  ],
+  "methods": [
+   "average",
+   "matched",
+   "parabolic"
+  ],
+  "trap": "Averaging N pulses lowers the noise by √N only if nothing moves. A walking person in 100 pulses is a smear.",
+  "look": "Take 1 pulse, then 4, 100, 400. Each factor of four halves the noise.",
+  "data": []
+ },
+ {
+  "id": "ultra",
+  "name": "Ultrasound",
+  "group": "Radio, light and echo",
+  "lo": 1000000.0,
+  "hi": 20000000.0,
+  "q": "How thick is the wall, what moves inside?",
+  "about": "Short bursts echo at each boundary between tissues or materials. Depth is half the time times the speed. The same method finds cracks in rails and aircraft parts.",
+  "sensor": "Piezo elements, often 64 to 256 in a row",
+  "rate": "20 to 60 MHz",
+  "steps": [
+   "Delay and sum the elements",
+   "Compensate the loss with depth",
+   "Envelope",
+   "Compress to decibels for the screen"
+  ],
+  "methods": [
+   "envelope",
+   "beamform",
+   "doppler"
+  ],
+  "trap": "At 5 MHz a wavelength in tissue is 0.3 mm. Boundaries closer than about one pulse length cannot be told apart.",
+  "look": "Make the wall 1 mm thin and see the two echoes move together.",
+  "data": []
+ },
+ {
+  "id": "mri",
+  "name": "Magnetic resonance",
+  "group": "Matter and imaging",
+  "lo": 10000000.0,
+  "hi": 1200000000.0,
+  "q": "Which tissue is this?",
+  "about": "Protons in a magnet ring at a frequency set by the field: 127.7 MHz at 3 tesla. The ringing dies away at a rate that depends on the tissue, and field gradients write the position into the frequency.",
+  "sensor": "Receiver coils",
+  "rate": "some kHz to MHz after mixing down",
+  "steps": [
+   "Mix down and sample I and Q",
+   "Fill k-space line by line",
+   "Two-dimensional inverse transform",
+   "Speed-up with several coils or learned priors"
+  ],
+  "methods": [
+   "fft",
+   "fft2",
+   "compressed"
+  ],
+  "trap": "Fat rings about 440 Hz lower than water at 3 T, so it lands at the wrong place in the image.",
+  "look": "A short decay gives a wide line. Go down to 10 ms, then up to 120 ms.",
+  "data": [
+   "fastmri"
+  ]
+ },
+ {
+  "id": "ct",
+  "name": "X-ray tomography",
+  "group": "Matter and imaging",
+  "lo": 2.4e+18,
+  "hi": 3.4e+19,
+  "q": "What is inside, without opening it?",
+  "about": "Each view is only a shadow. The Fourier transform of a shadow is one line through the transform of the slice, so enough views fill the plane. In practice each shadow is filtered with a ramp and smeared back.",
+  "sensor": "Detector rows, 500 to 2,000 elements",
+  "rate": "about 1,000 views per turn",
+  "steps": [
+   "Take logarithms: intensity becomes absorption",
+   "Correct the beam",
+   "Ramp filter",
+   "Project back and add"
+  ],
+  "methods": [
+   "radon",
+   "fft",
+   "compressed"
+  ],
+  "trap": "The ramp filter raises high frequencies, and with them the noise. A softer filter gives less noise and less detail.",
+  "look": "Use 10 views and streaks appear. Find out how many views this slice needs.",
+  "data": [
+   "lodopab"
+  ]
+ },
+ {
+  "id": "nuclear",
+  "name": "Radiation detectors",
+  "group": "Matter and imaging",
+  "lo": 10000.0,
+  "hi": 1000000000.0,
+  "q": "Which isotope is it?",
+  "about": "Each gamma photon gives a pulse whose height is proportional to its energy. Sort thousands of pulses by height and lines appear, such as 661.7 keV for caesium-137.",
+  "sensor": "Scintillators, germanium, silicon",
+  "rate": "50 to 500 MHz",
+  "steps": [
+   "Trigger on the pulse",
+   "Shape it, often to a trapezoid",
+   "Read the height",
+   "Histogram, then find the lines"
+  ],
+  "methods": [
+   "shaping",
+   "histogram",
+   "baseline"
+  ],
+  "trap": "At high count rates pulses ride on each other. The sum is counted at the wrong energy.",
+  "look": "Raise the count rate. Counts appear above the line, where no photon has that energy.",
+  "data": []
+ },
+ {
+  "id": "chrom",
+  "name": "Chromatography",
+  "group": "Matter and imaging",
+  "lo": 0.0001,
+  "hi": 1,
+  "q": "How much of each substance is in the sample?",
+  "about": "Substances leave a column one after the other and give one peak each. The area of a peak is the amount. Drift of the baseline and overlapping peaks are the two difficulties.",
+  "sensor": "UV absorption, mass spectrometer",
+  "rate": "1 to 100 Hz",
+  "steps": [
+   "Smooth without lowering the peaks",
+   "Fit and subtract the baseline",
+   "Find the peaks",
+   "Integrate and compare with a standard"
+  ],
+  "methods": [
+   "savgol",
+   "baseline",
+   "peaks"
+  ],
+  "trap": "Heavy smoothing makes the trace pretty and the peaks lower and wider. Use area, not height.",
+  "look": "Change the amount of B and follow the ratio of the two areas.",
+  "data": []
+ },
+ {
+  "id": "qubit",
+  "name": "Quantum bits",
+  "group": "Matter and imaging",
+  "lo": 1000.0,
+  "hi": 10000000000.0,
+  "q": "How well does the clock fit the qubit?",
+  "about": "Each measurement gives only 0 or 1. Repeat it many times for each waiting time and the share of zeros traces a decaying cosine. Its frequency is the error of the control clock.",
+  "sensor": "Microwave resonators, photon counters",
+  "rate": "pulses made at 1 GS/s and more",
+  "steps": [
+   "Repeat each point many times",
+   "Transform the fringes",
+   "Fit frequency and decay",
+   "Correct the clock and repeat"
+  ],
+  "methods": [
+   "fft",
+   "binomial",
+   "fitting"
+  ],
+  "trap": "The noise is binomial: with N shots the error is √(p(1−p)/N), so it changes along the curve.",
+  "look": "Use 5 shots per point, then 500. The peak stays and the floor drops.",
+  "data": []
+ },
+ {
+  "id": "imu",
+  "name": "Navigation and motion",
+  "group": "Machines and power",
+  "lo": 0.001,
+  "hi": 200.0,
+  "q": "Which way is up?",
+  "about": "A gyroscope is smooth and drifts away. An accelerometer knows where down is and shakes. Each is good where the other is bad, so a low-pass of one and a high-pass of the other are added.",
+  "sensor": "MEMS gyroscopes, accelerometers, satellite receivers",
+  "rate": "50 to 1,000 Hz",
+  "steps": [
+   "Calibrate offset and scale",
+   "Integrate the gyroscope",
+   "Pull slowly toward gravity",
+   "Use a Kalman filter when the noise is known"
+  ],
+  "methods": [
+   "kalman",
+   "complementary",
+   "filter"
+  ],
+  "trap": "Gravity and acceleration look the same to the sensor. In a long curve \"down\" points to the side.",
+  "look": "Put the trust at 0.8, then at 0.999. In between lies the best value, and it moves with the drift.",
+  "data": [
+   "har"
+  ]
+ },
+ {
+  "id": "finance",
+  "name": "Markets",
+  "group": "Numbers and codes",
+  "lo": 1e-09,
+  "hi": 0.01,
+  "q": "How risky is tomorrow?",
+  "about": "Price changes are close to unpredictable in sign and quite predictable in size: wild days follow wild days. The signal is in the variance.",
+  "sensor": "Exchange records",
+  "rate": "daily to microseconds",
+  "steps": [
+   "Use log returns, not prices",
+   "Test autocorrelation of returns and of their size",
+   "Model the variance",
+   "Test on data after the fitted period"
+  ],
+  "methods": [
+   "acf",
+   "garch",
+   "kalman"
+  ],
+  "trap": "Prices wander, so two unrelated price series often show a high correlation. Correlate returns.",
+  "look": "Set the memory to 0. The lower curve falls to zero and the wild periods vanish.",
+  "data": []
+ },
+ {
+  "id": "dna",
+  "name": "Genes",
+  "group": "Numbers and codes",
+  "lo": null,
+  "hi": null,
+  "q": "Where does a gene start?",
+  "about": "Letters are turned into four series of zeros and ones. In regions that code for protein, letters are read in threes and used unevenly, which leaves a peak at one cycle per three bases.",
+  "sensor": "Sequencing machines",
+  "rate": "one letter per base",
+  "steps": [
+   "Turn letters into indicator series",
+   "Slide a window of some hundred bases",
+   "Power at frequency 1/3",
+   "Threshold, then check reading frames"
+  ],
+  "methods": [
+   "fft",
+   "stft",
+   "hmm"
+  ],
+  "trap": "The window sets the trade: long windows see weak genes and blur the edges. Short genes are missed.",
+  "look": "Lower the codon preference to 0.1 and see the gene sink into the background.",
+  "data": [
+   "ncbi"
+  ]
+ },
+ {
+  "id": "image",
+  "name": "Satellite images",
+  "group": "Numbers and codes",
+  "lo": null,
+  "hi": null,
+  "q": "What is pattern and what is ground?",
+  "about": "An image is a signal with two axes, and its frequencies are counted per pixel. Regular stripes from a scanner are two bright points in the two-dimensional spectrum. Remove them and go back.",
+  "sensor": "Line scanners, cameras",
+  "rate": "metres per pixel in place of seconds",
+  "steps": [
+   "Correct geometry and brightness",
+   "Transform in two dimensions",
+   "Mask the points of the stripes",
+   "Transform back, compare"
+  ],
+  "methods": [
+   "fft2",
+   "filter",
+   "wavelet"
+  ],
+  "trap": "A mask that is too wide removes real detail with the same spacing, such as rows of crops.",
+  "look": "Set the spacing to a whole divisor of 128, then to a value between. The second leaks and leaves traces.",
+  "data": [
+   "copernicus"
+  ]
+ }
+]

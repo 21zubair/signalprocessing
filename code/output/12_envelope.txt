@@ -1,0 +1,2 @@
+plain spectrum, highest line below 500 Hz:    30.0 Hz
+envelope spectrum, highest line below 500 Hz: 108.0 Hz - true rate 108 Hz

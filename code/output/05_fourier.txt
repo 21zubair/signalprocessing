@@ -1,0 +1,3 @@
+50 Hz has amplitude 3.00
+120 Hz has amplitude 1.00
+distance between bins: 1.0 Hz

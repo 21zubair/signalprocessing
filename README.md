@@ -1,0 +1,52 @@
+# Signal Encyclopedia
+
+Signal processing in every field that uses it, from tides to gamma rays.
+
+**Site:** https://21zubair.github.io/signalprocessing/
+
+![The start page: 27 fields placed on one frequency axis](docs/home.jpg)
+
+| Part | What is in it | Where |
+|---|---|---|
+| Fields | 29 fields: heart, brain, speech, whales, machines, power grid, radar, MRI, X-rays, qubits, genes and more. Each has a simulated signal, the calculation of a specialist, the usual mistake and links to real data | `data/fields.json`, `assets/js/signals.js` |
+| Course | 16 chapters from sampling to honest testing, each with a live lab, a worked example, a question and a Python program | `content/`, `data/course.json`, `assets/js/labs.js` |
+| Methods | 61 methods: what they do, where they fail, the Python call | `data/methods.json` |
+| Features | 29 features with formulas, calculated live | `assets/js/features.js` |
+| Your signal | Open a CSV or WAV file, filter it, look at it, export features. The file stays on your computer | `assets/js/app.js` |
+| Datasets | 20 public sources | `data/datasets.json` |
+| Code | 16 short Python programs with their output | `code/` |
+
+Plain HTML, CSS and JavaScript. Nothing to build, no server, no tracking.
+
+**Made with Claude, an AI by Anthropic, under the direction of Zubair Ahmed, for education.** AI can make mistakes: check facts, formulas and code against the original sources. The signals are simulated and are not measurements.
+
+## Run it on your computer
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Then open http://127.0.0.1:8000.
+
+## Test it
+
+```bash
+node --test tests/*.test.js
+pip install numpy scipy && python -m unittest discover tests
+```
+
+The tests check that each field finds the value that was put in, that filters, spectra and entropies agree with SciPy and NumPy, and that each Python program prints what the site shows.
+
+## Add a field
+
+1. Describe it in `data/fields.json`. `lo` and `hi` are the band in hertz and decide its place and colour on the map.
+2. Add a function with the same id in `assets/js/signals.js`. It returns the signal and an `answer` with the estimated and the true value.
+3. Add a case in `tests/signals.test.js` and run the tests.
+
+## Change a chapter
+
+Edit the Markdown file in `content/`. Formulas use `$...$` and `$$...$$`. A line `[lab:alias]` places a lab and `[code:02_sampling]` a program. After changing a program, save its new output in `code/output/`.
+
+## Licence and citation
+
+Code and text: MIT. See [CITATION.cff](CITATION.cff) for how to cite and [THIRD_PARTY.md](THIRD_PARTY.md) for the libraries and fonts. Datasets belong to their owners.

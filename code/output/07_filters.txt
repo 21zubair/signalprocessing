@@ -1,0 +1,3 @@
+error before: 1.583
+error after:  0.0077
+gain at 5 and 50 Hz, one pass: [ -0.  -34.3] dB

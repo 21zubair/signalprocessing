@@ -1,0 +1,3 @@
+random split:       98 %
+split by recording: 33 %
+guessing:           33 %

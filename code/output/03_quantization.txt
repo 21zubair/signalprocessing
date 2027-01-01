@@ -1,0 +1,4 @@
+ 4 bits: measured  26.2 dB, formula  25.8 dB
+ 8 bits: measured  50.0 dB, formula  49.9 dB
+12 bits: measured  74.0 dB, formula  74.0 dB
+16 bits: measured  98.1 dB, formula  98.1 dB

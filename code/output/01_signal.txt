@@ -1,0 +1,3 @@
+RMS of the signal: 1.414 V
+RMS of the noise:  0.499 V
+SNR: 9.0 dB

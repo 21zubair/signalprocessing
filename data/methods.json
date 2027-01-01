@@ -1,0 +1,612 @@
+[
+ {
+  "id": "fft",
+  "name": "Fast Fourier transform",
+  "family": "Spectrum",
+  "does": "Splits a record into sines. The first look at almost any signal.",
+  "limit": "Assumes the record repeats, and hides when things happened.",
+  "chapter": "fourier",
+  "py": "scipy.fft.rfft",
+  "origin": "Cooley and Tukey, 1965"
+ },
+ {
+  "id": "window",
+  "name": "Window functions",
+  "family": "Spectrum",
+  "does": "Fade a record in and out so that strong tones do not leak over weak ones.",
+  "limit": "Widens the peak.",
+  "chapter": "windows",
+  "py": "scipy.signal.get_window",
+  "origin": ""
+ },
+ {
+  "id": "welch",
+  "name": "Welch power spectral density",
+  "family": "Spectrum",
+  "does": "Averages the spectra of many segments into a calm noise spectrum.",
+  "limit": "Shorter segments mean coarser frequency.",
+  "chapter": "psd",
+  "py": "scipy.signal.welch",
+  "origin": "Welch, 1967"
+ },
+ {
+  "id": "parabolic",
+  "name": "Peak interpolation",
+  "family": "Spectrum",
+  "does": "Fits a parabola through the highest bin and its neighbours to read a frequency between the bins.",
+  "limit": "Needs one clean peak, not two merged ones.",
+  "chapter": "fourier",
+  "py": "numpy",
+  "origin": ""
+ },
+ {
+  "id": "goertzel",
+  "name": "Goertzel algorithm",
+  "family": "Spectrum",
+  "does": "Computes one single bin cheaply, as in the detection of phone tones.",
+  "limit": "Slower than an FFT when you need many bins.",
+  "chapter": "fourier",
+  "py": "numpy",
+  "origin": "Goertzel, 1958"
+ },
+ {
+  "id": "cepstrum",
+  "name": "Cepstrum",
+  "family": "Spectrum",
+  "does": "The spectrum of a log spectrum. Finds families of evenly spaced lines and echoes.",
+  "limit": "Hard to read when noise fills the gaps between the lines.",
+  "chapter": "fourier",
+  "py": "numpy.fft",
+  "origin": "Bogert, Healy and Tukey, 1963"
+ },
+ {
+  "id": "coherence",
+  "name": "Coherence",
+  "family": "Spectrum",
+  "does": "Shows at which frequencies two signals are linearly related.",
+  "limit": "Always 1 if you do not average over segments.",
+  "chapter": "psd",
+  "py": "scipy.signal.coherence",
+  "origin": ""
+ },
+ {
+  "id": "whiten",
+  "name": "Whitening",
+  "family": "Spectrum",
+  "does": "Divides by the noise spectrum so that all frequencies are equally noisy.",
+  "limit": "Needs a good estimate of the noise alone.",
+  "chapter": "noise",
+  "py": "numpy.fft",
+  "origin": ""
+ },
+ {
+  "id": "filter",
+  "name": "Low-, high- and band-pass filters",
+  "family": "Filtering",
+  "does": "Keep one band and remove the rest.",
+  "limit": "Delay, ringing and a soft edge.",
+  "chapter": "filters",
+  "py": "scipy.signal.butter, sosfiltfilt",
+  "origin": "Butterworth, 1930"
+ },
+ {
+  "id": "savgol",
+  "name": "Savitzky–Golay smoothing",
+  "family": "Filtering",
+  "does": "Fits a small polynomial around each point. Smooths and keeps the height of peaks.",
+  "limit": "Lets more noise through than a moving average of the same length.",
+  "chapter": "filters",
+  "py": "scipy.signal.savgol_filter",
+  "origin": "Savitzky and Golay, 1964"
+ },
+ {
+  "id": "detrend",
+  "name": "Detrending",
+  "family": "Filtering",
+  "does": "Removes slow changes before the analysis.",
+  "limit": "Can remove the slow part of the signal itself.",
+  "chapter": "filters",
+  "py": "scipy.signal.detrend",
+  "origin": ""
+ },
+ {
+  "id": "baseline",
+  "name": "Baseline correction",
+  "family": "Filtering",
+  "does": "Fits and subtracts the slowly changing floor under peaks.",
+  "limit": "Wide peaks can be mistaken for the floor.",
+  "chapter": "filters",
+  "py": "numpy.polyfit",
+  "origin": ""
+ },
+ {
+  "id": "adaptive",
+  "name": "Adaptive noise cancelling (LMS)",
+  "family": "Filtering",
+  "does": "Learns the path from a reference sensor to the signal and subtracts it, as in headphones.",
+  "limit": "The reference must not contain the signal.",
+  "chapter": "filters",
+  "py": "numpy",
+  "origin": "Widrow and Hoff, 1960"
+ },
+ {
+  "id": "shaping",
+  "name": "Pulse shaping",
+  "family": "Filtering",
+  "does": "Turns detector pulses into trapezoids or near-Gaussian pulses whose height is easy to read.",
+  "limit": "Longer shaping means less noise and more pile-up.",
+  "chapter": "filters",
+  "py": "scipy.signal.lfilter",
+  "origin": ""
+ },
+ {
+  "id": "average",
+  "name": "Synchronous averaging",
+  "family": "Noise and detection",
+  "does": "Adds many repeats, aligned in time. Independent noise falls with the square root of their number.",
+  "limit": "Blurs if the repeats are not aligned.",
+  "chapter": "noise",
+  "py": "numpy.mean",
+  "origin": ""
+ },
+ {
+  "id": "matched",
+  "name": "Matched filter",
+  "family": "Noise and detection",
+  "does": "Correlates with the known shape. Best possible detection in white noise.",
+  "limit": "You must know the shape.",
+  "chapter": "noise",
+  "py": "scipy.signal.correlate",
+  "origin": "North, 1943"
+ },
+ {
+  "id": "acf",
+  "name": "Autocorrelation",
+  "family": "Noise and detection",
+  "does": "Compares a signal with its own past. Finds repetition and memory.",
+  "limit": "Also peaks at multiples of the period.",
+  "chapter": "noise",
+  "py": "scipy.signal.correlate",
+  "origin": ""
+ },
+ {
+  "id": "stalta",
+  "name": "Short over long average",
+  "family": "Noise and detection",
+  "does": "Compares energy now with energy before. A robust trigger for events.",
+  "limit": "Slow beginnings are missed.",
+  "chapter": "noise",
+  "py": "numpy.cumsum",
+  "origin": ""
+ },
+ {
+  "id": "threshold",
+  "name": "Robust threshold",
+  "family": "Noise and detection",
+  "does": "Sets the limit from the median of |x|, which rare large events hardly change.",
+  "limit": "Assumes that most samples are background.",
+  "chapter": "noise",
+  "py": "scipy.stats.median_abs_deviation",
+  "origin": ""
+ },
+ {
+  "id": "cfar",
+  "name": "Constant false alarm rate",
+  "family": "Noise and detection",
+  "does": "Sets the limit for each radar cell from its neighbours.",
+  "limit": "Two close targets can hide each other.",
+  "chapter": "noise",
+  "py": "numpy",
+  "origin": ""
+ },
+ {
+  "id": "fold",
+  "name": "Period folding",
+  "family": "Noise and detection",
+  "does": "Wraps the record at a trial period and adds the turns. Finds planets and pulsars.",
+  "limit": "Must search many periods.",
+  "chapter": "noise",
+  "py": "astropy.timeseries.BoxLeastSquares",
+  "origin": ""
+ },
+ {
+  "id": "peaks",
+  "name": "Peak finding and integration",
+  "family": "Noise and detection",
+  "does": "Finds maxima by height, distance and prominence, and measures their area.",
+  "limit": "Overlapping peaks need a fit.",
+  "chapter": "noise",
+  "py": "scipy.signal.find_peaks",
+  "origin": ""
+ },
+ {
+  "id": "histogram",
+  "name": "Pulse height histogram",
+  "family": "Noise and detection",
+  "does": "Sorts events by size so that lines stand out from a continuum.",
+  "limit": "Needs many events.",
+  "chapter": "noise",
+  "py": "numpy.histogram",
+  "origin": ""
+ },
+ {
+  "id": "binomial",
+  "name": "Counting statistics",
+  "family": "Noise and detection",
+  "does": "Error bars for signals made of yes/no results or single counts.",
+  "limit": "Assumes independent events.",
+  "chapter": "noise",
+  "py": "scipy.stats.binom",
+  "origin": ""
+ },
+ {
+  "id": "pantompkins",
+  "name": "Pan–Tompkins beat detector",
+  "family": "Noise and detection",
+  "does": "Band-pass, slope, square, average, adaptive limit: finds heart beats.",
+  "limit": "Very irregular beats and strong movement.",
+  "chapter": "noise",
+  "py": "numpy, scipy.signal",
+  "origin": "Pan and Tompkins, 1985"
+ },
+ {
+  "id": "stft",
+  "name": "Short-time Fourier transform",
+  "family": "Time-frequency",
+  "does": "A spectrum for every moment, drawn as a spectrogram.",
+  "limit": "One window length for all frequencies.",
+  "chapter": "timefreq",
+  "py": "scipy.signal.ShortTimeFFT",
+  "origin": "Gabor, 1946"
+ },
+ {
+  "id": "wavelet",
+  "name": "Wavelet transform",
+  "family": "Time-frequency",
+  "does": "Short windows for high and long windows for low frequencies.",
+  "limit": "Results depend on the chosen wavelet.",
+  "chapter": "wavelets",
+  "py": "pywt.cwt, pywt.wavedec",
+  "origin": "Morlet and Grossmann, 1984"
+ },
+ {
+  "id": "cqt",
+  "name": "Constant-Q transform",
+  "family": "Time-frequency",
+  "does": "A spectrum with equal steps in musical pitch.",
+  "limit": "Slow in the bass, because low notes need long windows.",
+  "chapter": "wavelets",
+  "py": "librosa.cqt",
+  "origin": "Brown, 1991"
+ },
+ {
+  "id": "sst",
+  "name": "Synchrosqueezing",
+  "family": "Time-frequency",
+  "does": "Sharpens a time-frequency picture by moving energy to its momentary frequency.",
+  "limit": "Fails where components cross.",
+  "chapter": "wavelets",
+  "py": "ssqueezepy",
+  "origin": "Daubechies, Lu and Wu, 2011"
+ },
+ {
+  "id": "envelope",
+  "name": "Hilbert envelope",
+  "family": "Time-frequency",
+  "does": "The momentary size of an oscillation, with its phase and frequency.",
+  "limit": "Only meaningful for one narrow band.",
+  "chapter": "envelope",
+  "py": "scipy.signal.hilbert",
+  "origin": ""
+ },
+ {
+  "id": "kurtogram",
+  "name": "Kurtogram",
+  "family": "Time-frequency",
+  "does": "Searches for the band and bandwidth in which shocks stand out most.",
+  "limit": "A single random shock can win.",
+  "chapter": "envelope",
+  "py": "numpy, scipy.signal",
+  "origin": "Antoni and Randall, 2006"
+ },
+ {
+  "id": "order",
+  "name": "Order tracking",
+  "family": "Time-frequency",
+  "does": "Resamples by shaft angle in place of time, so that lines stay sharp when the speed changes.",
+  "limit": "Needs a speed signal, or a good estimate of it.",
+  "chapter": "timefreq",
+  "py": "numpy.interp",
+  "origin": ""
+ },
+ {
+  "id": "emd",
+  "name": "Empirical mode decomposition",
+  "family": "Decomposition",
+  "does": "Peels off the fastest oscillation again and again, with no fixed basis.",
+  "limit": "Modes mix, and there is little theory to lean on.",
+  "chapter": "wavelets",
+  "py": "PyEMD",
+  "origin": "Huang et al., 1998"
+ },
+ {
+  "id": "vmd",
+  "name": "Variational mode decomposition",
+  "family": "Decomposition",
+  "does": "Finds several narrow bands at once by optimisation.",
+  "limit": "You must choose the number of modes.",
+  "chapter": "wavelets",
+  "py": "vmdpy",
+  "origin": "Dragomiretskiy and Zosso, 2014"
+ },
+ {
+  "id": "pca",
+  "name": "Principal components",
+  "family": "Decomposition",
+  "does": "Finds the directions with the most variance and drops the rest.",
+  "limit": "The largest variance need not be the useful one.",
+  "chapter": "features",
+  "py": "sklearn.decomposition.PCA",
+  "origin": "Pearson, 1901"
+ },
+ {
+  "id": "ica",
+  "name": "Independent components",
+  "family": "Decomposition",
+  "does": "Separates mixed sources, such as eye blinks from EEG.",
+  "limit": "Sources must be independent, and at most one may be Gaussian.",
+  "chapter": "features",
+  "py": "sklearn.decomposition.FastICA",
+  "origin": "Comon, 1994"
+ },
+ {
+  "id": "csp",
+  "name": "Common spatial patterns",
+  "family": "Decomposition",
+  "does": "Weights the electrodes so that two classes differ most in power.",
+  "limit": "Overfits quickly with many channels and few trials.",
+  "chapter": "features",
+  "py": "mne.decoding.CSP",
+  "origin": ""
+ },
+ {
+  "id": "stl",
+  "name": "Seasonal decomposition",
+  "family": "Decomposition",
+  "does": "Splits a series into trend, season and remainder.",
+  "limit": "You must know the length of the season.",
+  "chapter": "filters",
+  "py": "statsmodels.tsa.seasonal.STL",
+  "origin": "Cleveland et al., 1990"
+ },
+ {
+  "id": "lsq",
+  "name": "Least-squares harmonics",
+  "family": "Tracking and models",
+  "does": "Fits sines at known frequencies. Works with gaps and uneven sampling.",
+  "limit": "Unknown frequencies must be searched.",
+  "chapter": "fourier",
+  "py": "numpy.linalg.lstsq",
+  "origin": ""
+ },
+ {
+  "id": "fitting",
+  "name": "Curve fitting",
+  "family": "Tracking and models",
+  "does": "Estimates the parameters of a known formula, with their errors.",
+  "limit": "Can stop at a wrong solution if the start is bad.",
+  "chapter": "kalman",
+  "py": "scipy.optimize.curve_fit",
+  "origin": ""
+ },
+ {
+  "id": "kalman",
+  "name": "Kalman filter",
+  "family": "Tracking and models",
+  "does": "Blends a model of the motion with measurements, weighted by their uncertainty.",
+  "limit": "Noise sizes must be chosen. Basic form is linear.",
+  "chapter": "kalman",
+  "py": "filterpy",
+  "origin": "Kalman, 1960"
+ },
+ {
+  "id": "complementary",
+  "name": "Complementary filter",
+  "family": "Tracking and models",
+  "does": "Low-pass of one sensor plus high-pass of another. Two lines of code.",
+  "limit": "One fixed trade-off for all situations.",
+  "chapter": "kalman",
+  "py": "numpy",
+  "origin": ""
+ },
+ {
+  "id": "pll",
+  "name": "Phase-locked loop",
+  "family": "Tracking and models",
+  "does": "An oscillator that follows the phase of the input. Found in every radio and grid inverter.",
+  "limit": "Loses lock when the frequency jumps.",
+  "chapter": "kalman",
+  "py": "numpy",
+  "origin": ""
+ },
+ {
+  "id": "garch",
+  "name": "Volatility models (GARCH)",
+  "family": "Tracking and models",
+  "does": "Lets the variance depend on recent surprises.",
+  "limit": "Describes the risk, not the direction.",
+  "chapter": "kalman",
+  "py": "arch",
+  "origin": "Bollerslev, 1986"
+ },
+ {
+  "id": "hmm",
+  "name": "Hidden Markov model",
+  "family": "Tracking and models",
+  "does": "Finds the most likely sequence of hidden states behind what is seen.",
+  "limit": "The next state depends only on the present one.",
+  "chapter": "decision",
+  "py": "hmmlearn",
+  "origin": "Baum and Petrie, 1966"
+ },
+ {
+  "id": "modal",
+  "name": "Modal analysis",
+  "family": "Tracking and models",
+  "does": "Frequencies, damping and shapes of a vibrating structure.",
+  "limit": "Close modes are hard to separate.",
+  "chapter": "psd",
+  "py": "scipy.signal",
+  "origin": ""
+ },
+ {
+  "id": "iq",
+  "name": "I/Q demodulation",
+  "family": "Tracking and models",
+  "does": "Mixes a narrow band down to zero and keeps amplitude and phase as one complex number.",
+  "limit": "Small differences between the two paths give mirror images.",
+  "chapter": "envelope",
+  "py": "numpy",
+  "origin": ""
+ },
+ {
+  "id": "ofdm",
+  "name": "OFDM",
+  "family": "Tracking and models",
+  "does": "Sends data on hundreds of slow carriers at once. Used in Wi-Fi, 4G and 5G.",
+  "limit": "High peaks, and sensitive to frequency offset.",
+  "chapter": "fourier",
+  "py": "numpy.fft",
+  "origin": ""
+ },
+ {
+  "id": "rms",
+  "name": "Moving RMS",
+  "family": "Learning and features",
+  "does": "The strength of a signal over time.",
+  "limit": "The window length sets the delay.",
+  "chapter": "features",
+  "py": "numpy",
+  "origin": ""
+ },
+ {
+  "id": "medfreq",
+  "name": "Median frequency",
+  "family": "Learning and features",
+  "does": "The frequency that halves the power.",
+  "limit": "Sensitive to broadband noise.",
+  "chapter": "features",
+  "py": "scipy.signal.welch",
+  "origin": ""
+ },
+ {
+  "id": "ratio",
+  "name": "Ratio of channels",
+  "family": "Learning and features",
+  "does": "Divides two measurements so that a shared unknown drops out.",
+  "limit": "Blows up when the lower one is small.",
+  "chapter": "features",
+  "py": "numpy",
+  "origin": ""
+ },
+ {
+  "id": "mfcc",
+  "name": "Mel cepstral coefficients",
+  "family": "Learning and features",
+  "does": "About 13 numbers per frame that describe the shape of a speech spectrum.",
+  "limit": "Weak in noise. Learned features have replaced it in large systems.",
+  "chapter": "features",
+  "py": "librosa.feature.mfcc",
+  "origin": "Davis and Mermelstein, 1980"
+ },
+ {
+  "id": "permen",
+  "name": "Permutation entropy",
+  "family": "Learning and features",
+  "does": "Regularity from the order of neighbouring values. Ignores gain.",
+  "limit": "Ignores amplitude, which may be the message.",
+  "chapter": "features",
+  "py": "antropy.perm_entropy",
+  "origin": "Bandt and Pompe, 2002"
+ },
+ {
+  "id": "dispen",
+  "name": "Dispersion entropy",
+  "family": "Learning and features",
+  "does": "Regularity from patterns of amplitude classes. Fast and steady.",
+  "limit": "Depends on the number of classes and the pattern length.",
+  "chapter": "features",
+  "py": "EntropyHub.DispEn",
+  "origin": "Rostaghi and Azami, 2016"
+ },
+ {
+  "id": "cluster",
+  "name": "Clustering",
+  "family": "Learning and features",
+  "does": "Groups similar events without labels.",
+  "limit": "Always finds groups, even where none exist.",
+  "chapter": "decision",
+  "py": "sklearn.mixture.GaussianMixture",
+  "origin": ""
+ },
+ {
+  "id": "cnn",
+  "name": "Convolutional networks",
+  "family": "Learning and features",
+  "does": "Learn their own filters from labelled examples.",
+  "limit": "Need many independent recordings, and learn shortcuts if the data offer them.",
+  "chapter": "decision",
+  "py": "torch.nn.Conv1d",
+  "origin": ""
+ },
+ {
+  "id": "fft2",
+  "name": "Two-dimensional Fourier transform",
+  "family": "Images and arrays",
+  "does": "Frequencies along both axes of an image.",
+  "limit": "Edges of the picture leak like any cut record.",
+  "chapter": "images",
+  "py": "scipy.fft.fft2",
+  "origin": ""
+ },
+ {
+  "id": "radon",
+  "name": "Filtered back projection",
+  "family": "Images and arrays",
+  "does": "Rebuilds a slice from its shadows.",
+  "limit": "Few or missing views give streaks.",
+  "chapter": "images",
+  "py": "skimage.transform.iradon",
+  "origin": "Radon, 1917"
+ },
+ {
+  "id": "compressed",
+  "name": "Compressed sensing",
+  "family": "Images and arrays",
+  "does": "Rebuilds a signal from too few measurements if it is sparse in some basis.",
+  "limit": "Small weak details can disappear without warning.",
+  "chapter": "images",
+  "py": "sklearn.linear_model.Lasso",
+  "origin": "Candès, Romberg and Tao, 2006; Donoho, 2006"
+ },
+ {
+  "id": "beamform",
+  "name": "Beamforming",
+  "family": "Images and arrays",
+  "does": "Delays and adds many sensors so that they listen in one direction.",
+  "limit": "Spacing above half a wavelength gives false directions.",
+  "chapter": "noise",
+  "py": "numpy",
+  "origin": ""
+ },
+ {
+  "id": "doppler",
+  "name": "Doppler processing",
+  "family": "Images and arrays",
+  "does": "Turns the phase change from pulse to pulse into speed.",
+  "limit": "Speeds above a limit fold back, as in aliasing.",
+  "chapter": "sampling",
+  "py": "numpy.fft",
+  "origin": ""
+ }
+]

@@ -1,0 +1,3 @@
+true density: 0.0078125
+one FFT     mean 0.00783, scatter 100 %
+Welch, 2 s  mean 0.00785, scatter 13 %

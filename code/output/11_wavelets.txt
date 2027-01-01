@@ -1,0 +1,2 @@
+10 Hz row, middle of the record: 1.0 (the amplitude of the tone is 1)
+200 Hz row is largest at 1.199 s (click from 1.200 to 1.205 s)
