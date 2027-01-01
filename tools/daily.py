@@ -9,7 +9,7 @@ Reads data/topics.json and writes data/live/*.json and feeds/*.xml.
 Sources: arXiv, Crossref, Europe PMC (papers), Zenodo, Hugging Face (datasets), GitHub (programs), ML Contests (contests).
 Uses only the Python standard library. To follow another topic, add a line to data/topics.json.
 """
-import argparse, collections, datetime, difflib, html, json, os, re, sys, time, urllib.parse, urllib.request
+import argparse, collections, concurrent.futures, datetime, difflib, html, json, os, re, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -23,15 +23,40 @@ NOT = re.compile(r"^(retract|corrigend|errat|correction|editorial|withdrawn|expr
 BODY = {"Human body", "Body and brain"}
 
 
-def get(url, tries=3, wait=12, **head):
+def get(url, tries=2, wait=8, **head):
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT, **head}), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT, **head}), timeout=30) as r:
                 return r.read()
         except Exception:
             if i == tries - 1:
                 raise
             time.sleep(wait * (i + 1))
+
+
+def ask(what, topics, job, pause, limit=600):
+    """One source, one question after another, with a pause that the source asks for. Gives [(topic, answers)]. Stops after the time limit or six failures."""
+    out, bad, t0 = [], 0, time.time()
+    for topic in topics:
+        if bad >= 6 or time.time() - t0 > limit:
+            print(f"{what}: stopped after {len(out)} of {len(topics)} topics"); break
+        try:
+            out.append((topic, list(job(topic))))
+        except Exception as e:
+            bad += 1; print("No answer:", what, topic["id"], str(e)[:120])
+        time.sleep(pause)
+    print(f"{what}: {len(out)} topics in {time.time() - t0:.0f} s", flush=True)
+    return out
+
+
+def side_by_side(*jobs):
+    """Different sources do not have to wait for each other."""
+    with concurrent.futures.ThreadPoolExecutor(len(jobs)) as pool:
+        return [f.result() for f in [pool.submit(ask, *j) for j in jobs]]
+
+
+# every day another topic comes first, so that a slow day does not always hit the same ones
+TURN = TOPICS[TODAY.toordinal() * 31 % len(TOPICS):] + TOPICS[:TODAY.toordinal() * 31 % len(TOPICS)]
 
 
 def clean(s):
@@ -101,34 +126,24 @@ def europepmc(topic, since):
 
 def papers(days):
     since, doc = str(TODAY - datetime.timedelta(days)), load("papers.json", {"papers": []})
-    have, fresh, silent, asked = {key(p["t"]): p for p in doc["papers"]}, 0, collections.Counter(), collections.Counter()
-    for topic in TOPICS:
-        for what, job, pause in [("arXiv", arxiv, 3.1), ("Crossref", crossref, 1)] + ([("Europe PMC", europepmc, 0.5)] if topic["area"] in BODY else []):
-            if silent[what] >= 6:
-                continue            # this source does not answer today
-            asked[what] += 1
-            try:
-                found = list(job(topic, since))
-            except Exception as e:
-                silent[what] += 1
-                print("No answer:", what, topic["id"], str(e)[:120])
-                continue
-            finally:
-                time.sleep(pause)
-            for p in found:
-                k = key(p["t"])
-                if len(p["t"]) < 12 or len(p["t"]) > 320 or NOT.search(p["t"]) or not safe(p["u"]) or p["d"] > str(TODAY + datetime.timedelta(2)):
-                    continue
-                old = have.get(k)
-                if old:
-                    if topic["id"] not in old["k"]:
-                        old["k"].append(topic["id"])
-                    if old.get("p") and not p.get("p"):   # now in a journal
-                        old.update(v=p["v"], u=p["u"]); old.pop("p")
-                else:
-                    have[k] = dict(p, k=[topic["id"]], n=str(TODAY)); fresh += 1
-    if asked and all(silent[w] >= 6 for w in asked):
+    have, fresh = {key(p["t"]): p for p in doc["papers"]}, 0
+    body = [t for t in TURN if t["area"] in BODY]
+    found = sum(side_by_side(("arXiv", TURN, lambda t: arxiv(t, since), 3.1), ("Crossref", TURN, lambda t: crossref(t, since), 1), ("Europe PMC", body, lambda t: europepmc(t, since), 0.5)), [])
+    if not found:
         sys.exit("No source answered. Nothing was changed.")
+    for topic, L in found:
+        for p in L:
+            k = key(p["t"])
+            if len(p["t"]) < 12 or len(p["t"]) > 320 or NOT.search(p["t"]) or not safe(p["u"]) or p["d"] > str(TODAY + datetime.timedelta(2)):
+                continue
+            old = have.get(k)
+            if old:
+                if topic["id"] not in old["k"]:
+                    old["k"].append(topic["id"])
+                if old.get("p") and not p.get("p"):   # now in a journal
+                    old.update(v=p["v"], u=p["u"]); old.pop("p")
+            else:
+                have[k] = dict(p, k=[topic["id"]], n=str(TODAY)); fresh += 1
     limit, count, keep = str(TODAY - datetime.timedelta(KEEP_DAYS)), collections.Counter(), []
     for p in sorted(have.values(), key=lambda p: (p["d"], p["t"]), reverse=True):
         if p["d"] < limit or all(count[k] >= PER_TOPIC for k in p["k"]):
@@ -160,29 +175,22 @@ def trends(L):
 def datasets(days):
     since, doc = str(TODAY - datetime.timedelta(max(days, 40))), load("datasets.json", {"items": []})
     have = {d["u"]: d for d in doc["items"]}
-    for topic in TOPICS:
-        if topic["area"] == "Learning":
-            continue
-        try:
-            q = urllib.parse.urlencode({"q": "title:(" + " OR ".join(f'"{p}"' for p in topic["find"]) + f") AND created:[{since} TO *]", "type": "dataset", "sort": "mostrecent", "size": 10})
-            for h in json.loads(get("https://zenodo.org/api/records?" + q))["hits"]["hits"]:
-                m, mb = h["metadata"], sum(f.get("size", 0) for f in h.get("files") or []) / 1e6
-                t = clean(m["title"])
-                if h.get("doi") and not NOT.search(t) and not re.search(r"^(data|code|supplement\w*|figures?) (for|of|from)|reproduc|replication", t, re.I):
-                    u = "https://doi.org/" + h["doi"]; d = have.setdefault(u, dict(t=t[:220], a=names([clean(c.get("name")) for c in m.get("creators", [])]), v="Zenodo", u=u, d=h["created"][:10], mb=round(mb, 1), l=clean((m.get("license") or {}).get("id") or "").upper(), k=[]))
-                    if topic["id"] not in d["k"]:
-                        d["k"].append(topic["id"])
-        except Exception as e:
-            print("No answer: Zenodo", topic["id"], str(e)[:100])
-        time.sleep(2.2)
-        try:
-            for h in json.loads(get("https://huggingface.co/api/datasets?" + urllib.parse.urlencode({"search": topic["find"][0], "sort": "createdAt", "direction": -1, "limit": 6, "full": "true"}))):
-                if h.get("createdAt", "")[:10] >= since and (h.get("downloads") or 0) >= 20 and not h.get("private") and not h.get("disabled"):
-                    u = "https://huggingface.co/datasets/" + urllib.parse.quote(h["id"]); d = have.setdefault(u, dict(t=clean(h["id"].split("/")[-1].replace("_", " ").replace("-", " "))[:160], a=clean(h["id"].split("/")[0]), v="Hugging Face", u=u, d=h["createdAt"][:10], mb=0, l="", k=[]))
-                    if topic["id"] not in d["k"]:
-                        d["k"].append(topic["id"])
-        except Exception as e:
-            print("No answer: Hugging Face", topic["id"], str(e)[:100])
+    def zenodo(topic):
+        q = urllib.parse.urlencode({"q": "title:(" + " OR ".join(f'"{p}"' for p in topic["find"]) + f") AND created:[{since} TO *]", "type": "dataset", "sort": "mostrecent", "size": 10})
+        for h in json.loads(get("https://zenodo.org/api/records?" + q))["hits"]["hits"]:
+            m, mb = h["metadata"], sum(f.get("size", 0) for f in h.get("files") or []) / 1e6; t = clean(m["title"])
+            if h.get("doi") and not NOT.search(t) and not re.search(r"^(data|code|supplement\w*|figures?) (for|of|from)|reproduc|replication", t, re.I):
+                yield dict(t=t[:220], a=names([clean(c.get("name")) for c in m.get("creators", [])]), v="Zenodo", u="https://doi.org/" + h["doi"], d=h["created"][:10], mb=round(mb, 1), l=clean((m.get("license") or {}).get("id") or "").upper())
+    def hub(topic):
+        for h in json.loads(get("https://huggingface.co/api/datasets?" + urllib.parse.urlencode({"search": topic["find"][0], "sort": "createdAt", "direction": -1, "limit": 6, "full": "true"}))):
+            if h.get("createdAt", "")[:10] >= since and (h.get("downloads") or 0) >= 20 and not h.get("private") and not h.get("disabled"):
+                yield dict(t=clean(h["id"].split("/")[-1].replace("_", " ").replace("-", " "))[:160], a=clean(h["id"].split("/")[0]), v="Hugging Face", u="https://huggingface.co/datasets/" + urllib.parse.quote(h["id"]), d=h["createdAt"][:10], mb=0, l="")
+    T = [t for t in TURN if t["area"] != "Learning"]
+    for topic, L in sum(side_by_side(("Zenodo", T, zenodo, 2.2), ("Hugging Face", T, hub, 1)), []):
+        for d in L:
+            d = have.setdefault(d["u"], dict(d, k=[]))
+            if safe(d["u"]) and topic["id"] not in d["k"]:
+                d["k"].append(topic["id"])
     limit = str(TODAY - datetime.timedelta(400)); L = sorted((d for d in have.values() if d["d"] >= limit), key=lambda d: d["d"], reverse=True)[:700]
     save("datasets.json", {"updated": str(TODAY), "items": L}); print("Datasets:", len(L))
 
@@ -190,14 +198,12 @@ def datasets(days):
 def code():
     head = {"Accept": "application/vnd.github+json", **({"Authorization": "Bearer " + os.environ["GH_TOKEN"]} if os.environ.get("GH_TOKEN") else {})}
     since, out = str(TODAY - datetime.timedelta(60)), {}
-    for topic in TOPICS:
-        try:
-            q = urllib.parse.urlencode({"q": f'"{topic["find"][0]}" in:name,description,topics stars:>25 pushed:>{since}', "sort": "stars", "per_page": 6})
-            for r in json.loads(get("https://api.github.com/search/repositories?" + q, 2, 30, **head))["items"]:
-                d = out.setdefault(r["html_url"], dict(t=r["full_name"], x=clean(r.get("description"))[:240], s=r["stargazers_count"], g=r.get("language") or "", u=r["html_url"], d=r["pushed_at"][:10], k=[])); d["k"].append(topic["id"])
-        except Exception as e:
-            print("No answer: GitHub", topic["id"], str(e)[:100])
-        time.sleep(2.3)
+    def hub(topic):
+        q = urllib.parse.urlencode({"q": f'"{topic["find"][0]}" in:name,description,topics stars:>25 pushed:>{since}', "sort": "stars", "per_page": 6})
+        return json.loads(get("https://api.github.com/search/repositories?" + q, 2, 30, **head))["items"]
+    for topic, L in ask("GitHub", TURN, hub, 2.3):
+        for r in L:
+            out.setdefault(r["html_url"], dict(t=r["full_name"], x=clean(r.get("description"))[:240], s=r["stargazers_count"], g=r.get("language") or "", u=r["html_url"], d=r["pushed_at"][:10], k=[]))["k"].append(topic["id"])
     if len(out) > 30:
         save("code.json", {"updated": str(TODAY), "items": sorted(out.values(), key=lambda d: -d["s"])}); print("Programs:", len(out))
 
@@ -230,28 +236,24 @@ def match(title, year, person=""):
 
 def classics():
     doc = load("classics.json", {"links": {}, "top": {}})
-    for L in json.loads((ROOT / "data/history.json").read_text("utf-8")).values() if (ROOT / "data/history.json").exists() else []:
-        for h in L:
-            if h.get("t") and h["t"] not in doc["links"]:
-                try:
-                    doc["links"][h["t"]] = match(h["t"], h["y"], h.get("by", ""))
-                except Exception as e:
-                    print("No answer: Crossref", h["t"][:50], str(e)[:80])
-                time.sleep(1)
-    for topic in TOPICS:
-        try:
-            best = {}
-            for p in topic["find"][:3]:
-                q = urllib.parse.urlencode({"query.title": p, "filter": "type:journal-article", "sort": "is-referenced-by-count", "order": "desc", "rows": 50, "select": "DOI,title,author,issued,container-title,is-referenced-by-count"})
-                for m in json.loads(get("https://api.crossref.org/works?" + q))["message"]["items"]:
-                    t = clean((m.get("title") or [""])[0])
-                    if t and words(p) <= words(t) and not NOT.search(t):
-                        best[m["DOI"]] = dict(t=t[:260], a=names([clean(f"{x.get('given', '')} {x.get('family', '')}") for x in m.get("author", [])]), y=((m.get("issued") or {}).get("date-parts") or [[0]])[0][0] or 0, v=clean((m.get("container-title") or [""])[0]), u="https://doi.org/" + urllib.parse.quote(m["DOI"], safe="/:;()._-"), c=m.get("is-referenced-by-count", 0))
-                time.sleep(1)
-            if best:
-                doc["top"][topic["id"]] = sorted(best.values(), key=lambda m: -m["c"])[:8]
-        except Exception as e:
-            print("No answer: Crossref", topic["id"], str(e)[:80])
+    H = [dict(h, id=h["t"][:40]) for L in json.loads((ROOT / "data/history.json").read_text("utf-8")).values() for h in L if h.get("t") and not doc["links"].get(h["t"])]
+    H = list({h["t"]: h for h in H}.values())
+    def top(topic):
+        best = {}
+        for p in topic["find"][:3]:
+            q = urllib.parse.urlencode({"query.title": p, "filter": "type:journal-article", "sort": "is-referenced-by-count", "order": "desc", "rows": 50, "select": "DOI,title,author,issued,container-title,is-referenced-by-count"})
+            for m in json.loads(get("https://api.crossref.org/works?" + q))["message"]["items"]:
+                t = clean((m.get("title") or [""])[0])
+                if t and words(p) <= words(t) and not NOT.search(t):
+                    best[m["DOI"]] = dict(t=t[:260], a=names([clean(f"{x.get('given', '')} {x.get('family', '')}") for x in m.get("author", [])]), y=((m.get("issued") or {}).get("date-parts") or [[0]])[0][0] or 0, v=clean((m.get("container-title") or [""])[0]), u="https://doi.org/" + urllib.parse.quote(m["DOI"], safe="/:;()._-"), c=m.get("is-referenced-by-count", 0))
+            time.sleep(0.7)
+        return sorted(best.values(), key=lambda m: -m["c"])[:8]
+    links, best = side_by_side(("Crossref, history", H, lambda h: [match(h["t"], h["y"], h.get("by", ""))], 1, 900), ("Crossref, most cited", TURN, top, 1, 1200))
+    for h, L in links:
+        doc["links"][h["t"]] = L[0]
+    for topic, L in best:
+        if L:
+            doc["top"][topic["id"]] = L
     doc["updated"] = str(TODAY); save("classics.json", doc)
     print("Classics:", sum(len(v) for v in doc["top"].values()), "most cited,", sum(bool(v) for v in doc["links"].values()), "of", len(doc["links"]), "history papers found. Not found:", [t for t, v in doc["links"].items() if not v])
 

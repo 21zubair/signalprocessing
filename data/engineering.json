@@ -1,0 +1,1464 @@
+[
+ {
+  "id": "e-mechanical",
+  "name": "Mechanical engineering",
+  "lead": "Things that turn, slide, carry and wear.",
+  "groups": [
+   {
+    "name": "Rotating machines",
+    "list": [
+     {
+      "n": "Rolling bearings",
+      "sig": "Vibration, acoustic emission, temperature",
+      "ask": "Which part is damaged? Envelope spectrum at the ball pass frequencies",
+      "parts": [
+       "Outer ring",
+       "Inner ring",
+       "Balls or rollers",
+       "Cage",
+       "Seal",
+       "Lubricant"
+      ],
+      "used": "Electric motors, gearboxes, wheels, pumps, turbines, hard disks",
+      "lab": "machine"
+     },
+     {
+      "n": "Gears and gearboxes",
+      "sig": "Vibration, torque, speed",
+      "ask": "Is a tooth cracked? Synchronous averaging, sidebands, order tracking",
+      "parts": [
+       "Sun gear",
+       "Planet gears",
+       "Ring gear",
+       "Carrier",
+       "Shafts",
+       "Teeth"
+      ],
+      "used": "Wind turbines, cars, helicopters, robots, cranes",
+      "lab": "wind"
+     },
+     {
+      "n": "Rotors and shafts",
+      "sig": "Shaft displacement, vibration, phase",
+      "ask": "Unbalance, misalignment or rub? Orbits, 1x and 2x orders",
+      "parts": [
+       "Shaft",
+       "Coupling",
+       "Discs",
+       "Journal bearing",
+       "Proximity probe"
+      ],
+      "used": "Power plants, compressors, ship drives",
+      "lab": "machine"
+     },
+     {
+      "n": "Pumps, fans and compressors",
+      "sig": "Vibration, pressure, motor current",
+      "ask": "Cavitation or blocked flow? Band energy, pressure pulses",
+      "parts": [
+       "Impeller",
+       "Casing",
+       "Diffuser",
+       "Seals",
+       "Valves"
+      ],
+      "used": "Water works, refineries, hospitals, buildings",
+      "lab": "machine"
+     },
+     {
+      "n": "Gas turbines and jet engines",
+      "sig": "Speed, temperature, pressure, vibration",
+      "ask": "How much life is left? Trends of many sensors, tip timing",
+      "parts": [
+       "Fan",
+       "Compressor",
+       "Combustor",
+       "Turbine",
+       "Blades",
+       "Oil system"
+      ],
+      "used": "Aircraft, power plants, ships",
+      "lab": "machine"
+     }
+    ]
+   },
+   {
+    "name": "Engines and vehicles",
+    "list": [
+     {
+      "n": "Piston engines",
+      "sig": "Cylinder pressure, knock, crank speed",
+      "ask": "Is it knocking or misfiring? Band filter at 5 to 15 kHz, angle windows",
+      "parts": [
+       "Piston",
+       "Crankshaft",
+       "Valves",
+       "Injector",
+       "Knock sensor"
+      ],
+      "used": "Cars, ships, generators",
+      "lab": "machine"
+     },
+     {
+      "n": "Brakes, tyres and suspension",
+      "sig": "Wheel speed, acceleration, sound",
+      "ask": "Slip and grip: Kalman filter on wheel speeds",
+      "parts": [
+       "Disc",
+       "Pads",
+       "Spring",
+       "Damper",
+       "Wheel speed sensor"
+      ],
+      "used": "Cars, trains, aircraft",
+      "lab": "imu"
+     },
+     {
+      "n": "Trains and tracks",
+      "sig": "Axle box vibration, strain, images",
+      "ask": "Flat wheel or broken rail? Impact detection, wavelets",
+      "parts": [
+       "Wheelset",
+       "Axle box",
+       "Bogie",
+       "Rail",
+       "Pantograph"
+      ],
+      "used": "High-speed rail, metro, freight",
+      "lab": "machine"
+     }
+    ]
+   },
+   {
+    "name": "Manufacturing",
+    "list": [
+     {
+      "n": "Cutting and milling",
+      "sig": "Force, spindle current, sound",
+      "ask": "Is the tool worn, is there chatter? Spectrum between tooth frequencies",
+      "parts": [
+       "Spindle",
+       "Tool",
+       "Holder",
+       "Workpiece",
+       "Dynamometer"
+      ],
+      "used": "Machine shops, aerospace parts",
+      "lab": "machine"
+     },
+     {
+      "n": "Welding and 3D printing",
+      "sig": "Arc current, melt pool images, sound",
+      "ask": "Pores and cracks: video features, acoustic emission",
+      "parts": [
+       "Torch",
+       "Laser",
+       "Powder bed",
+       "Nozzle",
+       "Camera"
+      ],
+      "used": "Cars, medical implants, aircraft",
+      "lab": "image"
+     },
+     {
+      "n": "Inspection of products",
+      "sig": "Images, ultrasound, eddy current",
+      "ask": "Good or bad? Learned classifiers, thresholds on echoes",
+      "parts": [
+       "Camera",
+       "Lighting",
+       "Probe",
+       "Conveyor"
+      ],
+      "used": "Food, electronics, steel",
+      "lab": "ultra"
+     }
+    ]
+   },
+   {
+    "name": "Structures and materials",
+    "list": [
+     {
+      "n": "Fatigue and fracture",
+      "sig": "Strain, acoustic emission",
+      "ask": "How many cycles remain? Rainflow counting, crack growth law",
+      "parts": [
+       "Strain gauge",
+       "Extensometer",
+       "Notch",
+       "Specimen"
+      ],
+      "used": "Aircraft, bridges, pressure vessels",
+      "lab": "bridge"
+     },
+     {
+      "n": "Modal analysis",
+      "sig": "Hammer force, acceleration",
+      "ask": "Frequencies, damping and shapes: frequency response functions",
+      "parts": [
+       "Impact hammer",
+       "Shaker",
+       "Accelerometers"
+      ],
+      "used": "Cars, satellites, buildings",
+      "lab": "bridge"
+     },
+     {
+      "n": "Tribology",
+      "sig": "Friction force, sound, wear debris",
+      "ask": "Is the oil film intact? Statistics of friction, image analysis of debris",
+      "parts": [
+       "Pin",
+       "Disc",
+       "Lubricant",
+       "Load cell"
+      ],
+      "used": "Bearings, joints, engines",
+      "lab": "machine"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e-electrical",
+  "name": "Electrical engineering",
+  "lead": "Energy and machines made of fields.",
+  "groups": [
+   {
+    "name": "Power systems",
+    "list": [
+     {
+      "n": "Grid frequency and stability",
+      "sig": "Voltage, current, phase angle",
+      "ask": "Is the grid swinging? Phasor estimation, mode analysis",
+      "parts": [
+       "Generator",
+       "Transformer",
+       "Phasor measurement unit",
+       "Line"
+      ],
+      "used": "National grids",
+      "lab": "grid"
+     },
+     {
+      "n": "Protection and fault location",
+      "sig": "Current, travelling waves",
+      "ask": "Where is the short circuit? Delay of wave fronts",
+      "parts": [
+       "Relay",
+       "Breaker",
+       "Current transformer",
+       "Line trap"
+      ],
+      "used": "Substations, lines",
+      "lab": "grid"
+     },
+     {
+      "n": "Power quality",
+      "sig": "Voltage, current",
+      "ask": "Harmonics, dips, flicker: FFT, wavelets",
+      "parts": [
+       "Filter capacitor",
+       "Active filter",
+       "Meter"
+      ],
+      "used": "Hospitals, data centres, factories",
+      "lab": "grid"
+     },
+     {
+      "n": "Transformers and insulation",
+      "sig": "Partial discharge, gas in oil, vibration",
+      "ask": "Is the insulation failing? Pulse patterns over phase",
+      "parts": [
+       "Winding",
+       "Core",
+       "Bushing",
+       "Oil",
+       "Tap changer"
+      ],
+      "used": "Substations, wind farms",
+      "lab": "grid"
+     }
+    ]
+   },
+   {
+    "name": "Machines and drives",
+    "list": [
+     {
+      "n": "Induction and synchronous motors",
+      "sig": "Current, flux, vibration",
+      "ask": "Broken bar? Sidebands at twice the slip",
+      "parts": [
+       "Stator",
+       "Rotor",
+       "Windings",
+       "Bearings",
+       "Inverter"
+      ],
+      "used": "Almost every factory, trains, electric cars",
+      "lab": "motor"
+     },
+     {
+      "n": "Power electronics",
+      "sig": "Switching voltage and current",
+      "ask": "Losses and ageing: junction temperature, ringing",
+      "parts": [
+       "Transistor",
+       "Diode",
+       "Inductor",
+       "Gate driver",
+       "Heat sink"
+      ],
+      "used": "Chargers, solar inverters, drives",
+      "lab": "motor"
+     }
+    ]
+   },
+   {
+    "name": "Energy",
+    "list": [
+     {
+      "n": "Wind turbines",
+      "sig": "Vibration, power, pitch, wind speed",
+      "ask": "Ice, yaw error or gear damage? Power curve, order spectra",
+      "parts": [
+       "Blades",
+       "Gearbox",
+       "Generator",
+       "Tower",
+       "Nacelle"
+      ],
+      "used": "Wind farms on land and at sea",
+      "lab": "wind"
+     },
+     {
+      "n": "Solar plants",
+      "sig": "Current, voltage, infrared images",
+      "ask": "Shade or broken cell? Curve fitting, image segmentation",
+      "parts": [
+       "Cells",
+       "Bypass diode",
+       "Inverter",
+       "Tracker"
+      ],
+      "used": "Roofs, deserts, satellites",
+      "lab": "grid"
+     },
+     {
+      "n": "Batteries and fuel cells",
+      "sig": "Voltage, current, temperature, impedance",
+      "ask": "Charge, health and safety: Kalman filter, impedance spectra",
+      "parts": [
+       "Anode",
+       "Cathode",
+       "Separator",
+       "Electrolyte",
+       "Management board"
+      ],
+      "used": "Phones, cars, grid storage",
+      "lab": "battery"
+     },
+     {
+      "n": "Load monitoring",
+      "sig": "Current of a whole house",
+      "ask": "Which device is on? Disaggregation",
+      "parts": [
+       "Smart meter",
+       "Current clamp"
+      ],
+      "used": "Homes, offices",
+      "lab": "grid"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e-electronics",
+  "name": "Electronics and computing",
+  "lead": "Where signals become bits.",
+  "groups": [
+   {
+    "name": "Circuits",
+    "list": [
+     {
+      "n": "Data converters",
+      "sig": "Voltage against time",
+      "ask": "How many real bits? Sine test, sigma-delta shaping",
+      "parts": [
+       "Sample and hold",
+       "Comparator",
+       "Reference",
+       "Clock"
+      ],
+      "used": "Every digital device",
+      "lab": "comms"
+     },
+     {
+      "n": "Clocks and oscillators",
+      "sig": "Phase noise, jitter",
+      "ask": "How steady is time? Allan deviation, phase-locked loop",
+      "parts": [
+       "Quartz",
+       "Divider",
+       "Loop filter",
+       "VCO"
+      ],
+      "used": "Phones, navigation, networks",
+      "lab": "qubit"
+     },
+     {
+      "n": "Integrated circuit test",
+      "sig": "Current, timing, images",
+      "ask": "Which chip fails? Statistics, outlier detection",
+      "parts": [
+       "Wafer",
+       "Probe card",
+       "Tester"
+      ],
+      "used": "Chip factories",
+      "lab": "digits"
+     }
+    ]
+   },
+   {
+    "name": "Processors",
+    "list": [
+     {
+      "n": "Signal processors and FPGA",
+      "sig": "Streams of samples",
+      "ask": "Can it keep up? Fixed-point filters, pipelines",
+      "parts": [
+       "Multiplier",
+       "Memory",
+       "Converter",
+       "Direct memory access"
+      ],
+      "used": "Radio, radar, hearing aids",
+      "lab": "comms"
+     },
+     {
+      "n": "Edge AI",
+      "sig": "Sensor streams",
+      "ask": "Accuracy per milliwatt: quantised networks",
+      "parts": [
+       "Microcontroller",
+       "Accelerator",
+       "Sensor"
+      ],
+      "used": "Watches, doorbells, machines",
+      "lab": "language"
+     },
+     {
+      "n": "Neuromorphic systems",
+      "sig": "Events",
+      "ask": "Compute only on change: spiking networks",
+      "parts": [
+       "Event camera",
+       "Spiking core"
+      ],
+      "used": "Robots, space",
+      "lab": "spike"
+     }
+    ]
+   },
+   {
+    "name": "Storage and display",
+    "list": [
+     {
+      "n": "Disks and memory",
+      "sig": "Read-back voltage",
+      "ask": "Which bit was it? Equalisation, sequence detection, error correction",
+      "parts": [
+       "Head",
+       "Platter",
+       "Flash cell",
+       "Controller"
+      ],
+      "used": "Data centres, phones",
+      "lab": "comms"
+     },
+     {
+      "n": "Touch and displays",
+      "sig": "Capacitance, charge",
+      "ask": "Where is the finger? Baseline tracking, centroid",
+      "parts": [
+       "Electrode grid",
+       "Cover glass",
+       "Controller"
+      ],
+      "used": "Phones, cars",
+      "lab": "digits"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e-communications",
+  "name": "Communications engineering",
+  "lead": "Moving information through noise.",
+  "groups": [
+   {
+    "name": "Wireless",
+    "list": [
+     {
+      "n": "Modems and coding",
+      "sig": "Radio samples",
+      "ask": "Which symbol was sent? Synchronisation, equaliser, decoder",
+      "parts": [
+       "Antenna",
+       "Mixer",
+       "Amplifier",
+       "Decoder"
+      ],
+      "used": "Phones, Wi-Fi, satellites",
+      "lab": "comms"
+     },
+     {
+      "n": "Massive MIMO and beamforming",
+      "sig": "Antenna array samples",
+      "ask": "Which direction? Channel estimation, precoding",
+      "parts": [
+       "Antenna panel",
+       "Phase shifter",
+       "Baseband unit"
+      ],
+      "used": "5G and 6G base stations",
+      "lab": "comms"
+     },
+     {
+      "n": "Sensing with radio",
+      "sig": "Channel response",
+      "ask": "Who moves in the room? Doppler, learning on channel data",
+      "parts": [
+       "Access point",
+       "Antennas"
+      ],
+      "used": "Smart homes, 6G",
+      "lab": "radar"
+     },
+     {
+      "n": "Spectrum monitoring",
+      "sig": "Wide-band radio",
+      "ask": "Who is sending? Energy and cyclostationary detection",
+      "parts": [
+       "Receiver",
+       "Direction finder"
+      ],
+      "used": "Regulators, airports",
+      "lab": "comms"
+     }
+    ]
+   },
+   {
+    "name": "Wired and optical",
+    "list": [
+     {
+      "n": "Optical fibre links",
+      "sig": "Light intensity and phase",
+      "ask": "Undo dispersion: digital coherent receiver",
+      "parts": [
+       "Laser",
+       "Modulator",
+       "Fibre",
+       "Amplifier",
+       "Photodiode"
+      ],
+      "used": "Internet, sea cables",
+      "lab": "fibre"
+     },
+     {
+      "n": "Fibre as a sensor",
+      "sig": "Backscattered light",
+      "ask": "Where does the ground shake? Delay and phase along the fibre",
+      "parts": [
+       "Interrogator",
+       "Fibre",
+       "Coupler"
+      ],
+      "used": "Pipelines, borders, earthquakes",
+      "lab": "fibre"
+     },
+     {
+      "n": "Cable and power line modems",
+      "sig": "Voltage",
+      "ask": "Many tones with their own loads",
+      "parts": [
+       "Transformer",
+       "Filter",
+       "Modem"
+      ],
+      "used": "Homes, smart meters",
+      "lab": "comms"
+     }
+    ]
+   },
+   {
+    "name": "Networks",
+    "list": [
+     {
+      "n": "Traffic analysis",
+      "sig": "Packet counts and delays",
+      "ask": "Normal or attack? Time series models, graphs",
+      "parts": [
+       "Router",
+       "Switch",
+       "Probe"
+      ],
+      "used": "Providers, companies",
+      "lab": "cyber"
+     },
+     {
+      "n": "Source and channel codes",
+      "sig": "Bits",
+      "ask": "Close to Shannon’s limit: LDPC, polar codes",
+      "parts": [
+       "Encoder",
+       "Interleaver",
+       "Decoder"
+      ],
+      "used": "All links",
+      "lab": "comms"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e-civil",
+  "name": "Civil and environmental engineering",
+  "lead": "Structures, water, ground and air.",
+  "groups": [
+   {
+    "name": "Structures",
+    "list": [
+     {
+      "n": "Bridges and buildings",
+      "sig": "Acceleration, strain, tilt",
+      "ask": "Has the frequency changed? Ambient modal analysis, temperature correction",
+      "parts": [
+       "Deck",
+       "Cables",
+       "Towers",
+       "Joints",
+       "Sensors"
+      ],
+      "used": "Bridges, towers, stadiums",
+      "lab": "bridge"
+     },
+     {
+      "n": "Dams, tunnels and slopes",
+      "sig": "Pressure, tilt, radar, fibre",
+      "ask": "Is it moving? Trends, interferometry",
+      "parts": [
+       "Piezometer",
+       "Inclinometer",
+       "Reflector"
+      ],
+      "used": "Hydropower, roads",
+      "lab": "bridge"
+     },
+     {
+      "n": "Concrete and road testing",
+      "sig": "Ultrasound, ground radar",
+      "ask": "Where is the void? Delay, hyperbola fitting",
+      "parts": [
+       "Transducer",
+       "Antenna",
+       "Rebar"
+      ],
+      "used": "Roads, old buildings",
+      "lab": "ultra"
+     }
+    ]
+   },
+   {
+    "name": "Water and ground",
+    "list": [
+     {
+      "n": "Water networks",
+      "sig": "Pressure, sound, flow",
+      "ask": "Where is the leak? Cross-correlation",
+      "parts": [
+       "Pipe",
+       "Valve",
+       "Hydrant",
+       "Hydrophone"
+      ],
+      "used": "Cities",
+      "lab": "pipe"
+     },
+     {
+      "n": "Earthquake engineering",
+      "sig": "Ground acceleration",
+      "ask": "Which shaking hits this building? Response spectra",
+      "parts": [
+       "Accelerometer",
+       "Damper",
+       "Base isolator"
+      ],
+      "used": "Building codes",
+      "lab": "seis"
+     },
+     {
+      "n": "Geophysics and exploration",
+      "sig": "Seismic reflections, gravity, magnetism",
+      "ask": "What lies below? Deconvolution, migration, inversion",
+      "parts": [
+       "Vibrator truck",
+       "Geophone",
+       "Air gun"
+      ],
+      "used": "Water, minerals, storage of carbon dioxide",
+      "lab": "seis"
+     }
+    ]
+   },
+   {
+    "name": "Environment and traffic",
+    "list": [
+     {
+      "n": "Air and noise",
+      "sig": "Particles, gas, sound level",
+      "ask": "Who is the source? Regression, beamforming",
+      "parts": [
+       "Sensor",
+       "Filter",
+       "Microphone"
+      ],
+      "used": "Cities, airports",
+      "lab": "quiet"
+     },
+     {
+      "n": "Traffic engineering",
+      "sig": "Loop detectors, video, phones",
+      "ask": "How long is the queue? Counting, travel time estimation",
+      "parts": [
+       "Induction loop",
+       "Camera",
+       "Signal controller"
+      ],
+      "used": "Crossings, motorways",
+      "lab": "drive"
+     },
+     {
+      "n": "Hydrology and weather",
+      "sig": "Rain radar, river level",
+      "ask": "Will it flood? Filtering, data assimilation",
+      "parts": [
+       "Radar",
+       "Gauge",
+       "Satellite"
+      ],
+      "used": "Flood warning",
+      "lab": "weather"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e-aerospace",
+  "name": "Aerospace engineering",
+  "lead": "Flight, control and space.",
+  "groups": [
+   {
+    "name": "Aircraft",
+    "list": [
+     {
+      "n": "Flight control and flutter",
+      "sig": "Acceleration, strain, pressure",
+      "ask": "Is the damping falling? Online modal estimation",
+      "parts": [
+       "Wing",
+       "Actuator",
+       "Gyro",
+       "Flight computer"
+      ],
+      "used": "Airliners, test flights",
+      "lab": "imu"
+     },
+     {
+      "n": "Helicopters and drones",
+      "sig": "Vibration, motor speed, video",
+      "ask": "Which rotor is damaged? Time synchronous average, motor current",
+      "parts": [
+       "Main rotor",
+       "Swash plate",
+       "Gearbox",
+       "Battery",
+       "Autopilot"
+      ],
+      "used": "Rescue, farming, delivery",
+      "lab": "crops"
+     },
+     {
+      "n": "Aircraft structure monitoring",
+      "sig": "Guided waves, strain",
+      "ask": "Is there a crack behind the skin? Delay and sum images",
+      "parts": [
+       "Piezo patches",
+       "Fibre sensors",
+       "Panels"
+      ],
+      "used": "Wings, fuselage",
+      "lab": "ultra"
+     },
+     {
+      "n": "Air data and wind tunnels",
+      "sig": "Pressure, hot wire, particle images",
+      "ask": "Turbulence spectra, particle tracking",
+      "parts": [
+       "Pitot tube",
+       "Hot wire",
+       "Laser",
+       "Camera"
+      ],
+      "used": "Design of aircraft, cars, sails",
+      "lab": "weather"
+     }
+    ]
+   },
+   {
+    "name": "Space",
+    "list": [
+     {
+      "n": "Satellite attitude and orbit",
+      "sig": "Star images, gyros, ranging",
+      "ask": "Where does it point? Kalman filter",
+      "parts": [
+       "Star tracker",
+       "Reaction wheel",
+       "Gyro",
+       "Sun sensor"
+      ],
+      "used": "Every satellite",
+      "lab": "imu"
+     },
+     {
+      "n": "Telemetry and health",
+      "sig": "Thousands of slow channels",
+      "ask": "Something odd? Anomaly detection",
+      "parts": [
+       "Solar panel",
+       "Battery",
+       "Radio",
+       "Thermal control"
+      ],
+      "used": "Satellites, stations",
+      "lab": "cyber"
+     },
+     {
+      "n": "Remote sensing payloads",
+      "sig": "Radar, multispectral images",
+      "ask": "Build a picture from echoes: synthetic aperture",
+      "parts": [
+       "Antenna",
+       "Telescope",
+       "Detector"
+      ],
+      "used": "Earth observation",
+      "lab": "image"
+     },
+     {
+      "n": "Deep space links",
+      "sig": "Radio far below the noise",
+      "ask": "Long integration, strong codes",
+      "parts": [
+       "Dish",
+       "Maser",
+       "Cryogenic amplifier"
+      ],
+      "used": "Probes to planets",
+      "lab": "pulsar"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e-control",
+  "name": "Control, robotics and automation",
+  "lead": "Measure, decide, act.",
+  "groups": [
+   {
+    "name": "Control",
+    "list": [
+     {
+      "n": "Process control",
+      "sig": "Temperature, flow, level",
+      "ask": "Hold the value: PID, model predictive control",
+      "parts": [
+       "Sensor",
+       "Valve",
+       "Controller",
+       "Actuator"
+      ],
+      "used": "Refineries, food, buildings",
+      "lab": "battery"
+     },
+     {
+      "n": "Soft sensors",
+      "sig": "Many cheap sensors",
+      "ask": "Guess what cannot be measured: partial least squares, networks",
+      "parts": [
+       "Analyser",
+       "Historian"
+      ],
+      "used": "Chemistry, steel",
+      "lab": "chrom"
+     },
+     {
+      "n": "Fault detection in loops",
+      "sig": "Set point, output",
+      "ask": "Sticky valve or bad tuning? Oscillation shape",
+      "parts": [
+       "Valve",
+       "Positioner"
+      ],
+      "used": "Plants",
+      "lab": "machine"
+     }
+    ]
+   },
+   {
+    "name": "Robotics",
+    "list": [
+     {
+      "n": "Robot arms",
+      "sig": "Joint current, encoders, force",
+      "ask": "Did it touch something? Residual of the motion model",
+      "parts": [
+       "Motor",
+       "Harmonic gear",
+       "Encoder",
+       "Force sensor"
+      ],
+      "used": "Factories, surgery",
+      "lab": "robot"
+     },
+     {
+      "n": "Mobile robots and mapping",
+      "sig": "Lidar, camera, IMU",
+      "ask": "Where am I? Simultaneous localisation and mapping",
+      "parts": [
+       "Lidar",
+       "Wheels",
+       "Camera",
+       "IMU"
+      ],
+      "used": "Warehouses, homes, Mars",
+      "lab": "lidar"
+     },
+     {
+      "n": "Touch and haptics",
+      "sig": "Pressure maps, vibration",
+      "ask": "Slip or hold? Spectra of skin vibration",
+      "parts": [
+       "Tactile skin",
+       "Gripper",
+       "Actuator"
+      ],
+      "used": "Prostheses, robots",
+      "lab": "robot"
+     }
+    ]
+   },
+   {
+    "name": "Instruments",
+    "list": [
+     {
+      "n": "Metrology",
+      "sig": "Length, mass, time",
+      "ask": "How sure are we? Uncertainty budget, interferometer",
+      "parts": [
+       "Laser",
+       "Reference",
+       "Scale"
+      ],
+      "used": "Calibration labs",
+      "lab": "qubit"
+     },
+     {
+      "n": "Sensors and MEMS",
+      "sig": "Capacitance, resistance",
+      "ask": "Remove drift and noise: Allan deviation, calibration",
+      "parts": [
+       "Proof mass",
+       "Comb",
+       "Amplifier"
+      ],
+      "used": "Phones, airbags",
+      "lab": "imu"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e-chemical",
+  "name": "Chemical and process engineering",
+  "lead": "Reactions, flows and quality.",
+  "groups": [
+   {
+    "name": "Plants",
+    "list": [
+     {
+      "n": "Reactors and columns",
+      "sig": "Temperature, pressure, composition",
+      "ask": "Is it drifting? Multivariate statistics (T², SPE)",
+      "parts": [
+       "Reactor",
+       "Column",
+       "Heat exchanger",
+       "Catalyst"
+      ],
+      "used": "Chemistry, pharmacy",
+      "lab": "chrom"
+     },
+     {
+      "n": "Multiphase flow",
+      "sig": "Pressure, capacitance, gamma rays",
+      "ask": "Slug or bubble? Spectra and entropy of pressure",
+      "parts": [
+       "Pipe",
+       "Separator",
+       "Meter"
+      ],
+      "used": "Oil, nuclear cooling",
+      "lab": "pipe"
+     }
+    ]
+   },
+   {
+    "name": "Analysis",
+    "list": [
+     {
+      "n": "Chromatography and mass spectra",
+      "sig": "Detector current",
+      "ask": "How much of each substance? Baseline, peak fit",
+      "parts": [
+       "Column",
+       "Detector",
+       "Ion source",
+       "Analyser"
+      ],
+      "used": "Food, drugs, doping tests",
+      "lab": "chrom"
+     },
+     {
+      "n": "Spectroscopy",
+      "sig": "Near infrared, Raman",
+      "ask": "Composition without touch: regression on spectra",
+      "parts": [
+       "Lamp",
+       "Grating",
+       "Detector",
+       "Probe"
+      ],
+      "used": "Grain, tablets, waste sorting",
+      "lab": "chrom"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e-ocean",
+  "name": "Ocean and marine engineering",
+  "lead": "Ships, sound and waves.",
+  "groups": [
+   {
+    "name": "Ships",
+    "list": [
+     {
+      "n": "Ship machinery",
+      "sig": "Vibration, torque",
+      "ask": "Propeller or shaft? Orders of shaft speed",
+      "parts": [
+       "Propeller",
+       "Shaft",
+       "Engine",
+       "Stern bearing"
+      ],
+      "used": "Cargo ships, ferries",
+      "lab": "machine"
+     },
+     {
+      "n": "Ship motion and waves",
+      "sig": "Roll, pitch, wave height",
+      "ask": "Spectra of the sea, response functions",
+      "parts": [
+       "Buoy",
+       "Gyro",
+       "Fin"
+      ],
+      "used": "Offshore, routing",
+      "lab": "tide"
+     }
+    ]
+   },
+   {
+    "name": "Under water",
+    "list": [
+     {
+      "n": "Sonar",
+      "sig": "Echoes",
+      "ask": "What is down there? Matched filter, beamforming",
+      "parts": [
+       "Projector",
+       "Hydrophones",
+       "Towed array"
+      ],
+      "used": "Fishing, navigation, mapping",
+      "lab": "sonar"
+     },
+     {
+      "n": "Underwater communication",
+      "sig": "Sound pulses",
+      "ask": "Strong echoes and Doppler: equalisers, OFDM",
+      "parts": [
+       "Modem",
+       "Transducer",
+       "Buoy"
+      ],
+      "used": "Robots, sensors on the sea floor",
+      "lab": "sonar"
+     },
+     {
+      "n": "Offshore structures",
+      "sig": "Strain, acceleration",
+      "ask": "Fatigue from waves: rainflow, modal tracking",
+      "parts": [
+       "Jacket",
+       "Mooring",
+       "Riser"
+      ],
+      "used": "Platforms, wind at sea",
+      "lab": "bridge"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e-biomedical",
+  "name": "Biomedical engineering",
+  "lead": "Instruments for the living body.",
+  "groups": [
+   {
+    "name": "Diagnosis",
+    "list": [
+     {
+      "n": "Patient monitoring",
+      "sig": "ECG, pressure, oxygen, breath",
+      "ask": "Which alarm is true? Signal quality, fusion",
+      "parts": [
+       "Electrodes",
+       "Cuff",
+       "Finger clip",
+       "Monitor"
+      ],
+      "used": "Intensive care, operating rooms",
+      "lab": "ecg"
+     },
+     {
+      "n": "Medical imaging",
+      "sig": "MRI, CT, ultrasound, PET",
+      "ask": "Picture from raw data: inverse problems",
+      "parts": [
+       "Magnet",
+       "Tube",
+       "Detector",
+       "Probe"
+      ],
+      "used": "Hospitals",
+      "lab": "mri"
+     },
+     {
+      "n": "Laboratory and genomics",
+      "sig": "Fluorescence, current, counts",
+      "ask": "Peaks, base calling, clustering",
+      "parts": [
+       "Laser",
+       "Flow cell",
+       "Pore",
+       "Camera"
+      ],
+      "used": "Laboratories",
+      "lab": "dna"
+     }
+    ]
+   },
+   {
+    "name": "Treatment",
+    "list": [
+     {
+      "n": "Pacemakers and defibrillators",
+      "sig": "Electrogram",
+      "ask": "Pace or shock? Rate, shape, and detection with microwatts",
+      "parts": [
+       "Lead",
+       "Battery",
+       "Sense amplifier"
+      ],
+      "used": "Implants",
+      "lab": "ecg"
+     },
+     {
+      "n": "Prostheses and exoskeletons",
+      "sig": "EMG, motion",
+      "ask": "Which movement is meant? Pattern recognition",
+      "parts": [
+       "Socket",
+       "Electrodes",
+       "Motor",
+       "Battery"
+      ],
+      "used": "Rehabilitation, work",
+      "lab": "emg"
+     },
+     {
+      "n": "Hearing and vision aids",
+      "sig": "Sound, images",
+      "ask": "Clearer speech, useful light: filter banks, coding",
+      "parts": [
+       "Microphone",
+       "Processor",
+       "Receiver",
+       "Electrode array"
+      ],
+      "used": "Hearing loss, blindness",
+      "lab": "quiet"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e-agricultural",
+  "name": "Agricultural and food engineering",
+  "lead": "From field to plate.",
+  "groups": [
+   {
+    "name": "Field",
+    "list": [
+     {
+      "n": "Precision farming",
+      "sig": "Multispectral images, yield maps",
+      "ask": "Where is the plant sick? Vegetation index, segmentation",
+      "parts": [
+       "Drone",
+       "Camera",
+       "Yield sensor",
+       "Sprayer"
+      ],
+      "used": "Large and small farms",
+      "lab": "crops"
+     },
+     {
+      "n": "Animals",
+      "sig": "Sound, activity, weight",
+      "ask": "Ill or calving? Activity models, cough detection",
+      "parts": [
+       "Collar",
+       "Ear tag",
+       "Microphone",
+       "Scale"
+      ],
+      "used": "Dairy, pigs, poultry",
+      "lab": "imu"
+     }
+    ]
+   },
+   {
+    "name": "Food",
+    "list": [
+     {
+      "n": "Quality and sorting",
+      "sig": "Colour, near infrared, X-ray",
+      "ask": "Stone or nut? Classification in milliseconds",
+      "parts": [
+       "Conveyor",
+       "Camera",
+       "Air jet"
+      ],
+      "used": "Rice, fruit, fish",
+      "lab": "image"
+     },
+     {
+      "n": "Storage and cold chain",
+      "sig": "Temperature, gas",
+      "ask": "Will it spoil? Trend models",
+      "parts": [
+       "Logger",
+       "Gas sensor"
+      ],
+      "used": "Transport, shops",
+      "lab": "battery"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e-nuclear",
+  "name": "Nuclear and high-energy engineering",
+  "lead": "Counting single particles.",
+  "groups": [
+   {
+    "name": "Reactors",
+    "list": [
+     {
+      "n": "Neutron noise",
+      "sig": "Detector current",
+      "ask": "Is a part vibrating? Cross spectra of detectors",
+      "parts": [
+       "Core barrel",
+       "Fuel",
+       "Detector",
+       "Control rod"
+      ],
+      "used": "Power reactors",
+      "lab": "nuclear"
+     },
+     {
+      "n": "Radiation protection",
+      "sig": "Counts",
+      "ask": "Above background? Counting statistics, spectra",
+      "parts": [
+       "Scintillator",
+       "Tube",
+       "Shield"
+      ],
+      "used": "Borders, hospitals",
+      "lab": "nuclear"
+     }
+    ]
+   },
+   {
+    "name": "Large machines",
+    "list": [
+     {
+      "n": "Accelerators",
+      "sig": "Beam position, radio frequency",
+      "ask": "Keep the beam in place: feedback, spectra",
+      "parts": [
+       "Magnet",
+       "Cavity",
+       "Beam monitor"
+      ],
+      "used": "Physics, cancer therapy",
+      "lab": "collider"
+     },
+     {
+      "n": "Fusion",
+      "sig": "Magnetic probes, light",
+      "ask": "Will the plasma break? Mode tracking, learned predictors",
+      "parts": [
+       "Coils",
+       "Vessel",
+       "Probes",
+       "Divertor"
+      ],
+      "used": "Tokamaks",
+      "lab": "collider"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e-audio",
+  "name": "Audio, image and media engineering",
+  "lead": "Signals made for people.",
+  "groups": [
+   {
+    "name": "Sound",
+    "list": [
+     {
+      "n": "Audio production",
+      "sig": "Microphones, instruments",
+      "ask": "Equalise, compress, place in space",
+      "parts": [
+       "Microphone",
+       "Mixer",
+       "Loudspeaker",
+       "Room"
+      ],
+      "used": "Music, film",
+      "lab": "music"
+     },
+     {
+      "n": "Noise and vibration comfort",
+      "sig": "Sound pressure, acceleration",
+      "ask": "What annoys? Loudness, sharpness, paths",
+      "parts": [
+       "Dummy head",
+       "Accelerometer",
+       "Panels"
+      ],
+      "used": "Cars, appliances",
+      "lab": "quiet"
+     },
+     {
+      "n": "Loudspeakers and rooms",
+      "sig": "Sweeps",
+      "ask": "Impulse response and echo time",
+      "parts": [
+       "Loudspeaker",
+       "Microphone",
+       "Absorber"
+      ],
+      "used": "Halls, phones",
+      "lab": "quiet"
+     }
+    ]
+   },
+   {
+    "name": "Image",
+    "list": [
+     {
+      "n": "Cameras and phones",
+      "sig": "Raw sensor data",
+      "ask": "Less noise, more range: burst merging",
+      "parts": [
+       "Lens",
+       "Sensor",
+       "Stabiliser",
+       "Processor"
+      ],
+      "used": "Phones, film",
+      "lab": "codec"
+     },
+     {
+      "n": "Video coding",
+      "sig": "Moving pictures",
+      "ask": "Same look, fewer bits: motion, transforms, entropy coding",
+      "parts": [
+       "Encoder",
+       "Decoder",
+       "Network"
+      ],
+      "used": "Streaming, calls",
+      "lab": "codec"
+     },
+     {
+      "n": "Extended reality",
+      "sig": "Camera, IMU, eye tracking",
+      "ask": "Where is the head? Visual-inertial fusion",
+      "parts": [
+       "Headset",
+       "Cameras",
+       "Display"
+      ],
+      "used": "Training, games, surgery",
+      "lab": "imu"
+     }
+    ]
+   }
+  ]
+ }
+]

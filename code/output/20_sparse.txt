@@ -1,0 +1,4 @@
+80 measurements for 256 unknowns, 5 of them not zero
+error, least energy:  0.85
+error, sparse:        0.03
+places found: True

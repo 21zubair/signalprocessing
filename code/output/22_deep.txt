@@ -1,0 +1,4 @@
+8 plain layers, kernel 3:   17 samples
+8 dilated layers, kernel 3: 511 samples
+one filter and max pooling, new records: 0.90
+attention weights of each row add to [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]

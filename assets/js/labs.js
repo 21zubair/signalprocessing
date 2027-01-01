@@ -28,6 +28,64 @@ function lab(host, title, params, nplots, draw, cls = []) {
 const T = (n, fs) => range(n, i => i / fs);
 
 export const LABS = {
+  average(h) {
+    lab(h, 'How sure is the mean?', [R('a', 'Likeness of neighbours a', 0, 0.99, 0.01, 0.9), R('n', 'Samples', 50, 4000, 50, 1000)], 2, (s, c) => {
+      const r = rng(51), M = []; let first = null; for (let k = 0; k < 120; k++) { const x = new Float64Array(s.n); x[0] = r.n(); const b = Math.sqrt(1 - s.a ** 2); let m = x[0]; for (let i = 1; i < s.n; i++) { x[i] = s.a * x[i - 1] + b * r.n(); m += x[i]; } first ||= x; M.push(m / s.n); }
+      const eff = Math.max(1, s.n * (1 - s.a) / (1 + s.a)), sd = D.std(Float64Array.from(M)); plot(c[0], { series: [{ x: range(Math.min(600, s.n)), y: first.slice(0, 600) }], xl: 'Sample', yl: 'One record' }); plot(c[1], { series: [{ x: range(M.length), y: M, kind: 'dots', r: 3 }], xl: 'Number of the record', yl: 'Its mean', y0: -1, y1: 1 });
+      return `120 records: their means spread by ${sd.toFixed(3)}. The simple formula says ${(1 / Math.sqrt(s.n)).toFixed(3)}, the one with ${eff.toFixed(0)} independent values says ${(1 / Math.sqrt(eff)).toFixed(3)}.`;
+    }, ['low', 'low']);
+  },
+  lms(h) {
+    lab(h, 'A filter that learns to remove noise', [R('m', 'Step µ (NLMS)', 0.002, 2.2, 0.002, 0.05), R('l', 'Coefficients', 2, 40, 1, 16)], 2, (s, c) => {
+      const n = 6000, fs = 2000, r = rng(52), v = range(n, () => r.n()), P = range(16, i => 0.75 ** i * Math.cos(1.1 * i)), sp = range(n, i => 0.7 * Math.sin(TAU * 40 * i / fs) * (Math.sin(TAU * 0.9 * i / fs) > 0 ? 1 : 0)), d = range(n, i => { let a = sp[i]; for (let k = 0; k < 16 && k <= i; k++) a += P[k] * v[i - k]; return a; }), w = new Float64Array(s.l), e = new Float64Array(n);
+      for (let i = s.l; i < n; i++) { let y = 0, p = 1e-6; for (let k = 0; k < s.l; k++) { y += w[k] * v[i - k]; p += v[i - k] ** 2; } e[i] = Math.max(-50, Math.min(50, d[i] - y)); for (let k = 0; k < s.l; k++) w[k] += s.m / p * e[i] * v[i - k]; }
+      const t = range(n, i => i / fs), q = y => { let a = 0, b = 0; for (let i = n / 2; i < n; i++) { a += sp[i] ** 2; b += (y[i] - sp[i]) ** 2; } return 10 * Math.log10(a / b); }, B = q(d), A = q(e); plot(c[0], { series: [{ x: t, y: d, color: '--faint' }], yl: 'Microphone', y0: -5, y1: 5 }); plot(c[1], { series: [{ x: t, y: e }], yl: 'After the filter', y0: -5, y1: 5 });
+      return `Signal to noise before ${B.toFixed(1)} dB, after ${Number.isFinite(A) ? A.toFixed(1) : 'nothing useful'} dB. ${s.m >= 2 ? 'Above 2 the filter is unstable.' : s.l < 8 ? 'Too few coefficients: part of the path cannot be copied.' : s.m < 0.01 ? 'Small steps: it learns slowly.' : s.m > 0.8 ? 'Large steps: fast, but the filter stays nervous.' : 'It has copied the path of the noise.'}`;
+    }, ['low', 'low']);
+  },
+  beam(h) {
+    lab(h, 'Listen in one direction', [R('m', 'Sensors', 2, 24, 1, 8), R('d', 'Distance, in wavelengths', 0.1, 1.5, 0.05, 0.45), R('a', 'Look towards', -80, 80, 1, 20, '°')], 1, (s, c) => {
+      const x = range(721, i => -90 + i / 4), y = x.map(q => { const p = TAU * s.d * (Math.sin(q * Math.PI / 180) - Math.sin(s.a * Math.PI / 180)); let re = 0, im = 0; for (let k = 0; k < s.m; k++) { re += Math.cos(k * p); im += Math.sin(k * p); } return Math.max(-40, 20 * Math.log10(Math.hypot(re, im) / s.m + 1e-6)); }); plot(c[0], { series: [{ x, y }], xl: 'Direction (°)', yl: 'Gain (dB)', y0: -40, y1: 2, marks: [{ x: s.a }] });
+      const twin = [1, -1].map(k => Math.sin(s.a * Math.PI / 180) + k / s.d).filter(v => Math.abs(v) <= 1).map(v => Math.round(Math.asin(v) * 180 / Math.PI)); return twin.length ? `The sensors are too far apart. The same gain appears at ${twin.join('° and ')}°: aliasing in space.` : `Gain against independent noise ${(10 * Math.log10(s.m)).toFixed(1)} dB. More sensors make the beam narrower.`;
+    }, ['tall']);
+  },
+  sparse(h) {
+    lab(h, 'Few measurements, whole signal', [R('m', 'Measurements of 200 unknowns', 10, 150, 2, 60), R('k', 'Values that are not zero', 1, 30, 1, 5), R('e', 'Noise', 0, 0.3, 0.01, 0.01)], 2, (s, c) => {
+      const n = 200, r = rng(53), x = new Float64Array(n); let k = 0; while (k < s.k) { const i = Math.floor(r() * n); if (!x[i]) { x[i] = (r() < 0.5 ? -1 : 1) * (1 + r()); k++; } } const A = Array.from({ length: s.m }, () => range(n, () => r.n() / Math.sqrt(s.m))), y = A.map(a => { let v = s.e * r.n(); for (let i = 0; i < n; i++) v += a[i] * x[i]; return v; }), L = (1 + Math.sqrt(n / s.m)) ** 2 * 1.1; let z = new Float64Array(n), u = z, t = 1; const lam = 0.02 + s.e * 0.5;
+      for (let q = 0; q < 160; q++) { const g = new Float64Array(n); A.forEach((a, j) => { let v = -y[j]; for (let i = 0; i < n; i++) v += a[i] * u[i]; for (let i = 0; i < n; i++) g[i] += a[i] * v; }); const b = u.map((v, i) => { const w = v - g[i] / L; return Math.sign(w) * Math.max(0, Math.abs(w) - lam / L); }), t2 = (1 + Math.sqrt(1 + 4 * t * t)) / 2; u = b.map((v, i) => v + (t - 1) / t2 * (v - z[i])); z = b; t = t2; }
+      const er = Math.sqrt(z.reduce((a, v, i) => a + (v - x[i]) ** 2, 0) / x.reduce((a, v) => a + v * v, 0)), ix = range(n); plot(c[0], { series: [{ x: ix, y: x }], xl: 'Position', yl: 'True', y0: -2.3, y1: 2.3 }); plot(c[1], { series: [{ x: ix, y: z }], xl: 'Position', yl: 'Found', y0: -2.3, y1: 2.3 });
+      return `Error ${(100 * er).toFixed(0)} %. The rule of thumb k·ln(n/k) asks for at least ${Math.ceil(s.k * Math.log(n / s.k))} measurements, in practice two to four times more. ${er < 0.15 ? 'The signal is found.' : 'Not enough for this many values.'}`;
+    }, ['low', 'low']);
+  },
+  neuron(h) {
+    const a = el('canvas'); let box;
+    lab(h, 'Train a small network', [R('u', 'Neurons', 1, 24, 1, 8), R('s', 'Steps of training', 0, 3000, 50, 600), R('e', 'Step size', 0.02, 3, 0.02, 0.5)], 1, (s, c) => {
+      const r = rng(54), N = 240, X = Array.from({ length: N }, () => [2 * r() - 1, 2 * r() - 1]), Y = X.map(([p, q]) => +(p * p + q * q < 0.42)), U = s.u, W = Array.from({ length: U }, () => [r.n() * 1.5, r.n() * 1.5, r.n()]), V = range(U, () => 0.4 * r.n()); let b = 0; const out = (p, q) => { let v = b; for (let k = 0; k < U; k++) v += V[k] * Math.max(0, W[k][0] * p + W[k][1] * q + W[k][2]); return 1 / (1 + Math.exp(-v)); }, T0 = 160, loss = [], at = [];
+      for (let q = 0; q <= s.s; q++) { const g = new Float64Array(U), G = Array.from({ length: U }, () => [0, 0, 0]); let gb = 0, l = 0; for (let i = 0; i < T0; i++) { const [x1, x2] = X[i], p = out(x1, x2), d = (p - Y[i]) / T0; l -= Math.log(1e-9 + (Y[i] ? p : 1 - p)) / T0; gb += d; for (let k = 0; k < U; k++) { const a = W[k][0] * x1 + W[k][1] * x2 + W[k][2]; if (a > 0) { g[k] += d * a; const f = d * V[k]; G[k][0] += f * x1; G[k][1] += f * x2; G[k][2] += f; } } } if (q % Math.max(1, Math.floor(s.s / 150)) === 0) { loss.push(l); at.push(q); } if (q < s.s) { b -= s.e * gb; for (let k = 0; k < U; k++) { V[k] -= s.e * g[k]; for (let j = 0; j < 3; j++) W[k][j] -= s.e * G[k][j]; } } }
+      const ok = (i0, i1) => { let n = 0; for (let i = i0; i < i1; i++) n += +((out(...X[i]) > 0.5) === !!Y[i]); return Math.round(100 * n / (i1 - i0)); }, M = 64, data = range(M * M, k => out(2 * (k % M) / (M - 1) - 1, 2 * Math.floor(k / M) / (M - 1) - 1)); for (let i = 0; i < N; i++) { const k = Math.round((X[i][1] + 1) / 2 * (M - 1)) * M + Math.round((X[i][0] + 1) / 2 * (M - 1)); data[k] = Y[i] ? 1.25 : -0.25; }
+      plot(c[0], { series: [{ x: at, y: loss }], xl: 'Step', yl: 'Error on training data', y0: 0 }); image(a, { n: M, data, lo: -0.25, hi: 1.25, label: 'What the network says for every place. Dots are the examples.' }); box ||= h.querySelector('.plots').after(el('div', { class: 'imgs' }, el('figure', {}, a, el('figcaption', {}, 'Bright: inside. Dark: outside. Dots are the examples.')))) || true;
+      return `Right on training data ${ok(0, T0)} %, on new data ${ok(T0, N)} %. ${U < 3 ? 'One or two neurons can only draw one or two straight cuts.' : s.s < 100 ? 'Hardly trained.' : ''}`;
+    }, ['low']);
+  },
+  field(h) {
+    lab(h, 'How far does a network see?', [R('l', 'Layers', 1, 10, 1, 5), R('k', 'Kernel', 2, 9, 1, 3), { id: 'd', name: 'Dilation', value: 'two', options: [['one', 'Always 1'], ['two', 'Doubles: 1, 2, 4, …']] }, R('fs', 'Sampling rate', 100, 20000, 100, 5000, 'Hz')], 1, (s, c) => {
+      const L = range(s.l), F = []; let f = 1; for (let i = 0; i < s.l; i++) { f += (s.k - 1) * (s.d === 'two' ? 2 ** i : 1); F.push(f); } plot(c[0], { series: [{ x: L.map(v => v + 1), y: F.map(v => Math.log10(v)), width: 2 }, { x: L.map(v => v + 1), y: F.map(v => Math.log10(v)), kind: 'dots', r: 4, color: '--hue' }], xl: 'Layer', yl: 'Receptive field, log10 of samples', y0: 0, x0: 0.5, x1: s.l + 0.5 });
+      return `After ${s.l} layers one output sees ${f.toLocaleString('en-US')} samples, that is ${num(1000 * f / s.fs)} ms. The pattern you look for must fit inside.`;
+    });
+  },
+  policy(h) {
+    lab(h, 'Repair now or wait?', [R('c', 'Cost of a failure', 1, 50, 1, 10), R('r', 'Cost of a repair', 0.2, 10, 0.2, 1), R('g', 'Weight of the future γ', 0.5, 0.995, 0.005, 0.97)], 1, (s, c) => {
+      const p = [0.05, 0.1, 0.2, 0.35, 0.5]; let V = new Float64Array(6), w = [], f = 0; for (let q = 0; q < 1500; q++) { w = p.map((a, i) => s.g * (a * V[i + 1] + (1 - a) * V[i])); f = -s.r + s.g * V[0]; V = Float64Array.from([...w.map(v => Math.max(v, f)), -s.c - s.r + s.g * V[0]]); } const k = w.findIndex(v => f > v);
+      plot(c[0], { series: [{ x: range(5), y: w, color: '--hue', width: 2, name: 'wait' }, { x: range(5), y: range(5, () => f), color: '--s2', width: 2, name: 'repair' }], xl: 'State of the machine: 0 new, 4 nearly broken', yl: 'Value of the decision' });
+      return k < 0 ? 'Waiting is always better: a failure costs too little compared with a repair.' : k === 0 ? 'Repair at once, always.' : `Best plan: wait until state ${k}, then repair. The plan comes from the Bellman equation, repeated until nothing changes.`;
+    }, ['tall']);
+  },
+  rare(h) {
+    lab(h, 'Which number tells the truth?', [R('p', 'Share of faulty cases', 0.5, 50, 0.5, 2, '%'), R('t', 'Alarm threshold', -1, 5, 0.1, 1.5), R('d', 'Distance between healthy and faulty', 0.5, 5, 0.1, 2.5, 'σ')], 1, (s, c) => {
+      const F = z => { const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2), e = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z / 2); return z < 0 ? (1 - e) / 2 : (1 + e) / 2; }, p = s.p / 100, tp = p * (1 - F(s.t - s.d)), fn = p - tp, fp = (1 - p) * (1 - F(s.t)), tn = 1 - p - fp, x = range(300, i => -4 + i * 0.045); plot(c[0], { series: [{ x, y: x.map(v => (1 - p) * Math.exp(-v * v / 2)), color: '--hue', name: 'healthy' }, { x, y: x.map(v => p * Math.exp(-((v - s.d) ** 2) / 2)), color: '--s2', name: 'faulty', width: 2 }], marks: [{ x: s.t }], xl: 'Score of the model', yl: 'How often' });
+      const pr = tp / (tp + fp), re = tp / p, q = v => (100 * v).toFixed(0) + ' %'; return `Accuracy ${(100 * (tp + tn)).toFixed(1)} %, recall ${q(re)}, precision ${q(pr)}, F1 ${(2 * pr * re / (pr + re) || 0).toFixed(2)}. A model that always says “healthy” has accuracy ${(100 * (1 - p)).toFixed(1)} %.`;
+    }, ['tall']);
+  },
   kinds(h) {
     lab(h, 'Four kinds of signal, one spectrum each', [{ id: 'k', name: 'Signal', value: 'periodic', options: [['periodic', 'Periodic'], ['noise', 'Random noise'], ['chirp', 'Changing frequency'], ['pulse', 'One short event']] }], 2, (s, c) => {
       const n = 2048, fs = 1000, r = rng(4), x = range(n, i => { const t = i / fs; return s.k === 'periodic' ? Math.sin(TAU * 12 * t) + 0.5 * Math.sin(TAU * 36 * t) : s.k === 'noise' ? r.n() : s.k === 'chirp' ? Math.sin(TAU * (10 * t + 40 * t * t)) : Math.exp(-(((t - 1) / 0.008) ** 2)); }), q = D.spectrum(x, fs);

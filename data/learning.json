@@ -1,0 +1,1317 @@
+[
+ {
+  "id": "math",
+  "name": "Mathematics",
+  "lead": "What every model stands on: vectors, chance, slopes and information.",
+  "topic": "l-math",
+  "list": [
+   {
+    "n": "Linear algebra and the SVD",
+    "o": "Beltrami, Jordan, 1873; Eckart and Young, 1936",
+    "does": "Splits any table of numbers into directions ordered by strength.",
+    "use": "Noise reduction, compression, principal components, array processing.",
+    "lim": "Sees straight structure only.",
+    "tex": "X = U\\Sigma V^{\\top}"
+   },
+   {
+    "n": "Least squares",
+    "o": "Legendre, 1805; Gauss, 1809",
+    "does": "Finds the parameters with the smallest sum of squared errors.",
+    "use": "Calibration, trends, system identification.",
+    "lim": "One wild value can pull the whole fit.",
+    "tex": "\\hat w=(X^{\\top}X)^{-1}X^{\\top}y"
+   },
+   {
+    "n": "Bayes’ theorem",
+    "o": "Bayes, 1763; Laplace, 1774",
+    "does": "Updates a belief with new data.",
+    "use": "Tracking, diagnosis, sensor fusion.",
+    "lim": "The prior must be stated and defended.",
+    "tex": "p(\\theta\\mid x)=\\dfrac{p(x\\mid\\theta)\\,p(\\theta)}{p(x)}"
+   },
+   {
+    "n": "Maximum likelihood",
+    "o": "Fisher, 1922",
+    "does": "Chooses the parameters that make the data most probable.",
+    "use": "Delay, frequency and angle estimation.",
+    "lim": "Overfits with little data.",
+    "tex": "\\hat\\theta=\\arg\\max_\\theta \\sum_i \\log p(x_i\\mid\\theta)"
+   },
+   {
+    "n": "Cramér-Rao bound",
+    "o": "Rao, 1945; Cramér, 1946",
+    "does": "The smallest variance that any unbiased estimator can reach.",
+    "use": "Tells whether a better algorithm is possible at all.",
+    "lim": "Local, and only for unbiased estimators.",
+    "tex": "\\operatorname{var}(\\hat\\theta)\\ge I(\\theta)^{-1}"
+   },
+   {
+    "n": "Entropy and mutual information",
+    "o": "Shannon, 1948",
+    "does": "Measures surprise, and how much one variable tells about another.",
+    "use": "Feature selection, complexity of signals, coding.",
+    "lim": "Hard to estimate from few samples.",
+    "tex": "I(X;Y)=\\sum_{x,y}p(x,y)\\log\\frac{p(x,y)}{p(x)p(y)}"
+   },
+   {
+    "n": "Gradient descent",
+    "o": "Cauchy, 1847; Robbins and Monro, 1951",
+    "does": "Walks downhill on the error, with noisy steps in the stochastic form.",
+    "use": "Training of almost all networks; the LMS filter is a special case.",
+    "lim": "Needs a good step size.",
+    "tex": "w_{t+1}=w_t-\\eta\\,\\nabla L(w_t)"
+   },
+   {
+    "n": "Backpropagation",
+    "o": "Linnainmaa, 1970; Rumelhart, Hinton and Williams, 1986",
+    "does": "The chain rule, run backwards through the network.",
+    "use": "Every deep model.",
+    "lim": "Slopes can vanish or explode.",
+    "tex": "\\frac{\\partial L}{\\partial x}=\\frac{\\partial L}{\\partial y}\\,\\frac{\\partial y}{\\partial x}"
+   },
+   {
+    "n": "Adam",
+    "o": "Kingma and Ba, 2014",
+    "does": "Gradient steps scaled by running means of slope and squared slope.",
+    "use": "The usual first choice for training.",
+    "lim": "May generalise a little worse than plain SGD with momentum.",
+    "tex": "w\\leftarrow w-\\eta\\,\\hat m/(\\sqrt{\\hat v}+\\epsilon)"
+   },
+   {
+    "n": "Convexity and duality",
+    "o": "Kuhn and Tucker, 1951",
+    "does": "One valley means one answer; duality gives a second view of the same problem.",
+    "use": "Sparse recovery, SVM, beamformer design.",
+    "lim": "Deep networks are not convex."
+   },
+   {
+    "n": "Bias and variance",
+    "o": "Geman, Bienenstock and Doursat, 1992",
+    "does": "Error splits into being wrong on average and being nervous.",
+    "use": "Explains under- and overfitting.",
+    "lim": "Very large networks can behave differently (double descent).",
+    "tex": "\\mathbb E[(y-\\hat f)^2]=\\text{bias}^2+\\text{var}+\\sigma^2"
+   },
+   {
+    "n": "Regularisation",
+    "o": "Tikhonov, 1943; Hoerl and Kennard, 1970; Tibshirani, 1996",
+    "does": "Adds a price for large or many weights.",
+    "use": "Stable inverse problems, feature selection with the lasso.",
+    "lim": "The price must be tuned on separate data.",
+    "tex": "\\min_w \\|y-Xw\\|_2^2+\\lambda\\|w\\|_1"
+   },
+   {
+    "n": "Kernels",
+    "o": "Mercer, 1909; Aronszajn, 1950",
+    "does": "Inner products in a large space without going there.",
+    "use": "SVM, Gaussian processes, kernel PCA.",
+    "lim": "Cost grows with the square of the number of samples or faster.",
+    "tex": "k(x,x')=\\langle\\phi(x),\\phi(x')\\rangle"
+   },
+   {
+    "n": "Optimal transport",
+    "o": "Monge, 1781; Kantorovich, 1942",
+    "does": "The cheapest way to move one distribution onto another.",
+    "use": "Domain adaptation, comparison of spectra.",
+    "lim": "Costly without the entropic shortcut (Sinkhorn).",
+    "tex": "W=\\min_{\\gamma\\in\\Pi(a,b)}\\sum_{ij}\\gamma_{ij}C_{ij}"
+   },
+   {
+    "n": "Universal approximation",
+    "o": "Cybenko, 1989; Hornik, 1989",
+    "does": "One hidden layer that is wide enough can come close to any continuous function.",
+    "use": "Why networks can work at all.",
+    "lim": "Says nothing about training or the amount of data."
+   }
+  ]
+ },
+ {
+  "id": "feat",
+  "name": "Feature engineering",
+  "lead": "Turning raw samples into numbers that carry the answer.",
+  "topic": "l-feature",
+  "list": [
+   {
+    "n": "Time features",
+    "o": "Classical",
+    "does": "Mean, RMS, peak, skewness, kurtosis, crest factor, zero crossings.",
+    "use": "First look at vibration, EMG, sound.",
+    "lim": "Change with gain and with the length of the window.",
+    "tex": "\\mathrm{kurt}=\\frac{\\frac1N\\sum(x_i-\\bar x)^4}{\\sigma^4}"
+   },
+   {
+    "n": "Frequency features",
+    "o": "Classical",
+    "does": "Centroid, bandwidth, band power, roll-off, peaks at known frequencies.",
+    "use": "Bearings, EEG bands, music.",
+    "lim": "Speed changes move the peaks: use order tracking."
+   },
+   {
+    "n": "MFCC",
+    "o": "Davis and Mermelstein, 1980",
+    "does": "Spectrum on the scale of hearing, then logarithm and cosine transform.",
+    "use": "Speech, sound events.",
+    "lim": "Throws pitch away; weak in noise."
+   },
+   {
+    "n": "Linear prediction coefficients",
+    "o": "Itakura and Saito, 1968; Atal and Hanauer, 1971",
+    "does": "Describes a spectrum envelope by a few numbers.",
+    "use": "Speech codecs, seismic signals.",
+    "lim": "Poor for noise-like spectra with dips."
+   },
+   {
+    "n": "Wavelet and scattering features",
+    "o": "Mallat, 1989 and 2012",
+    "does": "Energy at each scale; scattering adds stability to small shifts.",
+    "use": "Faults, ECG, texture.",
+    "lim": "Choice of wavelet matters."
+   },
+   {
+    "n": "Entropy features",
+    "o": "Pincus, 1991; Bandt and Pompe, 2002; Rostaghi and Azami, 2016",
+    "does": "Regularity of a signal: sample, permutation, dispersion and multiscale forms.",
+    "use": "Rotating machines, EEG, heart rate.",
+    "lim": "Depend on length, embedding and noise: report the settings.",
+    "tex": "H=-\\sum_{\\pi}p(\\pi)\\ln p(\\pi)"
+   },
+   {
+    "n": "Cepstrum",
+    "o": "Bogert, Healy and Tukey, 1963",
+    "does": "Spectrum of the log spectrum; finds echoes and families of harmonics.",
+    "use": "Gearboxes, pitch, echoes.",
+    "lim": "Needs a clean log spectrum.",
+    "tex": "c=\\mathcal F^{-1}\\{\\log|\\mathcal F\\{x\\}|\\}"
+   },
+   {
+    "n": "Higher-order spectra",
+    "o": "Brillinger, 1965",
+    "does": "Phase ties between frequencies.",
+    "use": "Nonlinear waves, EEG, faults.",
+    "lim": "Needs very long records."
+   },
+   {
+    "n": "Topological features",
+    "o": "Edelsbrunner and others, 2002",
+    "does": "Loops and holes in the cloud of delayed samples.",
+    "use": "Periodic against chaotic signals.",
+    "lim": "Slow for long records."
+   },
+   {
+    "n": "Random convolution kernels (ROCKET)",
+    "o": "Dempster, Petitjean and Webb, 2020",
+    "does": "Thousands of random filters and a linear classifier.",
+    "use": "A strong and fast baseline for time series classification.",
+    "lim": "Hard to explain."
+   },
+   {
+    "n": "Learned features",
+    "o": "Autoencoders, 1980s; self-supervision since 2018",
+    "does": "The network finds the features itself.",
+    "use": "When much unlabelled data exist.",
+    "lim": "Needs care against shortcuts."
+   },
+   {
+    "n": "Normalisation and windows",
+    "o": "Practice",
+    "does": "Scale each channel with numbers from the training part only; cut records before splitting by source.",
+    "use": "Every project.",
+    "lim": "Windows of the same record in training and test give false success.",
+    "tex": "z=(x-\\mu_{\\text{train}})/\\sigma_{\\text{train}}"
+   }
+  ]
+ },
+ {
+  "id": "sel",
+  "name": "Feature selection",
+  "lead": "Fewer features: faster, cheaper and easier to trust.",
+  "topic": "l-feature",
+  "list": [
+   {
+    "n": "Filter methods",
+    "o": "Fisher score; mutual information (Battiti, 1994)",
+    "does": "Rank each feature by its own tie to the answer.",
+    "use": "Quick first cut of hundreds of features.",
+    "lim": "Blind to features that only work together.",
+    "tex": "F_j=\\frac{\\sum_c n_c(\\mu_{cj}-\\mu_j)^2}{\\sum_c n_c\\sigma_{cj}^2}"
+   },
+   {
+    "n": "mRMR",
+    "o": "Peng, Long and Ding, 2005",
+    "does": "Most relevant and least redundant.",
+    "use": "Gene data, vibration features.",
+    "lim": "Greedy: an early choice stays."
+   },
+   {
+    "n": "Relief family",
+    "o": "Kira and Rendell, 1992; Kononenko, 1994",
+    "does": "Rewards features that differ between near neighbours of other classes.",
+    "use": "Finds pairs that interact.",
+    "lim": "Sensitive to scaling."
+   },
+   {
+    "n": "Wrapper methods",
+    "o": "Kohavi and John, 1997",
+    "does": "Try subsets with the real model: forward, backward, floating.",
+    "use": "Small feature sets.",
+    "lim": "Slow and easy to overfit."
+   },
+   {
+    "n": "Recursive elimination",
+    "o": "Guyon and others, 2002",
+    "does": "Train, drop the weakest, repeat.",
+    "use": "SVM with many features.",
+    "lim": "Must sit inside the cross-validation."
+   },
+   {
+    "n": "Lasso and elastic net",
+    "o": "Tibshirani, 1996; Zou and Hastie, 2005",
+    "does": "Weights of weak features become exactly zero.",
+    "use": "Linear models with many inputs.",
+    "lim": "Picks one of several twins at random."
+   },
+   {
+    "n": "Tree importance and permutation",
+    "o": "Breiman, 2001",
+    "does": "How much worse the model gets when a feature is shuffled.",
+    "use": "Any model, after training.",
+    "lim": "Shared information hides importance."
+   },
+   {
+    "n": "Boruta",
+    "o": "Kursa and Rudnicki, 2010",
+    "does": "Compares each feature with shuffled copies.",
+    "use": "Finding all useful features.",
+    "lim": "Slow."
+   },
+   {
+    "n": "Stability selection",
+    "o": "Meinshausen and Bühlmann, 2010",
+    "does": "Keeps what is chosen again and again on random halves.",
+    "use": "Honest lists for papers.",
+    "lim": "Needs many runs."
+   },
+   {
+    "n": "SHAP for selection",
+    "o": "Lundberg and Lee, 2017",
+    "does": "Shares the prediction fairly among the features.",
+    "use": "Reports and audits.",
+    "lim": "Costly; correlated features share credit."
+   }
+  ]
+ },
+ {
+  "id": "class",
+  "name": "Classification and pattern recognition",
+  "lead": "Which group does this signal belong to?",
+  "topic": "l-classic",
+  "list": [
+   {
+    "n": "Nearest neighbours",
+    "o": "Fix and Hodges, 1951; Cover and Hart, 1967",
+    "does": "The label of the closest examples.",
+    "use": "Strong baseline with a good distance.",
+    "lim": "Slow with many examples, weak in many dimensions."
+   },
+   {
+    "n": "Dynamic time warping with 1-NN",
+    "o": "Sakoe and Chiba, 1978",
+    "does": "Stretches time before comparing.",
+    "use": "Gestures, ECG, speech commands.",
+    "lim": "Slow; can match nonsense."
+   },
+   {
+    "n": "Linear discriminant analysis",
+    "o": "Fisher, 1936",
+    "does": "The direction that separates the means best.",
+    "use": "Brain-computer interfaces, small data.",
+    "lim": "Assumes equal spread of the groups.",
+    "tex": "w=\\Sigma^{-1}(\\mu_1-\\mu_0)"
+   },
+   {
+    "n": "Logistic regression",
+    "o": "Cox, 1958",
+    "does": "A linear score turned into a probability.",
+    "use": "First model for every yes or no question.",
+    "lim": "Straight borders only.",
+    "tex": "p=\\sigma(w^{\\top}x+b)"
+   },
+   {
+    "n": "Naive Bayes",
+    "o": "Maron, 1961",
+    "does": "Multiplies the chances of each feature.",
+    "use": "Text, spam.",
+    "lim": "Features are rarely independent."
+   },
+   {
+    "n": "Support vector machine",
+    "o": "Boser, Guyon and Vapnik, 1992; Cortes and Vapnik, 1995",
+    "does": "The border with the widest margin.",
+    "use": "Entropy and vibration features, few samples.",
+    "lim": "C and γ need a search; slow above about 10⁵ samples.",
+    "tex": "\\min \\tfrac12\\|w\\|^2+C\\sum\\xi_i"
+   },
+   {
+    "n": "Decision tree",
+    "o": "Breiman and others, 1984",
+    "does": "Questions one after another.",
+    "use": "Rules that people can read.",
+    "lim": "Unstable alone."
+   },
+   {
+    "n": "Random forest",
+    "o": "Breiman, 2001",
+    "does": "Many trees on random parts of the data vote.",
+    "use": "Hard to beat on feature tables.",
+    "lim": "Large models; cannot extrapolate."
+   },
+   {
+    "n": "Gradient boosting",
+    "o": "Friedman, 2001; XGBoost 2016, LightGBM 2017, CatBoost 2018",
+    "does": "Each tree repairs the errors of the ones before.",
+    "use": "Winner of many contests with tables.",
+    "lim": "Overfits without early stopping."
+   },
+   {
+    "n": "Gaussian mixture",
+    "o": "Pearson, 1894; EM by Dempster, Laird and Rubin, 1977",
+    "does": "Each class is a sum of bells.",
+    "use": "Speakers, clusters with soft borders.",
+    "lim": "Number of bells must be chosen."
+   },
+   {
+    "n": "Hidden Markov model",
+    "o": "Baum, 1966; Rabiner, 1989",
+    "does": "Hidden states that change in time and emit signals.",
+    "use": "Speech before deep learning, genes, gestures.",
+    "lim": "Memory of one step only."
+   },
+   {
+    "n": "Common spatial patterns and Riemannian geometry",
+    "o": "Ramoser and others, 2000; Barachant and others, 2012",
+    "does": "Works on covariance matrices between channels.",
+    "use": "EEG, EMG, radar.",
+    "lim": "Sensitive to artefacts."
+   },
+   {
+    "n": "Tabular foundation models",
+    "o": "TabPFN: Hollmann and others, 2022 and 2025",
+    "does": "A transformer that has learned to learn; no training on your data.",
+    "use": "Small tables of features.",
+    "lim": "Limits on rows, columns and hardware."
+   },
+   {
+    "n": "Open-set recognition",
+    "o": "Scheirer and others, 2013",
+    "does": "May answer: none of the known classes.",
+    "use": "New faults, new speakers.",
+    "lim": "The threshold is a decision about risk."
+   }
+  ]
+ },
+ {
+  "id": "regr",
+  "name": "Regression and forecasting",
+  "lead": "How much, and what comes next?",
+  "topic": "l-fore",
+  "list": [
+   {
+    "n": "Linear, ridge and lasso",
+    "o": "Legendre, 1805; Hoerl and Kennard, 1970; Tibshirani, 1996",
+    "does": "A weighted sum, with a price on the weights.",
+    "use": "Calibration, soft sensors.",
+    "lim": "Straight lines."
+   },
+   {
+    "n": "Gaussian process",
+    "o": "Kriging: Krige, 1951; Rasmussen and Williams, 2006",
+    "does": "A distribution over functions, with error bars.",
+    "use": "Few and costly measurements.",
+    "lim": "Cost grows with the cube of the samples.",
+    "tex": "k(x,x')=\\sigma^2 e^{-\\|x-x'\\|^2/2\\ell^2}"
+   },
+   {
+    "n": "Partial least squares",
+    "o": "Herman Wold, 1966",
+    "does": "Directions that explain both input and answer.",
+    "use": "Spectra in chemistry.",
+    "lim": "Needs careful validation."
+   },
+   {
+    "n": "ARIMA",
+    "o": "Box and Jenkins, 1970",
+    "does": "Next value from past values and past errors.",
+    "use": "Short series, economics, load.",
+    "lim": "Linear, one series."
+   },
+   {
+    "n": "Exponential smoothing",
+    "o": "Brown, 1956; Holt, 1957; Winters, 1960",
+    "does": "Recent values count more; trend and season are added.",
+    "use": "Sales, sensors with seasons.",
+    "lim": "No outside causes."
+   },
+   {
+    "n": "State space and Kalman",
+    "o": "Kalman, 1960",
+    "does": "Predict, then correct.",
+    "use": "Navigation, tracking, trends.",
+    "lim": "Needs a model of motion and noise."
+   },
+   {
+    "n": "GARCH",
+    "o": "Engle, 1982; Bollerslev, 1986",
+    "does": "Forecasts the size of the swings.",
+    "use": "Markets, wind.",
+    "lim": "Says nothing about direction."
+   },
+   {
+    "n": "DeepAR, N-BEATS, TFT",
+    "o": "2017 to 2020",
+    "does": "One network for thousands of series.",
+    "use": "Demand, energy.",
+    "lim": "Needs many related series."
+   },
+   {
+    "n": "Linear layers on patches (DLinear, PatchTST)",
+    "o": "Zeng and others, 2022; Nie and others, 2022",
+    "does": "Simple models that made the field check its baselines.",
+    "use": "Long horizons.",
+    "lim": "Always compare with the last value and the last season."
+   },
+   {
+    "n": "Quantile regression",
+    "o": "Koenker and Bassett, 1978",
+    "does": "Learns the 10, 50 and 90 % lines.",
+    "use": "Risk, reserves.",
+    "lim": "Lines can cross.",
+    "tex": "\\rho_\\tau(u)=u(\\tau-\\mathbf 1_{u<0})"
+   },
+   {
+    "n": "Time series foundation models",
+    "o": "TimesFM, Chronos, Moirai, 2023 and 2024",
+    "does": "Trained on millions of series, used without training on yours.",
+    "use": "Quick forecasts for new series.",
+    "lim": "Check for leaked test data; often a simple model is as good."
+   },
+   {
+    "n": "Survival analysis",
+    "o": "Kaplan and Meier, 1958; Cox, 1972",
+    "does": "Time until an event, with units that have not failed yet.",
+    "use": "Remaining useful life, medicine.",
+    "lim": "Censoring must be modelled."
+   }
+  ]
+ },
+ {
+  "id": "unsup",
+  "name": "Clustering and dimension reduction",
+  "lead": "Structure without labels.",
+  "topic": "l-cluster",
+  "list": [
+   {
+    "n": "Principal component analysis",
+    "o": "Pearson, 1901; Hotelling, 1933",
+    "does": "Axes of largest spread.",
+    "use": "Many channels, noise reduction.",
+    "lim": "Spread is not meaning."
+   },
+   {
+    "n": "Independent component analysis",
+    "o": "Comon, 1994; FastICA: Hyvärinen, 1999",
+    "does": "Finds independent sources in mixtures.",
+    "use": "Eye blinks in EEG, voices.",
+    "lim": "Order and size of the sources stay unknown.",
+    "tex": "x=As"
+   },
+   {
+    "n": "Nonnegative matrix factorisation",
+    "o": "Lee and Seung, 1999",
+    "does": "Parts that only add up.",
+    "use": "Spectrograms, sources in music.",
+    "lim": "Different starts give different parts.",
+    "tex": "V\\approx WH"
+   },
+   {
+    "n": "k-means",
+    "o": "Lloyd, 1957 (published 1982); MacQueen, 1967",
+    "does": "k centres, each point to the nearest.",
+    "use": "Quick groups, codebooks.",
+    "lim": "Round groups of similar size only."
+   },
+   {
+    "n": "DBSCAN",
+    "o": "Ester and others, 1996",
+    "does": "Groups are dense places; the rest is noise.",
+    "use": "Radar points, spikes.",
+    "lim": "One density for all groups."
+   },
+   {
+    "n": "Spectral clustering",
+    "o": "Ng, Jordan and Weiss, 2001",
+    "does": "Groups on a graph of similarities.",
+    "use": "Winding shapes.",
+    "lim": "Large matrices."
+   },
+   {
+    "n": "t-SNE and UMAP",
+    "o": "van der Maaten and Hinton, 2008; McInnes and others, 2018",
+    "does": "Maps that keep neighbours together.",
+    "use": "Pictures of features.",
+    "lim": "Distances and sizes of islands mean little."
+   },
+   {
+    "n": "Dynamic mode decomposition",
+    "o": "Schmid, 2010",
+    "does": "Modes with a frequency and a growth rate.",
+    "use": "Flow, vibration, brain data.",
+    "lim": "Linear dynamics between snapshots."
+   },
+   {
+    "n": "Self-organising map",
+    "o": "Kohonen, 1982",
+    "does": "A sheet of cells that learns the shape of the data.",
+    "use": "Condition monitoring maps.",
+    "lim": "Size is chosen by hand."
+   }
+  ]
+ },
+ {
+  "id": "deep",
+  "name": "Deep networks",
+  "lead": "Layers that learn their own filters.",
+  "topic": "l-deep",
+  "list": [
+   {
+    "n": "Perceptron and multilayer network",
+    "o": "Rosenblatt, 1958",
+    "does": "Weighted sums and a bend, stacked.",
+    "use": "Tables of features.",
+    "lim": "Ignores the order of samples.",
+    "tex": "y=\\phi(Wx+b)"
+   },
+   {
+    "n": "Convolutional network",
+    "o": "Fukushima, 1980; LeCun, 1989; AlexNet, 2012",
+    "does": "The same small filters slide along the signal: a learned filter bank.",
+    "use": "Vibration, ECG, spectrograms, images.",
+    "lim": "Sees only as far as its receptive field.",
+    "tex": "y[n]=\\sum_k h[k]\\,x[n-k]"
+   },
+   {
+    "n": "Residual network",
+    "o": "He and others, 2015",
+    "does": "Shortcuts let very deep networks learn.",
+    "use": "Backbone for images and signals.",
+    "lim": "Deeper is not always better on small data.",
+    "tex": "y=x+F(x)"
+   },
+   {
+    "n": "WaveNet and temporal convolution",
+    "o": "van den Oord and others, 2016; Bai and others, 2018",
+    "does": "Dilated causal filters see seconds of raw audio.",
+    "use": "Speech, sensors.",
+    "lim": "Slow to generate sample by sample."
+   },
+   {
+    "n": "LSTM and GRU",
+    "o": "Hochreiter and Schmidhuber, 1997; Cho and others, 2014",
+    "does": "Cells with gates that keep or forget.",
+    "use": "Sequences of moderate length.",
+    "lim": "No parallel training along time."
+   },
+   {
+    "n": "U-Net",
+    "o": "Ronneberger, Fischer and Brox, 2015",
+    "does": "Down, up, and bridges between.",
+    "use": "Segmentation, denoising, diffusion.",
+    "lim": "Memory for large pictures."
+   },
+   {
+    "n": "Autoencoder and variational autoencoder",
+    "o": "Kingma and Welling, 2013",
+    "does": "Squeeze and rebuild.",
+    "use": "Anomaly detection, compression.",
+    "lim": "May also rebuild the anomalies."
+   },
+   {
+    "n": "Conformer",
+    "o": "Gulati and others, 2020",
+    "does": "Convolution for detail, attention for context.",
+    "use": "Speech recognition.",
+    "lim": "Large."
+   },
+   {
+    "n": "EEGNet and SincNet",
+    "o": "Lawhern and others, 2018; Ravanelli and Bengio, 2018",
+    "does": "Small networks whose first layers are filters that can be read.",
+    "use": "EEG, raw audio.",
+    "lim": "Small capacity."
+   },
+   {
+    "n": "Spiking networks",
+    "o": "Maass, 1997; surrogate gradients, 2019",
+    "does": "Neurons send pulses, as in the brain.",
+    "use": "Very low power chips, event cameras.",
+    "lim": "Training tools are younger."
+   },
+   {
+    "n": "Kolmogorov-Arnold networks",
+    "o": "Liu and others, 2024",
+    "does": "Learnable curves on the edges instead of weights.",
+    "use": "Small scientific problems.",
+    "lim": "Slower; gains depend on the task."
+   }
+  ]
+ },
+ {
+  "id": "attn",
+  "name": "Attention, transformers and state space models",
+  "lead": "Every sample may look at every other one, or a memory that flows.",
+  "topic": "l-attn",
+  "list": [
+   {
+    "n": "Attention",
+    "o": "Bahdanau, Cho and Bengio, 2014",
+    "does": "Looks up what matters now.",
+    "use": "Translation, event search in long records.",
+    "lim": "Weights are not a full explanation.",
+    "tex": "\\mathrm{softmax}\\!\\left(\\frac{QK^{\\top}}{\\sqrt d}\\right)V"
+   },
+   {
+    "n": "Transformer",
+    "o": "Vaswani and others, 2017",
+    "does": "Attention and small networks, stacked.",
+    "use": "Text, speech, images, signals in patches.",
+    "lim": "Cost grows with the square of the length."
+   },
+   {
+    "n": "Vision and audio transformers",
+    "o": "ViT 2020; AST 2021",
+    "does": "Cut a picture or spectrogram into patches.",
+    "use": "Sound events, pathology, satellites.",
+    "lim": "Hungry for data."
+   },
+   {
+    "n": "Flash and linear attention",
+    "o": "Dao and others, 2022; Katharopoulos and others, 2020",
+    "does": "The same attention with less memory traffic, or a cheaper approximation.",
+    "use": "Long records.",
+    "lim": "Approximation can lose sharp recall."
+   },
+   {
+    "n": "Structured state space models (S4)",
+    "o": "Gu, Goel and Ré, 2021",
+    "does": "Linear systems from control theory as layers.",
+    "use": "Very long signals.",
+    "lim": "Careful start values.",
+    "tex": "\\dot h=Ah+Bx,\\quad y=Ch"
+   },
+   {
+    "n": "Mamba",
+    "o": "Gu and Dao, 2023",
+    "does": "State space with gates that depend on the input; time linear in length.",
+    "use": "Audio, genomes, sensors.",
+    "lim": "Fixed size of memory; hybrids with attention are common."
+   },
+   {
+    "n": "xLSTM and modern RNNs",
+    "o": "RWKV 2023; Beck and others, 2024",
+    "does": "Recurrent networks with new gates and parallel training.",
+    "use": "Streaming on devices.",
+    "lim": "Smaller ecosystem."
+   },
+   {
+    "n": "Mixture of experts",
+    "o": "Jacobs and others, 1991; Shazeer and others, 2017",
+    "does": "Only a few experts work for each input.",
+    "use": "Large models at lower cost.",
+    "lim": "Needs much memory."
+   },
+   {
+    "n": "Positional encodings (RoPE)",
+    "o": "Su and others, 2021",
+    "does": "Tells the model where each sample sits.",
+    "use": "Every attention model on signals.",
+    "lim": "Lengths beyond training can fail."
+   }
+  ]
+ },
+ {
+  "id": "ssl",
+  "name": "Self-supervision and foundation models",
+  "lead": "Learn from the signal itself, then adapt to many tasks.",
+  "topic": "l-found",
+  "list": [
+   {
+    "n": "Masked modelling",
+    "o": "BERT 2018; MAE 2021",
+    "does": "Hide parts and guess them.",
+    "use": "EEG, vibration, satellite pictures.",
+    "lim": "Good guessing is not always good classification."
+   },
+   {
+    "n": "Contrastive learning",
+    "o": "CPC 2018; SimCLR 2020",
+    "does": "Two views of the same record belong together, others do not.",
+    "use": "Few labels, many records.",
+    "lim": "The views must keep the meaning.",
+    "tex": "-\\log\\frac{e^{s(z,z^+)/\\tau}}{\\sum_k e^{s(z,z_k)/\\tau}}"
+   },
+   {
+    "n": "wav2vec 2.0 and HuBERT",
+    "o": "Baevski and others, 2020; Hsu and others, 2021",
+    "does": "Speech models trained without text.",
+    "use": "Languages with few labels.",
+    "lim": "Large."
+   },
+   {
+    "n": "Whisper",
+    "o": "Radford and others, 2022",
+    "does": "Speech recognition from 680,000 hours of web audio.",
+    "use": "Transcription in many languages.",
+    "lim": "Can invent words in silence."
+   },
+   {
+    "n": "CLIP and CLAP",
+    "o": "Radford and others, 2021; 2022 for audio",
+    "does": "Ties pictures or sounds to sentences.",
+    "use": "Search by words, zero-shot labels.",
+    "lim": "Bias of web data."
+   },
+   {
+    "n": "Signal foundation models",
+    "o": "For ECG, EEG, PPG, seismic and machine data, since 2023",
+    "does": "One model for many tasks of a field.",
+    "use": "Start from it, then fine-tune.",
+    "lim": "Compare with a small model trained from zero."
+   },
+   {
+    "n": "Large language models",
+    "o": "GPT-3 2020 and successors",
+    "does": "Predict the next word, and so answer, code and plan.",
+    "use": "Reading reports, writing analysis code.",
+    "lim": "Can be wrong with confidence: check numbers by running code."
+   },
+   {
+    "n": "Fine-tuning with adapters (LoRA)",
+    "o": "Hu and others, 2021",
+    "does": "Trains a thin correction instead of all weights.",
+    "use": "Adapting large models on one graphics card.",
+    "lim": "Rank and data decide the quality.",
+    "tex": "W'=W+AB^{\\top}"
+   },
+   {
+    "n": "Retrieval-augmented generation",
+    "o": "Lewis and others, 2020",
+    "does": "Looks up documents before it answers.",
+    "use": "Manuals, standards, papers.",
+    "lim": "Bad search gives bad answers."
+   }
+  ]
+ },
+ {
+  "id": "gen",
+  "name": "Generative models",
+  "lead": "Draw new signals that look real, or repair broken ones.",
+  "topic": "l-gen",
+  "list": [
+   {
+    "n": "Generative adversarial network",
+    "o": "Goodfellow and others, 2014",
+    "does": "One network forges, one checks.",
+    "use": "Extra samples for rare faults.",
+    "lim": "Unstable; may repeat a few samples."
+   },
+   {
+    "n": "Normalising flow",
+    "o": "Rezende and Mohamed, 2015",
+    "does": "Invertible steps with exact probability.",
+    "use": "Density, anomaly scores.",
+    "lim": "Same size in and out."
+   },
+   {
+    "n": "Diffusion model",
+    "o": "Sohl-Dickstein and others, 2015; Ho and others, 2020",
+    "does": "Learns to remove noise step by step.",
+    "use": "Denoising, image reconstruction, audio.",
+    "lim": "Many steps; can invent detail in medical images.",
+    "tex": "x_t=\\sqrt{\\bar\\alpha_t}\\,x_0+\\sqrt{1-\\bar\\alpha_t}\\,\\epsilon"
+   },
+   {
+    "n": "Score matching",
+    "o": "Hyvärinen, 2005; Song and Ermon, 2019",
+    "does": "Learns the slope of the log probability.",
+    "use": "Inverse problems with a learned prior.",
+    "lim": "Needs a good noise schedule."
+   },
+   {
+    "n": "Flow matching",
+    "o": "Lipman and others, 2022",
+    "does": "Learns straight paths from noise to data.",
+    "use": "Faster image and audio generation.",
+    "lim": "Younger theory of sampling errors."
+   },
+   {
+    "n": "Neural codecs",
+    "o": "SoundStream 2021; EnCodec 2022",
+    "does": "Audio as a few tokens per second.",
+    "use": "Speech models, telephony.",
+    "lim": "Artefacts at very low rates."
+   },
+   {
+    "n": "Simulation and augmentation",
+    "o": "Practice",
+    "does": "Physics models, added noise, mixing of records.",
+    "use": "Few labels.",
+    "lim": "The test set must stay real."
+   }
+  ]
+ },
+ {
+  "id": "transfer",
+  "name": "Transfer, few labels and changing conditions",
+  "lead": "Models that survive another machine, clinic or day.",
+  "topic": "l-transfer",
+  "list": [
+   {
+    "n": "Fine-tuning",
+    "o": "Yosinski and others, 2014",
+    "does": "Start from a trained network.",
+    "use": "Images and spectrograms.",
+    "lim": "Far domains gain little."
+   },
+   {
+    "n": "Domain adaptation (MMD, CORAL)",
+    "o": "Gretton and others, 2012; Sun and Saenko, 2016",
+    "does": "Brings the features of source and target together.",
+    "use": "Another speed, load or hospital.",
+    "lim": "Can align the wrong classes."
+   },
+   {
+    "n": "Adversarial adaptation (DANN)",
+    "o": "Ganin and Lempitsky, 2015",
+    "does": "Features that hide where they come from.",
+    "use": "Cross-machine diagnosis.",
+    "lim": "Unstable training."
+   },
+   {
+    "n": "Domain generalisation",
+    "o": "Muandet and others, 2013; IRM 2019",
+    "does": "Trains for places never seen.",
+    "use": "Products that are sold everywhere.",
+    "lim": "Plain training with good validation is hard to beat."
+   },
+   {
+    "n": "Few-shot and meta learning",
+    "o": "Matching networks 2016; Prototypical networks 2017; MAML 2017",
+    "does": "Learns from one to ten examples.",
+    "use": "Rare faults and diseases.",
+    "lim": "Results swing with the choice of examples."
+   },
+   {
+    "n": "Zero-shot",
+    "o": "Lampert and others, 2009",
+    "does": "Uses descriptions of classes never seen.",
+    "use": "Compound faults.",
+    "lim": "Needs good descriptions."
+   },
+   {
+    "n": "Active learning",
+    "o": "Settles, 2009 (survey)",
+    "does": "Asks the expert about the most useful samples.",
+    "use": "Expensive labels.",
+    "lim": "Picks outliers if not careful."
+   },
+   {
+    "n": "Semi-supervised learning",
+    "o": "FixMatch: Sohn and others, 2020",
+    "does": "Few labels, many unlabelled records.",
+    "use": "Medicine, machines.",
+    "lim": "Errors can feed themselves."
+   },
+   {
+    "n": "Test-time adaptation",
+    "o": "Wang and others (TENT), 2020",
+    "does": "Keeps adjusting after delivery.",
+    "use": "Drifting sensors.",
+    "lim": "Can drift away with the sensor."
+   },
+   {
+    "n": "Continual learning",
+    "o": "EWC: Kirkpatrick and others, 2017",
+    "does": "Learns new tasks without losing old ones.",
+    "use": "Long-lived devices.",
+    "lim": "Needs a small memory of old data."
+   }
+  ]
+ },
+ {
+  "id": "rl",
+  "name": "Reinforcement learning",
+  "lead": "Learning by acting and being rewarded.",
+  "topic": "l-rl",
+  "list": [
+   {
+    "n": "Bellman equation and dynamic programming",
+    "o": "Bellman, 1957",
+    "does": "The value now is the reward plus the value next.",
+    "use": "Planning, maintenance decisions.",
+    "lim": "Needs the full model.",
+    "tex": "V(s)=\\max_a\\big[r(s,a)+\\gamma\\,\\mathbb E\\,V(s')\\big]"
+   },
+   {
+    "n": "Q-learning and DQN",
+    "o": "Watkins, 1989; Mnih and others, 2015",
+    "does": "Learns the value of each action from experience.",
+    "use": "Switching, sensor scheduling.",
+    "lim": "Needs many trials."
+   },
+   {
+    "n": "Policy gradient and actor-critic",
+    "o": "Williams, 1992; A3C 2016",
+    "does": "Improves the behaviour directly.",
+    "use": "Robots, continuous control.",
+    "lim": "Noisy slopes."
+   },
+   {
+    "n": "PPO and SAC",
+    "o": "Schulman and others, 2017; Haarnoja and others, 2018",
+    "does": "Safe small steps; or reward plus curiosity.",
+    "use": "Walking robots, beam control.",
+    "lim": "Many settings."
+   },
+   {
+    "n": "Model-based learning and world models",
+    "o": "Sutton’s Dyna, 1990; Ha and Schmidhuber, 2018; Dreamer 2019 to 2023",
+    "does": "Learns the world, then practises inside.",
+    "use": "When trials are expensive.",
+    "lim": "Errors of the model add up."
+   },
+   {
+    "n": "Offline reinforcement learning",
+    "o": "CQL: Kumar and others, 2020",
+    "does": "Learns from recorded decisions only.",
+    "use": "Hospitals, plants.",
+    "lim": "Cannot judge actions nobody tried."
+   },
+   {
+    "n": "Imitation and learning from people",
+    "o": "DAgger 2011; preferences: Christiano and others, 2017",
+    "does": "Copies experts, or learns from comparisons.",
+    "use": "Robots, language models.",
+    "lim": "Copies mistakes too."
+   },
+   {
+    "n": "Bandits",
+    "o": "Thompson, 1933; Lai and Robbins, 1985",
+    "does": "Chooses between trying and using.",
+    "use": "Adaptive radio channels, tests.",
+    "lim": "No memory of state."
+   },
+   {
+    "n": "AlphaGo to AlphaFold",
+    "o": "Silver and others, 2016; Jumper and others, 2021",
+    "does": "Search and learning together; structure from sequence.",
+    "use": "Landmarks that changed expectations.",
+    "lim": "Huge effort."
+   },
+   {
+    "n": "Reasoning by reinforcement",
+    "o": "Since 2024",
+    "does": "Rewards for answers that can be checked.",
+    "use": "Mathematics, code.",
+    "lim": "Learns to please the checker if it has holes."
+   }
+  ]
+ },
+ {
+  "id": "agent",
+  "name": "Agents",
+  "lead": "Models that plan, use tools, check and try again.",
+  "topic": "l-agent",
+  "list": [
+   {
+    "n": "Chain of thought",
+    "o": "Wei and others, 2022",
+    "does": "Writes the steps before the answer.",
+    "use": "Calculations, diagnosis reports.",
+    "lim": "The written steps may not be the real cause."
+   },
+   {
+    "n": "Tool use (ReAct, function calls)",
+    "o": "Yao and others, 2022; Schick and others, 2023",
+    "does": "The model calls programs and reads the result.",
+    "use": "Filter this file, plot, compare.",
+    "lim": "Every tool needs limits and logs."
+   },
+   {
+    "n": "Planning and memory",
+    "o": "Since 2023",
+    "does": "Splits work, keeps notes, returns to them.",
+    "use": "Long data analyses.",
+    "lim": "Small errors add up over many steps."
+   },
+   {
+    "n": "Multi-agent systems",
+    "o": "Classical; with language models since 2023",
+    "does": "Several roles: one writes, one tests, one criticises.",
+    "use": "Review of analysis code.",
+    "lim": "More cost; agreement is not proof."
+   },
+   {
+    "n": "Coding and data agents",
+    "o": "SWE-bench, 2023, as a yardstick",
+    "does": "Write, run and repair programs.",
+    "use": "Building pipelines for signals.",
+    "lim": "Test on data the agent has not seen."
+   },
+   {
+    "n": "Agents for science",
+    "o": "Since 2023",
+    "does": "Propose, simulate, measure, learn.",
+    "use": "Materials, chemistry, signal design.",
+    "lim": "A person must own the claim."
+   },
+   {
+    "n": "Agents for condition monitoring",
+    "o": "Since 2024",
+    "does": "Read sensors, manuals and history, then suggest an action.",
+    "use": "Maintenance, hospitals.",
+    "lim": "Suggestions only; a person decides."
+   },
+   {
+    "n": "Protocols (MCP, A2A)",
+    "o": "2024 and 2025",
+    "does": "Common ways to connect tools and agents.",
+    "use": "Sharing instruments and databases.",
+    "lim": "Rights must be narrow; text from outside can carry hidden orders."
+   },
+   {
+    "n": "Safety and evaluation",
+    "o": "Ongoing",
+    "does": "Sandboxes, permissions, tests with traps.",
+    "use": "Every use on real systems.",
+    "lim": "Never finished."
+   }
+  ]
+ },
+ {
+  "id": "graph",
+  "name": "Graphs and geometry",
+  "lead": "When sensors form a network.",
+  "topic": "l-graph",
+  "list": [
+   {
+    "n": "Graph Fourier transform",
+    "o": "Shuman and others, 2013; Sandryhaila and Moura, 2013",
+    "does": "Frequencies on a network: slow means neighbours agree.",
+    "use": "Sensor nets, brain regions.",
+    "lim": "The graph must be known.",
+    "tex": "\\hat x=U^{\\top}x,\\quad L=U\\Lambda U^{\\top}"
+   },
+   {
+    "n": "Graph convolution and attention",
+    "o": "Kipf and Welling, 2016; Veličković and others, 2017",
+    "does": "Each node learns from its neighbours.",
+    "use": "Power grids, traffic, molecules.",
+    "lim": "Too many layers make all nodes equal."
+   },
+   {
+    "n": "Spatio-temporal graph networks",
+    "o": "Yu, Yin and Zhu, 2017; Li and others, 2017",
+    "does": "Space by graph, time by convolution or recurrence.",
+    "use": "Traffic, weather stations, EEG.",
+    "lim": "Large memory."
+   },
+   {
+    "n": "Equivariant networks",
+    "o": "Cohen and Welling, 2016",
+    "does": "Turn the input and the output turns too.",
+    "use": "Molecules, 3D scans.",
+    "lim": "More complex layers."
+   }
+  ]
+ },
+ {
+  "id": "phys",
+  "name": "Physics inside the model",
+  "lead": "Equations as teachers.",
+  "topic": "l-phys",
+  "list": [
+   {
+    "n": "Physics-informed networks",
+    "o": "Raissi, Perdikaris and Karniadakis, 2019",
+    "does": "The equation is part of the error.",
+    "use": "Heat, flow, waves with few sensors.",
+    "lim": "Hard to train for stiff or chaotic systems.",
+    "tex": "L=L_{\\text{data}}+\\lambda\\,\\|\\mathcal N[u]\\|^2"
+   },
+   {
+    "n": "Neural operators",
+    "o": "DeepONet 2019; Fourier neural operator 2020",
+    "does": "Learn the map from one field to another.",
+    "use": "Weather, fast simulation.",
+    "lim": "Need many simulations first."
+   },
+   {
+    "n": "Equation discovery (SINDy)",
+    "o": "Brunton, Proctor and Kutz, 2016",
+    "does": "Finds a short equation in data.",
+    "use": "Vibration, flow.",
+    "lim": "Noise hurts the derivatives."
+   },
+   {
+    "n": "Deep unfolding",
+    "o": "Gregor and LeCun, 2010",
+    "does": "Steps of an algorithm become layers.",
+    "use": "Sparse recovery, MRI, radio detection.",
+    "lim": "Tied to one problem."
+   },
+   {
+    "n": "Plug-and-play priors",
+    "o": "Venkatakrishnan and others, 2013",
+    "does": "A denoiser inside a classical solver.",
+    "use": "Tomography, deblurring.",
+    "lim": "Convergence needs conditions."
+   },
+   {
+    "n": "Hybrid digital twin",
+    "o": "Practice",
+    "does": "A physical model whose errors are learned.",
+    "use": "Batteries, turbines.",
+    "lim": "The physical part must be right first."
+   }
+  ]
+ },
+ {
+  "id": "trust",
+  "name": "Trust: explain, doubt, protect",
+  "lead": "What a model must show before people rely on it.",
+  "topic": "l-xai",
+  "list": [
+   {
+    "n": "SHAP and LIME",
+    "o": "Ribeiro and others, 2016; Lundberg and Lee, 2017",
+    "does": "Which inputs pushed the answer.",
+    "use": "Reports for engineers and doctors.",
+    "lim": "Explain the model, not the world."
+   },
+   {
+    "n": "Grad-CAM and integrated gradients",
+    "o": "Selvaraju and others, 2017; Sundararajan and others, 2017",
+    "does": "Heat map over the signal or picture.",
+    "use": "Check that the network looks at the R peak, not at the label.",
+    "lim": "Maps can look right by chance: run sanity checks."
+   },
+   {
+    "n": "Mechanistic interpretability",
+    "o": "Since 2020",
+    "does": "Reads the circuits inside a network.",
+    "use": "Large language models.",
+    "lim": "Early research."
+   },
+   {
+    "n": "Calibration",
+    "o": "Platt, 1999; temperature scaling: Guo and others, 2017",
+    "does": "80 % sure should be right 80 % of the time.",
+    "use": "Alarms, medicine.",
+    "lim": "Breaks when the data change."
+   },
+   {
+    "n": "Conformal prediction",
+    "o": "Vovk and others, 1990s and 2005",
+    "does": "A set of answers with a promised hit rate.",
+    "use": "Any model, without retraining.",
+    "lim": "The promise is an average and needs similar data.",
+    "tex": "P(y\\in C(x))\\ge 1-\\alpha"
+   },
+   {
+    "n": "Ensembles and Monte Carlo dropout",
+    "o": "Gal and Ghahramani, 2016; Lakshminarayanan and others, 2017",
+    "does": "Disagreement shows doubt.",
+    "use": "Out-of-range inputs.",
+    "lim": "More computing."
+   },
+   {
+    "n": "Federated learning",
+    "o": "McMahan and others, 2017",
+    "does": "The model travels, the data stay at home.",
+    "use": "Hospitals, wind farms, phones.",
+    "lim": "Different data at each place; updates can still leak.",
+    "tex": "w\\leftarrow\\sum_k\\frac{n_k}{n}w_k"
+   },
+   {
+    "n": "Differential privacy",
+    "o": "Dwork and others, 2006",
+    "does": "Adds noise so that no single person shows.",
+    "use": "Health statistics, federated training.",
+    "lim": "Costs accuracy."
+   },
+   {
+    "n": "Adversarial examples and attacks",
+    "o": "Szegedy and others, 2013",
+    "does": "Tiny changes that fool a network.",
+    "use": "Security of radio, voice and vision.",
+    "lim": "Defence is a race."
+   },
+   {
+    "n": "Anomaly detection (isolation forest, one-class SVM)",
+    "o": "Liu and others, 2008; Schölkopf and others, 2001",
+    "does": "Learns normal, flags the rest.",
+    "use": "Machines, networks, hearts.",
+    "lim": "Normal changes too."
+   }
+  ]
+ },
+ {
+  "id": "edge",
+  "name": "Small, fast and frugal",
+  "lead": "From the data centre to a coin cell.",
+  "topic": "l-edge",
+  "list": [
+   {
+    "n": "Quantisation",
+    "o": "Jacob and others, 2018",
+    "does": "8 bits or fewer instead of 32.",
+    "use": "Microcontrollers, phones.",
+    "lim": "Test the accuracy again."
+   },
+   {
+    "n": "Pruning",
+    "o": "LeCun, 1989; Han and others, 2015",
+    "does": "Removes weights that do little.",
+    "use": "Smaller downloads.",
+    "lim": "Speed gains need the right hardware."
+   },
+   {
+    "n": "Distillation",
+    "o": "Hinton, Vinyals and Dean, 2015",
+    "does": "A small model learns from a large one.",
+    "use": "Keyword spotting, wearables.",
+    "lim": "Inherits errors."
+   },
+   {
+    "n": "TinyML",
+    "o": "Warden and Situnayake, 2019",
+    "does": "Models in kilobytes, at milliwatts.",
+    "use": "Always-on sensors.",
+    "lim": "Very little memory."
+   },
+   {
+    "n": "Neuromorphic chips",
+    "o": "Mead, 1990; TrueNorth 2014; Loihi 2018",
+    "does": "Compute where the memory is, only when a pulse comes.",
+    "use": "Event cameras, hearing.",
+    "lim": "Small community of tools."
+   },
+   {
+    "n": "Hardware-aware search",
+    "o": "2018 onwards",
+    "does": "Lets a program look for the best small network.",
+    "use": "Products in large numbers.",
+    "lim": "Expensive search."
+   }
+  ]
+ }
+]

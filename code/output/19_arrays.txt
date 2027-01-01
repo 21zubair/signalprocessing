@@ -1,0 +1,3 @@
+found direction: 25.0 degrees
+gain against independent noise: 9.0 dB
+largest distance without aliasing: 57 mm

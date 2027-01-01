@@ -1,0 +1,1682 @@
+{
+ "climate": [
+  {
+   "y": 1896,
+   "by": "Arrhenius",
+   "w": "Estimates how carbon dioxide warms the ground.",
+   "t": "On the influence of carbonic acid in the air upon the temperature of the ground"
+  },
+  {
+   "y": 1958,
+   "by": "Keeling",
+   "w": "Starts the carbon dioxide record of Mauna Loa.",
+   "t": "The Concentration and Isotopic Abundances of Carbon Dioxide in the Atmosphere"
+  },
+  {
+   "y": 1976,
+   "by": "Hays, Imbrie, Shackleton",
+   "w": "Spectra of sea floor cores show the rhythm of Earth’s orbit.",
+   "t": "Variations in the Earth's Orbit: Pacemaker of the Ice Ages"
+  },
+  {
+   "y": 1990,
+   "by": "Cleveland",
+   "w": "STL splits a series into trend, season and rest."
+  },
+  {
+   "y": 1993,
+   "by": "Hasselmann",
+   "w": "Optimal fingerprints separate human influence from natural swings.",
+   "t": "Optimal Fingerprints for the Detection of Time-dependent Climate Change"
+  },
+  {
+   "y": 2002,
+   "by": "GRACE mission",
+   "w": "Two satellites weigh ice and ground water each month."
+  }
+ ],
+ "tide": [
+  {
+   "y": 1775,
+   "by": "Laplace",
+   "w": "Writes the dynamic equations of the tides."
+  },
+  {
+   "y": 1872,
+   "by": "Kelvin",
+   "w": "Builds a machine that adds the harmonics and predicts tides."
+  },
+  {
+   "y": 1921,
+   "by": "Doodson",
+   "w": "Lists hundreds of tidal lines.",
+   "t": "The harmonic development of the tide-generating potential"
+  },
+  {
+   "y": 1972,
+   "by": "Godin",
+   "w": "Describes modern tidal analysis."
+  },
+  {
+   "y": 1992,
+   "by": "TOPEX/Poseidon",
+   "w": "Measures sea level from space to a few centimetres."
+  },
+  {
+   "y": 2002,
+   "by": "Pawlowicz",
+   "w": "T_TIDE makes harmonic analysis with error bars open to everybody.",
+   "t": "Classical tidal harmonic analysis including error estimates in MATLAB using T_TIDE"
+  }
+ ],
+ "exo": [
+  {
+   "y": 1976,
+   "by": "Lomb",
+   "w": "Least squares spectrum for uneven samples.",
+   "t": "Least-squares frequency analysis of unequally spaced data"
+  },
+  {
+   "y": 1995,
+   "by": "Mayor, Queloz",
+   "w": "First planet around a star like the Sun.",
+   "t": "A Jupiter-mass companion to a solar-type star"
+  },
+  {
+   "y": 2000,
+   "by": "Charbonneau",
+   "w": "First planet seen crossing its star.",
+   "t": "Detection of Planetary Transits Across a Sun-like Star"
+  },
+  {
+   "y": 2002,
+   "by": "Kovács",
+   "w": "Box least squares finds transits.",
+   "t": "A box-fitting algorithm in the search for periodic transits"
+  },
+  {
+   "y": 2010,
+   "by": "Borucki",
+   "w": "Kepler watches 150,000 stars.",
+   "t": "Kepler Planet-Detection Mission: Introduction and First Results"
+  },
+  {
+   "y": 2018,
+   "by": "Shallue, Vanderburg",
+   "w": "A neural network finds an eighth planet of Kepler-90.",
+   "t": "Identifying Exoplanets with Deep Learning: A Five-planet Resonant Chain around Kepler-80 and an Eighth Planet around Kepler-90"
+  }
+ ],
+ "seis": [
+  {
+   "y": 1889,
+   "by": "von Rebeur-Paschwitz",
+   "w": "Records in Potsdam an earthquake from Japan."
+  },
+  {
+   "y": 1935,
+   "by": "Richter",
+   "w": "Introduces the magnitude scale.",
+   "t": "An instrumental earthquake magnitude scale"
+  },
+  {
+   "y": 1954,
+   "by": "Robinson",
+   "w": "Predictive deconvolution begins digital seismology."
+  },
+  {
+   "y": 1978,
+   "by": "Allen",
+   "w": "STA/LTA picks arrivals automatically.",
+   "t": "Automatic earthquake recognition and timing from single traces"
+  },
+  {
+   "y": 2019,
+   "by": "Zhu, Beroza",
+   "w": "PhaseNet picks phases with a U-Net.",
+   "t": "PhaseNet: a deep-neural-network-based seismic arrival-time picking method"
+  },
+  {
+   "y": 2020,
+   "by": "Mousavi",
+   "w": "One transformer detects and picks.",
+   "t": "Earthquake transformer—an attentive deep-learning model for simultaneous earthquake detection and phase picking"
+  }
+ ],
+ "gw": [
+  {
+   "y": 1916,
+   "by": "Einstein",
+   "w": "Predicts gravitational waves."
+  },
+  {
+   "y": 1975,
+   "by": "Hulse, Taylor",
+   "w": "A double pulsar that loses energy as predicted.",
+   "t": "Discovery of a pulsar in a binary system"
+  },
+  {
+   "y": 1991,
+   "by": "Sathyaprakash, Dhurandhar",
+   "w": "Banks of templates for matched filters.",
+   "t": "Choice of filters for the detection of gravitational waves from coalescing binaries"
+  },
+  {
+   "y": 2015,
+   "by": "LIGO",
+   "w": "First wave seen on 14 September, published in 2016.",
+   "t": "Observation of Gravitational Waves from a Binary Black Hole Merger"
+  },
+  {
+   "y": 2018,
+   "by": "George, Huerta",
+   "w": "Deep filtering: a network instead of a template bank.",
+   "t": "Deep neural networks to enable real-time multimessenger astrophysics"
+  },
+  {
+   "y": 2023,
+   "by": "Pulsar timing arrays",
+   "w": "Evidence for a background hum of slow waves.",
+   "t": "The NANOGrav 15 yr Data Set: Evidence for a Gravitational-wave Background"
+  }
+ ],
+ "weather": [
+  {
+   "y": 1922,
+   "by": "Richardson",
+   "w": "Dreams of weather by calculation."
+  },
+  {
+   "y": 1950,
+   "by": "Charney",
+   "w": "First numerical forecast on the ENIAC.",
+   "t": "Numerical Integration of the Barotropic Vorticity Equation"
+  },
+  {
+   "y": 1963,
+   "by": "Lorenz",
+   "w": "Finds chaos in a small weather model.",
+   "t": "Deterministic Nonperiodic Flow"
+  },
+  {
+   "y": 1994,
+   "by": "Evensen",
+   "w": "The ensemble Kalman filter.",
+   "t": "Sequential data assimilation with a nonlinear quasi-geostrophic model using Monte Carlo methods to forecast error statistics"
+  },
+  {
+   "y": 2023,
+   "by": "Bi; Lam",
+   "w": "Pangu-Weather and GraphCast forecast ten days within minutes.",
+   "t": "Learning skillful medium-range global weather forecasting"
+  },
+  {
+   "y": 2024,
+   "by": "Price",
+   "w": "GenCast draws whole ensembles with diffusion.",
+   "t": "Probabilistic weather forecasting with machine learning"
+  }
+ ],
+ "pulsar": [
+  {
+   "y": 1932,
+   "by": "Jansky",
+   "w": "Hears radio noise from the Milky Way."
+  },
+  {
+   "y": 1967,
+   "by": "Bell, Hewish",
+   "w": "Discovery of the first pulsar.",
+   "t": "Observation of a Rapidly Pulsating Radio Source"
+  },
+  {
+   "y": 1974,
+   "by": "Högbom",
+   "w": "CLEAN repairs pictures of radio arrays."
+  },
+  {
+   "y": 1982,
+   "by": "Backer",
+   "w": "The first millisecond pulsar.",
+   "t": "A millisecond pulsar"
+  },
+  {
+   "y": 2007,
+   "by": "Lorimer",
+   "w": "The first fast radio burst.",
+   "t": "A Bright Millisecond Radio Burst of Extragalactic Origin"
+  },
+  {
+   "y": 2019,
+   "by": "Event Horizon Telescope",
+   "w": "Picture of the shadow of a black hole.",
+   "t": "First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole"
+  }
+ ],
+ "crops": [
+  {
+   "y": 1974,
+   "by": "Rouse",
+   "w": "Vegetation index from satellite colours."
+  },
+  {
+   "y": 1979,
+   "by": "Tucker",
+   "w": "Shows why red and near infrared work.",
+   "t": "Red and photographic infrared linear combinations for monitoring vegetation"
+  },
+  {
+   "y": 1994,
+   "by": "GPS in farming",
+   "w": "Yield maps and variable spraying come to the field."
+  },
+  {
+   "y": 2015,
+   "by": "Ronneberger",
+   "w": "U-Net, later used for leaves and fields."
+  },
+  {
+   "y": 2016,
+   "by": "Mohanty",
+   "w": "A deep network names plant diseases from leaf photos.",
+   "t": "Using Deep Learning for Image-Based Plant Disease Detection"
+  }
+ ],
+ "ecg": [
+  {
+   "y": 1887,
+   "by": "Waller",
+   "w": "First human electrocardiogram.",
+   "t": "A demonstration on man of electromotive changes accompanying the heart's beat"
+  },
+  {
+   "y": 1901,
+   "by": "Einthoven",
+   "w": "String galvanometer; names the waves."
+  },
+  {
+   "y": 1942,
+   "by": "Goldberger",
+   "w": "Completes the 12 leads."
+  },
+  {
+   "y": 1985,
+   "by": "Pan, Tompkins",
+   "w": "QRS detector in real time.",
+   "t": "A Real-Time QRS Detection Algorithm"
+  },
+  {
+   "y": 2001,
+   "by": "Moody, Mark",
+   "w": "The MIT-BIH database becomes the common yardstick.",
+   "t": "The impact of the MIT-BIH Arrhythmia Database"
+  },
+  {
+   "y": 2019,
+   "by": "Hannun",
+   "w": "A deep network reads rhythms like cardiologists.",
+   "t": "Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using a deep neural network"
+  }
+ ],
+ "ppg": [
+  {
+   "y": 1937,
+   "by": "Hertzman",
+   "w": "Describes photoplethysmography."
+  },
+  {
+   "y": 1974,
+   "by": "Aoyagi",
+   "w": "Idea of pulse oximetry from two colours."
+  },
+  {
+   "y": 2007,
+   "by": "Allen",
+   "w": "The standard review of the method.",
+   "t": "Photoplethysmography and its application in clinical physiological measurement"
+  },
+  {
+   "y": 2008,
+   "by": "Verkruysse",
+   "w": "Pulse from an ordinary camera.",
+   "t": "Remote plethysmographic imaging using ambient light"
+  },
+  {
+   "y": 2015,
+   "by": "Zhang",
+   "w": "TROIKA keeps the heart rate during running.",
+   "t": "TROIKA: A General Framework for Heart Rate Monitoring Using Wrist-Type Photoplethysmographic Signals During Intensive Physical Exercise"
+  },
+  {
+   "y": 2019,
+   "by": "Perez",
+   "w": "A watch study with more than 400,000 people looks for atrial fibrillation.",
+   "t": "Large-Scale Assessment of a Smartwatch to Identify Atrial Fibrillation"
+  }
+ ],
+ "eeg": [
+  {
+   "y": 1875,
+   "by": "Caton",
+   "w": "Currents on animal brains."
+  },
+  {
+   "y": 1929,
+   "by": "Berger",
+   "w": "First report of the human EEG.",
+   "t": "Über das Elektrenkephalogramm des Menschen"
+  },
+  {
+   "y": 1965,
+   "by": "Sutton",
+   "w": "The P300 wave answers to surprise.",
+   "t": "Evoked-Potential Correlates of Stimulus Uncertainty"
+  },
+  {
+   "y": 1988,
+   "by": "Farwell, Donchin",
+   "w": "Spelling with the P300.",
+   "t": "Talking off the top of your head: toward a mental prosthesis utilizing event-related brain potentials"
+  },
+  {
+   "y": 1996,
+   "by": "Makeig",
+   "w": "Independent components clean the EEG."
+  },
+  {
+   "y": 2018,
+   "by": "Lawhern",
+   "w": "EEGNet, a small network for many tasks.",
+   "t": "EEGNet: a compact convolutional neural network for EEG-based brain–computer interfaces"
+  },
+  {
+   "y": 2023,
+   "by": "Willett",
+   "w": "Speech from a paralysed person at 62 words per minute.",
+   "t": "A high-performance speech neuroprosthesis"
+  }
+ ],
+ "emg": [
+  {
+   "y": 1849,
+   "by": "du Bois-Reymond",
+   "w": "Current from a human muscle."
+  },
+  {
+   "y": 1929,
+   "by": "Adrian, Bronk",
+   "w": "The concentric needle shows single motor units.",
+   "t": "The discharge of impulses in motor nerve fibres"
+  },
+  {
+   "y": 1993,
+   "by": "Hudgins",
+   "w": "Pattern recognition drives a hand prosthesis.",
+   "t": "A new strategy for multifunction myoelectric control"
+  },
+  {
+   "y": 1997,
+   "by": "De Luca",
+   "w": "How to use surface EMG, and how not to.",
+   "t": "The Use of Surface Electromyography in Biomechanics"
+  },
+  {
+   "y": 2014,
+   "by": "Atzori",
+   "w": "Ninapro: open data of hand movements.",
+   "t": "Electromyography data for non-invasive naturally-controlled robotic hand prostheses"
+  },
+  {
+   "y": 2016,
+   "by": "Negro",
+   "w": "Decomposition of high-density EMG.",
+   "t": "Multi-channel intramuscular and surface EMG decomposition by convolutive blind source separation"
+  }
+ ],
+ "spike": [
+  {
+   "y": 1952,
+   "by": "Hodgkin, Huxley",
+   "w": "Equations of the action potential.",
+   "t": "A quantitative description of membrane current and its application to conduction and excitation in nerve"
+  },
+  {
+   "y": 1957,
+   "by": "Hubel",
+   "w": "Tungsten electrode for single cells.",
+   "t": "Tungsten Microelectrode for Recording from Single Units"
+  },
+  {
+   "y": 2004,
+   "by": "Quiroga",
+   "w": "Spike sorting with wavelets and clustering.",
+   "t": "Unsupervised Spike Detection and Sorting with Wavelets and Superparamagnetic Clustering"
+  },
+  {
+   "y": 2017,
+   "by": "Jun",
+   "w": "Neuropixels: 960 sites on one shank.",
+   "t": "Fully integrated silicon probes for high-density recording of neural activity"
+  },
+  {
+   "y": 2024,
+   "by": "Pachitariu",
+   "w": "Kilosort 4 sorts thousands of units.",
+   "t": "Spike sorting with Kilosort4"
+  }
+ ],
+ "cell": [
+  {
+   "y": 1665,
+   "by": "Hooke",
+   "w": "Micrographia names the cell."
+  },
+  {
+   "y": 1953,
+   "by": "Zernike",
+   "w": "Nobel Prize for phase contrast."
+  },
+  {
+   "y": 1979,
+   "by": "Otsu",
+   "w": "The automatic threshold.",
+   "t": "A Threshold Selection Method from Gray-Level Histograms"
+  },
+  {
+   "y": 2015,
+   "by": "Ronneberger",
+   "w": "U-Net segments cells from few examples.",
+   "t": "U-Net: Convolutional Networks for Biomedical Image Segmentation"
+  },
+  {
+   "y": 2021,
+   "by": "Stringer",
+   "w": "Cellpose works on many cell types at once.",
+   "t": "Cellpose: a generalist algorithm for cellular segmentation"
+  },
+  {
+   "y": 2024,
+   "by": "Chen",
+   "w": "UNI, a foundation model for tissue.",
+   "t": "Towards a general-purpose foundation model for computational pathology"
+  }
+ ],
+ "protein": [
+  {
+   "y": 1958,
+   "by": "Kendrew",
+   "w": "First structure of a protein.",
+   "t": "A Three-Dimensional Model of the Myoglobin Molecule Obtained by X-Ray Analysis"
+  },
+  {
+   "y": 1973,
+   "by": "Anfinsen",
+   "w": "The sequence holds the structure.",
+   "t": "Principles that Govern the Folding of Protein Chains"
+  },
+  {
+   "y": 1990,
+   "by": "Altschul",
+   "w": "BLAST searches sequences.",
+   "t": "Basic local alignment search tool"
+  },
+  {
+   "y": 2021,
+   "by": "Jumper",
+   "w": "AlphaFold 2 reaches the accuracy of experiments for many proteins.",
+   "t": "Highly accurate protein structure prediction with AlphaFold"
+  },
+  {
+   "y": 2023,
+   "by": "Lin",
+   "w": "Structures from a language model of proteins.",
+   "t": "Evolutionary-scale prediction of atomic-level protein structure with a language model"
+  }
+ ],
+ "speech": [
+  {
+   "y": 1939,
+   "by": "Dudley",
+   "w": "The vocoder."
+  },
+  {
+   "y": 1952,
+   "by": "Davis",
+   "w": "A machine that hears ten digits.",
+   "t": "Automatic Recognition of Spoken Digits"
+  },
+  {
+   "y": 1971,
+   "by": "Atal, Hanauer",
+   "w": "Linear prediction of speech.",
+   "t": "Speech Analysis and Synthesis by Linear Prediction of the Speech Wave"
+  },
+  {
+   "y": 1980,
+   "by": "Davis, Mermelstein",
+   "w": "Compares features; MFCC win.",
+   "t": "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences"
+  },
+  {
+   "y": 1989,
+   "by": "Rabiner",
+   "w": "The tutorial on hidden Markov models.",
+   "t": "A tutorial on hidden Markov models and selected applications in speech recognition"
+  },
+  {
+   "y": 2012,
+   "by": "Hinton",
+   "w": "Deep networks replace mixtures.",
+   "t": "Deep Neural Networks for Acoustic Modeling in Speech Recognition: The Shared Views of Four Research Groups"
+  },
+  {
+   "y": 2022,
+   "by": "Radford",
+   "w": "Whisper, trained on 680,000 hours."
+  }
+ ],
+ "music": [
+  {
+   "y": 1822,
+   "by": "Fourier",
+   "w": "Any tone as a sum of sines."
+  },
+  {
+   "y": 1965,
+   "by": "Risset, Mathews",
+   "w": "Analysis and synthesis of trumpet tones by computer."
+  },
+  {
+   "y": 1973,
+   "by": "Chowning",
+   "w": "FM synthesis.",
+   "t": "The Synthesis of Complex Audio Spectra by Means of Frequency Modulation"
+  },
+  {
+   "y": 2002,
+   "by": "Tzanetakis, Cook",
+   "w": "Names the genre of a song.",
+   "t": "Musical genre classification of audio signals"
+  },
+  {
+   "y": 2003,
+   "by": "Wang",
+   "w": "Finds a song from a few seconds."
+  },
+  {
+   "y": 2019,
+   "by": "Défossez",
+   "w": "Demucs splits songs into instruments."
+  }
+ ],
+ "sonar": [
+  {
+   "y": 1912,
+   "by": "Fessenden and others",
+   "w": "After the Titanic, echoes are used to find ice."
+  },
+  {
+   "y": 1917,
+   "by": "Langevin",
+   "w": "Quartz transducer for underwater ultrasound."
+  },
+  {
+   "y": 1971,
+   "by": "Payne, McVay",
+   "w": "Songs of humpback whales.",
+   "t": "Songs of Humpback Whales"
+  },
+  {
+   "y": 1975,
+   "by": "Urick",
+   "w": "Principles of Underwater Sound, the handbook of the sonar equation."
+  },
+  {
+   "y": 1999,
+   "by": "Stojanovic and others",
+   "w": "Coherent acoustic modems become practical."
+  },
+  {
+   "y": 2020,
+   "by": "Shiu",
+   "w": "Deep networks hear right whales.",
+   "t": "Deep neural networks for automated detection of marine mammal species"
+  }
+ ],
+ "quiet": [
+  {
+   "y": 1936,
+   "by": "Lueg",
+   "w": "Patent for sound against sound."
+  },
+  {
+   "y": 1960,
+   "by": "Widrow, Hoff",
+   "w": "The LMS algorithm."
+  },
+  {
+   "y": 1975,
+   "by": "Widrow",
+   "w": "Adaptive noise cancelling.",
+   "t": "Adaptive noise cancelling: Principles and applications"
+  },
+  {
+   "y": 1981,
+   "by": "Burgess; Widrow",
+   "w": "The filtered-x LMS makes it work through a loudspeaker.",
+   "t": "Active adaptive sound control in a duct: A computer simulation"
+  },
+  {
+   "y": 1989,
+   "by": "Aviation headsets",
+   "w": "Active headsets reach pilots."
+  },
+  {
+   "y": 2021,
+   "by": "Zhang, Wang",
+   "w": "Deep ANC for nonlinear paths.",
+   "t": "Deep ANC: A deep learning approach to active noise control"
+  }
+ ],
+ "machine": [
+  {
+   "y": 1963,
+   "by": "Bogert, Healy, Tukey",
+   "w": "The cepstrum finds echoes, later gear faults."
+  },
+  {
+   "y": 1974,
+   "by": "Darlow",
+   "w": "High-frequency resonance, the envelope method."
+  },
+  {
+   "y": 1984,
+   "by": "McFadden, Smith",
+   "w": "Model of a bearing with one defect.",
+   "t": "Model for the vibration produced by a single point defect in a rolling element bearing"
+  },
+  {
+   "y": 2006,
+   "by": "Antoni",
+   "w": "Spectral kurtosis shows where to filter.",
+   "t": "The spectral kurtosis: a useful tool for characterising non-stationary signals"
+  },
+  {
+   "y": 2011,
+   "by": "Randall, Antoni",
+   "w": "The tutorial of bearing diagnostics.",
+   "t": "Rolling element bearing diagnostics—A tutorial"
+  },
+  {
+   "y": 2017,
+   "by": "Zhang",
+   "w": "A deep network on raw vibration, tested on other loads.",
+   "t": "A New Deep Learning Model for Fault Diagnosis with Good Anti-Noise and Domain Adaptation Ability on Raw Vibration Signals"
+  },
+  {
+   "y": 2020,
+   "by": "Lei",
+   "w": "Review and road map of learning for fault diagnosis.",
+   "t": "Applications of machine learning to machine fault diagnosis: A review and roadmap"
+  }
+ ],
+ "bridge": [
+  {
+   "y": 1940,
+   "by": "Tacoma Narrows",
+   "w": "A bridge shakes itself apart in the wind."
+  },
+  {
+   "y": 1979,
+   "by": "Cawley, Adams",
+   "w": "Finds damage from changed frequencies.",
+   "t": "The location of defects in structures from measurements of natural frequencies"
+  },
+  {
+   "y": 1996,
+   "by": "Van Overschee, De Moor",
+   "w": "Subspace identification."
+  },
+  {
+   "y": 2007,
+   "by": "Farrar, Worden",
+   "w": "Structural health monitoring as pattern recognition.",
+   "t": "An introduction to structural health monitoring"
+  },
+  {
+   "y": 2017,
+   "by": "Cha",
+   "w": "Cracks found by a convolutional network.",
+   "t": "Deep Learning-Based Crack Damage Detection Using Convolutional Neural Networks"
+  }
+ ],
+ "grid": [
+  {
+   "y": 1918,
+   "by": "Fortescue",
+   "w": "Symmetrical components."
+  },
+  {
+   "y": 1983,
+   "by": "Phadke",
+   "w": "Phasor from samples in real time.",
+   "t": "A New Measurement Technique for Tracking Voltage Phasors, Local System Frequency, and Rate of Change of Frequency"
+  },
+  {
+   "y": 1992,
+   "by": "Hart",
+   "w": "Devices found in the load of a house.",
+   "t": "Nonintrusive appliance load monitoring"
+  },
+  {
+   "y": 2003,
+   "by": "Blackout in America",
+   "w": "Shows the need for synchronised measurement."
+  },
+  {
+   "y": 2015,
+   "by": "Kelly, Knottenbelt",
+   "w": "Neural load monitoring.",
+   "t": "Neural NILM: Deep Neural Networks Applied to Energy Disaggregation"
+  }
+ ],
+ "imu": [
+  {
+   "y": 1908,
+   "by": "Anschütz-Kaempfe",
+   "w": "The gyrocompass."
+  },
+  {
+   "y": 1960,
+   "by": "Kalman",
+   "w": "The filter that flew to the Moon.",
+   "t": "A New Approach to Linear Filtering and Prediction Problems"
+  },
+  {
+   "y": 1966,
+   "by": "Allan",
+   "w": "Variance for clocks, later for gyros.",
+   "t": "Statistics of atomic frequency standards"
+  },
+  {
+   "y": 1991,
+   "by": "MEMS airbag sensor",
+   "w": "Accelerometers on a chip reach cars."
+  },
+  {
+   "y": 2011,
+   "by": "Madgwick",
+   "w": "Attitude with very little computing.",
+   "t": "Estimation of IMU and MARG orientation using a gradient descent algorithm"
+  },
+  {
+   "y": 2013,
+   "by": "Anguita",
+   "w": "Open data of activities from a phone."
+  }
+ ],
+ "motor": [
+  {
+   "y": 1888,
+   "by": "Tesla; Ferraris",
+   "w": "The induction motor."
+  },
+  {
+   "y": 1982,
+   "by": "Williamson, Smith",
+   "w": "Currents with broken bars.",
+   "t": "Steady-state analysis of 3-phase cage motors with rotor-bar and end-ring faults"
+  },
+  {
+   "y": 1995,
+   "by": "Schoen",
+   "w": "Bearing damage seen in the current.",
+   "t": "Motor bearing damage detection using stator current monitoring"
+  },
+  {
+   "y": 2000,
+   "by": "Benbouzid",
+   "w": "Review of current signature analysis.",
+   "t": "A review of induction motors signature analysis as a medium for faults detection"
+  },
+  {
+   "y": 2016,
+   "by": "Ince",
+   "w": "Motor faults with a one-dimensional CNN.",
+   "t": "Real-Time Motor Fault Detection by 1-D Convolutional Neural Networks"
+  }
+ ],
+ "wind": [
+  {
+   "y": 1888,
+   "by": "Brush",
+   "w": "A wind turbine feeds batteries in Cleveland."
+  },
+  {
+   "y": 1957,
+   "by": "Juul",
+   "w": "The Gedser turbine, model of many later ones."
+  },
+  {
+   "y": 2007,
+   "by": "Hameed",
+   "w": "Review of condition monitoring.",
+   "t": "Condition monitoring and fault detection of wind turbines and related algorithms: A review"
+  },
+  {
+   "y": 2011,
+   "by": "NREL round robin",
+   "w": "Damaged gearboxes as open test data."
+  },
+  {
+   "y": 2013,
+   "by": "Kusiak",
+   "w": "Learning from turbine control data."
+  },
+  {
+   "y": 2019,
+   "by": "Stetco",
+   "w": "Review of machine learning for turbines.",
+   "t": "Machine learning methods for wind turbine condition monitoring: A review"
+  }
+ ],
+ "battery": [
+  {
+   "y": 1859,
+   "by": "Planté",
+   "w": "The lead battery."
+  },
+  {
+   "y": 1991,
+   "by": "First lithium-ion cells on sale",
+   "w": "Small, light, and in need of monitoring."
+  },
+  {
+   "y": 2004,
+   "by": "Plett",
+   "w": "Kalman filter for the state of charge.",
+   "t": "Extended Kalman filtering for battery management systems of LiPB-based HEV battery packs: Part 1. Background"
+  },
+  {
+   "y": 2008,
+   "by": "Saha, Goebel",
+   "w": "Open NASA data and particle filters for life."
+  },
+  {
+   "y": 2019,
+   "by": "Severson",
+   "w": "Life predicted from the first 100 cycles.",
+   "t": "Data-driven prediction of battery cycle life before capacity degradation"
+  },
+  {
+   "y": 2020,
+   "by": "Zhang",
+   "w": "Impedance spectra and machine learning.",
+   "t": "Identifying degradation patterns of lithium ion batteries from impedance spectroscopy using machine learning"
+  }
+ ],
+ "pipe": [
+  {
+   "y": 1898,
+   "by": "Joukowsky",
+   "w": "Theory of water hammer."
+  },
+  {
+   "y": 1976,
+   "by": "Knapp, Carter",
+   "w": "The generalised correlator.",
+   "t": "The generalized correlation method for estimation of time delay"
+  },
+  {
+   "y": 1992,
+   "by": "Fuchs, Riehle",
+   "w": "Ten years of leak correlators."
+  },
+  {
+   "y": 2001,
+   "by": "Hunaidi",
+   "w": "Leak noise in plastic pipes."
+  },
+  {
+   "y": 2018,
+   "by": "Kang",
+   "w": "Learned leak detection on a live network.",
+   "t": "Novel Leakage Detection by Ensemble CNN-SVM and Graph-Based Localization in Water Distribution Systems"
+  }
+ ],
+ "comms": [
+  {
+   "y": 1928,
+   "by": "Nyquist",
+   "w": "Limits of telegraph speed.",
+   "t": "Certain Topics in Telegraph Transmission Theory"
+  },
+  {
+   "y": 1948,
+   "by": "Shannon",
+   "w": "Information and capacity.",
+   "t": "A Mathematical Theory of Communication"
+  },
+  {
+   "y": 1966,
+   "by": "Chang",
+   "w": "Many overlapping tones: OFDM.",
+   "t": "Synthesis of Band-Limited Orthogonal Signals for Multichannel Data Transmission"
+  },
+  {
+   "y": 1993,
+   "by": "Berrou",
+   "w": "Turbo codes come close to the limit."
+  },
+  {
+   "y": 2010,
+   "by": "Marzetta",
+   "w": "Hundreds of antennas.",
+   "t": "Noncooperative Cellular Wireless with Unlimited Numbers of Base Station Antennas"
+  },
+  {
+   "y": 2017,
+   "by": "O’Shea, Hoydis",
+   "w": "The radio as an autoencoder.",
+   "t": "An Introduction to Deep Learning for the Physical Layer"
+  }
+ ],
+ "radar": [
+  {
+   "y": 1904,
+   "by": "Hülsmeyer",
+   "w": "The telemobiloscope detects ships."
+  },
+  {
+   "y": 1943,
+   "by": "North",
+   "w": "The matched filter.",
+   "t": "An Analysis of the factors which determine signal/noise discrimination in pulsed-carrier systems"
+  },
+  {
+   "y": 1951,
+   "by": "Wiley",
+   "w": "Idea of synthetic aperture."
+  },
+  {
+   "y": 1983,
+   "by": "Rohling",
+   "w": "Thresholds that adapt: OS-CFAR.",
+   "t": "Radar CFAR Thresholding in Clutter and Multiple Target Situations"
+  },
+  {
+   "y": 2012,
+   "by": "Rohling and others; 77 GHz chips",
+   "w": "Radar becomes a small car part."
+  },
+  {
+   "y": 2016,
+   "by": "Google Soli",
+   "w": "Radar reads finger gestures.",
+   "t": "Soli: ubiquitous gesture sensing with millimeter wave radar"
+  }
+ ],
+ "lidar": [
+  {
+   "y": 1960,
+   "by": "Maiman",
+   "w": "The first laser.",
+   "t": "Stimulated Optical Radiation in Ruby"
+  },
+  {
+   "y": 1971,
+   "by": "Apollo 15",
+   "w": "A laser altimeter maps the Moon."
+  },
+  {
+   "y": 1992,
+   "by": "Besl, McKay",
+   "w": "ICP lays clouds of points on each other.",
+   "t": "A method for registration of 3-D shapes"
+  },
+  {
+   "y": 2005,
+   "by": "DARPA Grand Challenge",
+   "w": "Cars cross the desert with lidar.",
+   "t": "Stanley: The robot that won the DARPA Grand Challenge"
+  },
+  {
+   "y": 2017,
+   "by": "Qi",
+   "w": "PointNet learns on raw points.",
+   "t": "PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation"
+  }
+ ],
+ "ultra": [
+  {
+   "y": 1880,
+   "by": "Curie brothers",
+   "w": "Piezoelectricity."
+  },
+  {
+   "y": 1942,
+   "by": "Dussik",
+   "w": "First try to see the brain with ultrasound."
+  },
+  {
+   "y": 1958,
+   "by": "Donald",
+   "w": "Obstetric ultrasound.",
+   "t": "INVESTIGATION OF ABDOMINAL MASSES BY PULSED ULTRASOUND"
+  },
+  {
+   "y": 1985,
+   "by": "Kasai",
+   "w": "Colour flow from autocorrelation.",
+   "t": "Real-Time Two-Dimensional Blood Flow Imaging Using an Autocorrelation Technique"
+  },
+  {
+   "y": 2009,
+   "by": "Montaldo",
+   "w": "Thousands of pictures per second.",
+   "t": "Coherent plane-wave compounding for very high frame rate ultrasonography and transient elastography"
+  },
+  {
+   "y": 2015,
+   "by": "Errico",
+   "w": "Super-resolution of vessels with bubbles.",
+   "t": "Ultrafast ultrasound localization microscopy for deep super-resolution vascular imaging"
+  }
+ ],
+ "gnss": [
+  {
+   "y": 1957,
+   "by": "Sputnik",
+   "w": "Doppler of its radio gives the orbit, and the idea of navigation."
+  },
+  {
+   "y": 1967,
+   "by": "Gold",
+   "w": "Codes that do not disturb each other.",
+   "t": "Optimal binary sequences for spread spectrum multiplexing (Corresp.)"
+  },
+  {
+   "y": 1978,
+   "by": "First GPS satellite",
+   "w": "The full system is ready in 1995."
+  },
+  {
+   "y": 1997,
+   "by": "Zumberge",
+   "w": "Precise point positioning.",
+   "t": "Precise point positioning for the efficient and robust analysis of GPS data from large networks"
+  },
+  {
+   "y": 2018,
+   "by": "Dual frequency phones",
+   "w": "Ordinary phones reach better than a few metres."
+  }
+ ],
+ "fibre": [
+  {
+   "y": 1966,
+   "by": "Kao, Hockham",
+   "w": "Glass fibres could carry light for kilometres.",
+   "t": "Dielectric-fibre surface waveguides for optical frequencies"
+  },
+  {
+   "y": 1987,
+   "by": "Mears; Desurvire",
+   "w": "The erbium amplifier.",
+   "t": "Low-noise erbium-doped fibre amplifier operating at 1.54μm"
+  },
+  {
+   "y": 1993,
+   "by": "Taylor; fibre sensing",
+   "w": "Patent for hearing along a fibre."
+  },
+  {
+   "y": 2008,
+   "by": "Savory",
+   "w": "Digital coherent receivers.",
+   "t": "Digital filters for coherent optical receivers"
+  },
+  {
+   "y": 2019,
+   "by": "Lindsey",
+   "w": "Earthquakes on a telecom cable under the sea.",
+   "t": "Illuminating seafloor faults and ocean dynamics with dark fiber distributed acoustic sensing"
+  }
+ ],
+ "mri": [
+  {
+   "y": 1946,
+   "by": "Bloch; Purcell",
+   "w": "Nuclear magnetic resonance.",
+   "t": "Nuclear Induction"
+  },
+  {
+   "y": 1966,
+   "by": "Ernst, Anderson",
+   "w": "Fourier transform spectroscopy.",
+   "t": "Application of Fourier Transform Spectroscopy to Magnetic Resonance"
+  },
+  {
+   "y": 1973,
+   "by": "Lauterbur",
+   "w": "The first picture.",
+   "t": "Image Formation by Induced Local Interactions: Examples Employing Nuclear Magnetic Resonance"
+  },
+  {
+   "y": 1999,
+   "by": "Pruessmann",
+   "w": "SENSE: several coils, less time.",
+   "t": "SENSE: Sensitivity encoding for fast MRI"
+  },
+  {
+   "y": 2007,
+   "by": "Lustig",
+   "w": "Compressed sensing MRI.",
+   "t": "Sparse MRI: The application of compressed sensing for rapid MR imaging"
+  },
+  {
+   "y": 2018,
+   "by": "Hammernik",
+   "w": "Learned reconstruction.",
+   "t": "Learning a variational network for reconstruction of accelerated MRI data"
+  }
+ ],
+ "ct": [
+  {
+   "y": 1917,
+   "by": "Radon",
+   "w": "A function from its line integrals."
+  },
+  {
+   "y": 1963,
+   "by": "Cormack",
+   "w": "The mathematics for X-rays.",
+   "t": "Representation of a Function by Its Line Integrals, with Some Radiological Applications"
+  },
+  {
+   "y": 1973,
+   "by": "Hounsfield",
+   "w": "The first scanner.",
+   "t": "Computerized transverse axial scanning (tomography): Part 1. Description of system"
+  },
+  {
+   "y": 1984,
+   "by": "Feldkamp",
+   "w": "Cone beam reconstruction.",
+   "t": "Practical cone-beam algorithm"
+  },
+  {
+   "y": 2017,
+   "by": "Jin",
+   "w": "Deep networks clean sparse scans.",
+   "t": "Deep Convolutional Neural Network for Inverse Problems in Imaging"
+  }
+ ],
+ "nuclear": [
+  {
+   "y": 1908,
+   "by": "Rutherford, Geiger",
+   "w": "An electrical counter for single particles."
+  },
+  {
+   "y": 1948,
+   "by": "Hofstadter",
+   "w": "Sodium iodide crystals for gamma rays.",
+   "t": "Alkali Halide Scintillation Counters"
+  },
+  {
+   "y": 1962,
+   "by": "Germanium detectors",
+   "w": "Very sharp lines."
+  },
+  {
+   "y": 1994,
+   "by": "Jordanov, Knoll",
+   "w": "Digital pulse shaping.",
+   "t": "Digital synthesis of pulse shapes in real time for high resolution radiation spectroscopy"
+  },
+  {
+   "y": 2003,
+   "by": "Agostinelli",
+   "w": "GEANT4 simulates detectors.",
+   "t": "Geant4—a simulation toolkit"
+  }
+ ],
+ "chrom": [
+  {
+   "y": 1903,
+   "by": "Tswett",
+   "w": "Separates plant colours in a column."
+  },
+  {
+   "y": 1952,
+   "by": "James, Martin",
+   "w": "Gas chromatography.",
+   "t": "Gas-liquid partition chromatography: the separation and micro-estimation of volatile fatty acids from formic acid to dodecanoic acid"
+  },
+  {
+   "y": 1964,
+   "by": "Savitzky, Golay",
+   "w": "Smoothing by local polynomials.",
+   "t": "Smoothing and Differentiation of Data by Simplified Least Squares Procedures."
+  },
+  {
+   "y": 2005,
+   "by": "Eilers",
+   "w": "Baselines by asymmetric least squares."
+  },
+  {
+   "y": 2006,
+   "by": "Smith",
+   "w": "XCMS aligns thousands of peaks.",
+   "t": "XCMS: Processing Mass Spectrometry Data for Metabolite Profiling Using Nonlinear Peak Alignment, Matching, and Identification"
+  }
+ ],
+ "qubit": [
+  {
+   "y": 1950,
+   "by": "Hahn",
+   "w": "The spin echo.",
+   "t": "Spin Echoes"
+  },
+  {
+   "y": 1994,
+   "by": "Shor",
+   "w": "A quantum algorithm for factors."
+  },
+  {
+   "y": 1999,
+   "by": "Nakamura",
+   "w": "Control of a superconducting qubit.",
+   "t": "Coherent control of macroscopic quantum states in a single-Cooper-pair box"
+  },
+  {
+   "y": 2007,
+   "by": "Koch",
+   "w": "The transmon.",
+   "t": "Charge-insensitive qubit design derived from the Cooper pair box"
+  },
+  {
+   "y": 2015,
+   "by": "Macklin",
+   "w": "Amplifier near the quantum limit.",
+   "t": "A near–quantum-limited Josephson traveling-wave parametric amplifier"
+  },
+  {
+   "y": 2024,
+   "by": "Google Quantum AI",
+   "w": "Errors fall when the code grows.",
+   "t": "Quantum error correction below the surface code threshold"
+  }
+ ],
+ "collider": [
+  {
+   "y": 1911,
+   "by": "Wilson",
+   "w": "The cloud chamber makes tracks visible."
+  },
+  {
+   "y": 1968,
+   "by": "Charpak",
+   "w": "Wires and electronics replace photographs.",
+   "t": "The use of multiwire proportional counters to select and localize charged particles"
+  },
+  {
+   "y": 1987,
+   "by": "Frühwirth",
+   "w": "Kalman filter for tracks.",
+   "t": "Application of Kalman filtering to track and vertex fitting"
+  },
+  {
+   "y": 2012,
+   "by": "ATLAS and CMS",
+   "w": "The Higgs boson.",
+   "t": "Observation of a new particle in the search for the Standard Model Higgs boson with the ATLAS detector at the LHC"
+  },
+  {
+   "y": 2014,
+   "by": "Baldi",
+   "w": "Deep learning beats hand-made variables.",
+   "t": "Searching for exotic particles in high-energy physics with deep learning"
+  }
+ ],
+ "finance": [
+  {
+   "y": 1900,
+   "by": "Bachelier",
+   "w": "Prices as a random walk."
+  },
+  {
+   "y": 1952,
+   "by": "Markowitz",
+   "w": "Risk and return of a portfolio.",
+   "t": "PORTFOLIO SELECTION*"
+  },
+  {
+   "y": 1973,
+   "by": "Black, Scholes",
+   "w": "The price of an option.",
+   "t": "The Pricing of Options and Corporate Liabilities"
+  },
+  {
+   "y": 1982,
+   "by": "Engle",
+   "w": "Volatility comes in clusters.",
+   "t": "Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation"
+  },
+  {
+   "y": 2018,
+   "by": "Fischer, Krauss",
+   "w": "LSTM networks on shares; gains fade after 2010.",
+   "t": "Deep learning with long short-term memory networks for financial market predictions"
+  }
+ ],
+ "dna": [
+  {
+   "y": 1953,
+   "by": "Watson, Crick",
+   "w": "The double helix, with data of Franklin and Wilkins.",
+   "t": "Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid"
+  },
+  {
+   "y": 1977,
+   "by": "Sanger",
+   "w": "Reading the letters.",
+   "t": "DNA sequencing with chain-terminating inhibitors"
+  },
+  {
+   "y": 1992,
+   "by": "Voss",
+   "w": "Long-range order in base sequences.",
+   "t": "Evolution of long-range fractal correlations and 1/f noise in DNA base sequences"
+  },
+  {
+   "y": 1997,
+   "by": "Burge, Karlin",
+   "w": "Genes found with hidden Markov models.",
+   "t": "Prediction of complete gene structures in human genomic DNA"
+  },
+  {
+   "y": 2021,
+   "by": "Avsec",
+   "w": "Enformer predicts activity from 100,000 letters.",
+   "t": "Effective gene expression prediction from sequence by integrating long-range interactions"
+  },
+  {
+   "y": 2025,
+   "by": "Evo 2",
+   "w": "A language model of genomes from all domains of life."
+  }
+ ],
+ "image": [
+  {
+   "y": 1972,
+   "by": "Landsat 1",
+   "w": "Regular pictures of all land."
+  },
+  {
+   "y": 1974,
+   "by": "Haralick",
+   "w": "Texture numbers.",
+   "t": "Textural Features for Image Classification"
+  },
+  {
+   "y": 1993,
+   "by": "Roger, Arnold; hyperspectral imaging",
+   "w": "Hundreds of colours from aircraft."
+  },
+  {
+   "y": 2015,
+   "by": "Sentinel-2",
+   "w": "Free pictures every few days."
+  },
+  {
+   "y": 2019,
+   "by": "Helber",
+   "w": "EuroSAT, a benchmark for learned maps.",
+   "t": "EuroSAT: A Novel Dataset and Deep Learning Benchmark for Land Use and Land Cover Classification"
+  },
+  {
+   "y": 2023,
+   "by": "Prithvi and others",
+   "w": "Foundation models for Earth observation."
+  }
+ ],
+ "codec": [
+  {
+   "y": 1952,
+   "by": "Huffman",
+   "w": "Shortest codes.",
+   "t": "A Method for the Construction of Minimum-Redundancy Codes"
+  },
+  {
+   "y": 1974,
+   "by": "Ahmed, Natarajan, Rao",
+   "w": "The discrete cosine transform.",
+   "t": "Discrete Cosine Transform"
+  },
+  {
+   "y": 1992,
+   "by": "Wallace; JPEG",
+   "w": "Pictures for everybody.",
+   "t": "The JPEG still picture compression standard"
+  },
+  {
+   "y": 2003,
+   "by": "Wiegand",
+   "w": "H.264 video.",
+   "t": "Overview of the H.264/AVC video coding standard"
+  },
+  {
+   "y": 2017,
+   "by": "Ballé",
+   "w": "Learned image compression."
+  },
+  {
+   "y": 2020,
+   "by": "Mildenhall",
+   "w": "Scenes stored in a network.",
+   "t": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis"
+  }
+ ],
+ "cyber": [
+  {
+   "y": 1987,
+   "by": "Denning",
+   "w": "A model of intrusion detection.",
+   "t": "An Intrusion-Detection Model"
+  },
+  {
+   "y": 1999,
+   "by": "KDD Cup data",
+   "w": "The first, much criticised benchmark."
+  },
+  {
+   "y": 2009,
+   "by": "Chandola",
+   "w": "Survey of anomaly detection.",
+   "t": "Anomaly Detection: A Survey"
+  },
+  {
+   "y": 2018,
+   "by": "CIC-IDS2017 dataset",
+   "w": "Modern attacks with labels."
+  },
+  {
+   "y": 2018,
+   "by": "Mirsky",
+   "w": "Kitsune: small autoencoders on a router."
+  }
+ ],
+ "digits": [
+  {
+   "y": 1958,
+   "by": "Rosenblatt",
+   "w": "The perceptron.",
+   "t": "The perceptron: A probabilistic model for information storage and organization in the brain."
+  },
+  {
+   "y": 1980,
+   "by": "Fukushima",
+   "w": "The neocognitron.",
+   "t": "Neocognitron: A self-organizing neural network model for a mechanism of pattern recognition unaffected by shift in position"
+  },
+  {
+   "y": 1998,
+   "by": "LeCun",
+   "w": "LeNet and MNIST.",
+   "t": "Gradient-based learning applied to document recognition"
+  },
+  {
+   "y": 2009,
+   "by": "Graves",
+   "w": "Recurrent networks read handwriting.",
+   "t": "A Novel Connectionist System for Unconstrained Handwriting Recognition"
+  },
+  {
+   "y": 2012,
+   "by": "Krizhevsky",
+   "w": "AlexNet wins ImageNet.",
+   "t": "ImageNet classification with deep convolutional neural networks"
+  }
+ ],
+ "language": [
+  {
+   "y": 1951,
+   "by": "Shannon",
+   "w": "How well can people guess the next letter?",
+   "t": "Prediction and Entropy of Printed English"
+  },
+  {
+   "y": 2003,
+   "by": "Bengio",
+   "w": "A neural language model."
+  },
+  {
+   "y": 2013,
+   "by": "Mikolov",
+   "w": "Words as vectors."
+  },
+  {
+   "y": 2017,
+   "by": "Vaswani",
+   "w": "Attention is all you need: the transformer."
+  },
+  {
+   "y": 2019,
+   "by": "Devlin",
+   "w": "BERT reads in both directions.",
+   "t": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+  },
+  {
+   "y": 2020,
+   "by": "Brown",
+   "w": "GPT-3 learns from a few examples in the prompt."
+  },
+  {
+   "y": 2022,
+   "by": "Ouyang",
+   "w": "Models that follow instructions."
+  }
+ ],
+ "recsys": [
+  {
+   "y": 1992,
+   "by": "Goldberg",
+   "w": "Tapestry coins collaborative filtering.",
+   "t": "Using collaborative filtering to weave an information tapestry"
+  },
+  {
+   "y": 2001,
+   "by": "Sarwar",
+   "w": "Likeness between items.",
+   "t": "Item-based collaborative filtering recommendation algorithms"
+  },
+  {
+   "y": 2009,
+   "by": "Koren",
+   "w": "Hidden tastes by matrix factors.",
+   "t": "Matrix Factorization Techniques for Recommender Systems"
+  },
+  {
+   "y": 2016,
+   "by": "Covington",
+   "w": "Deep networks for videos.",
+   "t": "Deep Neural Networks for YouTube Recommendations"
+  },
+  {
+   "y": 2017,
+   "by": "He",
+   "w": "Neural collaborative filtering.",
+   "t": "Neural Collaborative Filtering"
+  }
+ ],
+ "robot": [
+  {
+   "y": 1961,
+   "by": "Unimate",
+   "w": "The first industrial robot at work."
+  },
+  {
+   "y": 1989,
+   "by": "Watkins",
+   "w": "Q-learning."
+  },
+  {
+   "y": 2015,
+   "by": "Mnih",
+   "w": "Atari games from pixels.",
+   "t": "Human-level control through deep reinforcement learning"
+  },
+  {
+   "y": 2016,
+   "by": "Levine",
+   "w": "From camera to motor in one network."
+  },
+  {
+   "y": 2020,
+   "by": "Lee",
+   "w": "Four legs walk over any ground.",
+   "t": "Learning quadrupedal locomotion over challenging terrain"
+  },
+  {
+   "y": 2023,
+   "by": "Brohan and others",
+   "w": "RT-2 joins seeing, language and action."
+  }
+ ],
+ "drive": [
+  {
+   "y": 1987,
+   "by": "Dickmanns",
+   "w": "A van drives itself on an empty motorway."
+  },
+  {
+   "y": 1989,
+   "by": "Pomerleau",
+   "w": "ALVINN steers with a small neural network."
+  },
+  {
+   "y": 2005,
+   "by": "Thrun",
+   "w": "Stanley wins in the desert.",
+   "t": "Stanley: The robot that won the DARPA Grand Challenge"
+  },
+  {
+   "y": 2012,
+   "by": "Geiger",
+   "w": "KITTI, the benchmark of the road.",
+   "t": "Are we ready for autonomous driving? The KITTI vision benchmark suite"
+  },
+  {
+   "y": 2016,
+   "by": "Bojarski",
+   "w": "Steering learned from camera pictures."
+  },
+  {
+   "y": 2020,
+   "by": "Robotaxis without drivers",
+   "w": "Rides open to the public in Phoenix."
+  }
+ ]
+}

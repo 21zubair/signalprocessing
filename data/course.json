@@ -2,81 +2,145 @@
  {
   "id": "signal",
   "title": "What a signal is",
-  "lead": "A quantity that changes, and carries something we want to know."
+  "lead": "A quantity that changes, and carries something we want to know.",
+  "part": "Signals"
  },
  {
   "id": "sampling",
   "title": "Sampling",
-  "lead": "How often to look, and what goes wrong if you look too rarely."
+  "lead": "How often to look, and what goes wrong if you look too rarely.",
+  "part": "Signals"
  },
  {
   "id": "quantization",
   "title": "Quantization",
-  "lead": "Every converter rounds. The question is how much you notice."
+  "lead": "Every converter rounds. The question is how much you notice.",
+  "part": "Signals"
  },
  {
   "id": "systems",
   "title": "Systems and convolution",
-  "lead": "One response to one click tells you everything about a linear system."
+  "lead": "One response to one click tells you everything about a linear system.",
+  "part": "Signals"
  },
  {
   "id": "fourier",
   "title": "The Fourier transform",
-  "lead": "Any signal as a sum of sines, and how to read the result."
+  "lead": "Any signal as a sum of sines, and how to read the result.",
+  "part": "Spectrum and filters"
  },
  {
   "id": "windows",
   "title": "Leakage and windows",
-  "lead": "Cutting a piece out of a signal changes its spectrum."
+  "lead": "Cutting a piece out of a signal changes its spectrum.",
+  "part": "Spectrum and filters"
  },
  {
   "id": "filters",
   "title": "Filters",
-  "lead": "Keep one band, remove another, and know what it costs."
+  "lead": "Keep one band, remove another, and know what it costs.",
+  "part": "Spectrum and filters"
  },
  {
   "id": "noise",
   "title": "Noise, averaging and correlation",
-  "lead": "How to find what you cannot see."
+  "lead": "How to find what you cannot see.",
+  "part": "Spectrum and filters"
  },
  {
   "id": "psd",
   "title": "Power spectra you can trust",
-  "lead": "One FFT of noise is noise. Average first."
+  "lead": "One FFT of noise is noise. Average first.",
+  "part": "Spectrum and filters"
  },
  {
   "id": "timefreq",
   "title": "Time and frequency together",
-  "lead": "Which note was played, and when."
+  "lead": "Which note was played, and when.",
+  "part": "Time and frequency"
  },
  {
   "id": "wavelets",
   "title": "Wavelets",
-  "lead": "Short windows for high notes, long windows for low notes."
+  "lead": "Short windows for high notes, long windows for low notes.",
+  "part": "Time and frequency"
  },
  {
   "id": "envelope",
   "title": "Envelope and demodulation",
-  "lead": "The message is often in how a fast wave swells and fades."
+  "lead": "The message is often in how a fast wave swells and fades.",
+  "part": "Time and frequency"
  },
  {
   "id": "kalman",
   "title": "Tracking with a model",
-  "lead": "Combine what you expect with what you measure."
+  "lead": "Combine what you expect with what you measure.",
+  "part": "Models and images"
  },
  {
   "id": "images",
   "title": "Signals in two dimensions",
-  "lead": "An image is a signal with two axes."
+  "lead": "An image is a signal with two axes.",
+  "part": "Models and images"
  },
  {
   "id": "features",
   "title": "Feature engineering",
-  "lead": "From thousands of samples to a few numbers that matter."
+  "lead": "From thousands of samples to a few numbers that matter.",
+  "part": "From signal to decision"
  },
  {
   "id": "decision",
   "title": "From features to a decision",
-  "lead": "A model is only as good as the test you put it through."
+  "lead": "A model is only as good as the test you put it through.",
+  "part": "From signal to decision"
+ },
+ {
+  "id": "random",
+  "title": "Random signals and estimation",
+  "lead": "What can be known about something that never repeats.",
+  "part": "Advanced signal processing"
+ },
+ {
+  "id": "adaptive",
+  "title": "Adaptive filters",
+  "lead": "Filters that keep learning while they work.",
+  "part": "Advanced signal processing"
+ },
+ {
+  "id": "arrays",
+  "title": "Arrays and beams",
+  "lead": "Many sensors hear where a wave comes from.",
+  "part": "Advanced signal processing"
+ },
+ {
+  "id": "sparse",
+  "title": "Sparsity",
+  "lead": "When a few numbers are enough for a whole signal.",
+  "part": "Advanced signal processing"
+ },
+ {
+  "id": "nets",
+  "title": "Neural networks from the ground",
+  "lead": "A weighted sum, a bend, and the chain rule.",
+  "part": "Machine learning"
+ },
+ {
+  "id": "deep",
+  "title": "Deep learning for signals",
+  "lead": "Convolution, attention and state space, and when to use which.",
+  "part": "Machine learning"
+ },
+ {
+  "id": "frontier",
+  "title": "The frontier",
+  "lead": "Foundation models, transfer, diffusion, reinforcement learning and agents.",
+  "part": "Machine learning"
+ },
+ {
+  "id": "honest",
+  "title": "Metrics and honest comparison",
+  "lead": "How to know that something is really better.",
+  "part": "Machine learning"
  }
 ]

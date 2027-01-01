@@ -1,0 +1,6 @@
+state 0: wait
+state 1: wait
+state 2: wait
+state 3: repair
+limit of A used on B:             0.51
+after scaling by 20 healthy records: 0.94

@@ -1,0 +1,711 @@
+{
+ "groups": [
+  {
+   "name": "Yes or no, and classes",
+   "list": [
+    {
+     "n": "Accuracy",
+     "tex": "\\frac{TP+TN}{N}",
+     "says": "Share of right answers.",
+     "use": "Balanced classes only.",
+     "trap": "With 1 % faults, \"always healthy\" scores 99 %."
+    },
+    {
+     "n": "Sensitivity (recall)",
+     "tex": "\\frac{TP}{TP+FN}",
+     "says": "Share of events that were found.",
+     "use": "Disease, faults, alarms.",
+     "trap": "Easy to reach 100 % by always shouting."
+    },
+    {
+     "n": "Specificity",
+     "tex": "\\frac{TN}{TN+FP}",
+     "says": "Share of healthy cases left alone.",
+     "use": "Screening.",
+     "trap": "High values can still mean many false alarms per day."
+    },
+    {
+     "n": "Precision (PPV)",
+     "tex": "\\frac{TP}{TP+FP}",
+     "says": "Share of alarms that are true.",
+     "use": "Rare events.",
+     "trap": "Depends on how rare the event is."
+    },
+    {
+     "n": "F1 score",
+     "tex": "\\frac{2PR}{P+R}",
+     "says": "Balance of precision and recall.",
+     "use": "Rare classes; macro average counts every class equally.",
+     "trap": "Ignores true negatives. Say whether macro, micro or weighted."
+    },
+    {
+     "n": "Balanced accuracy",
+     "tex": "\\frac1K\\sum_k \\mathrm{recall}_k",
+     "says": "Mean recall of all classes.",
+     "use": "Uneven classes.",
+     "trap": "Hides costs of different errors."
+    },
+    {
+     "n": "Matthews correlation",
+     "tex": "\\frac{TP\\,TN-FP\\,FN}{\\sqrt{(TP{+}FP)(TP{+}FN)(TN{+}FP)(TN{+}FN)}}",
+     "says": "One number from all four cells, -1 to 1.",
+     "use": "Uneven two-class problems.",
+     "trap": "Undefined if a row is empty."
+    },
+    {
+     "n": "Cohen’s kappa",
+     "tex": "\\frac{p_o-p_e}{1-p_e}",
+     "says": "Agreement beyond chance.",
+     "use": "Sleep stages, raters.",
+     "trap": "Low for rare classes even with good agreement."
+    },
+    {
+     "n": "ROC AUC",
+     "tex": "P(s^+>s^-)",
+     "says": "Chance that a true case scores higher than a false one.",
+     "use": "Comparing scores without a threshold.",
+     "trap": "Looks too good for rare events: show precision and recall too."
+    },
+    {
+     "n": "Average precision (PR AUC)",
+     "tex": "\\sum_n (R_n-R_{n-1})P_n",
+     "says": "Area under precision against recall.",
+     "use": "Rare events, detection.",
+     "trap": "The baseline is the share of events, not 0.5."
+    },
+    {
+     "n": "Equal error rate",
+     "tex": "\\mathrm{FAR}=\\mathrm{FRR}",
+     "says": "Where false accepts equal false rejects.",
+     "use": "Speaker and finger checks.",
+     "trap": "Real systems work at another point."
+    }
+   ]
+  },
+  {
+   "name": "Events in time",
+   "list": [
+    {
+     "n": "False alarms per day",
+     "tex": "\\frac{FP}{\\text{days}}",
+     "says": "What the user feels.",
+     "use": "Seizures, leaks, machines.",
+     "trap": "Percentages hide it."
+    },
+    {
+     "n": "Detection delay",
+     "tex": "t_{\\text{alarm}}-t_{\\text{event}}",
+     "says": "How late the alarm is.",
+     "use": "Earthquakes, grids, intensive care.",
+     "trap": "Report together with false alarms."
+    },
+    {
+     "n": "Event F1 with tolerance",
+     "tex": "\\pm150\\ \\text{ms for QRS}",
+     "says": "Hits within a window around the true time.",
+     "use": "QRS, sound events, phases of earthquakes.",
+     "trap": "Say the tolerance."
+    },
+    {
+     "n": "Detection and false alarm probability",
+     "tex": "P_D,\\ P_{FA}",
+     "says": "Points on the receiver curve.",
+     "use": "Radar, sonar, radio.",
+     "trap": "Needs the same signal-to-noise ratio for a fair comparison."
+    }
+   ]
+  },
+  {
+   "name": "Numbers",
+   "list": [
+    {
+     "n": "Mean absolute error",
+     "tex": "\\frac1n\\sum|y-\\hat y|",
+     "says": "Typical miss, in the same unit.",
+     "use": "Most regression tasks.",
+     "trap": "Hides a few huge misses."
+    },
+    {
+     "n": "Root mean square error",
+     "tex": "\\sqrt{\\tfrac1n\\sum(y-\\hat y)^2}",
+     "says": "Punishes large misses.",
+     "use": "When big errors hurt.",
+     "trap": "One outlier can rule it."
+    },
+    {
+     "n": "R²",
+     "tex": "1-\\frac{\\sum(y-\\hat y)^2}{\\sum(y-\\bar y)^2}",
+     "says": "Share of the variation explained.",
+     "use": "Calibration.",
+     "trap": "Can be negative; grows with the range of the data."
+    },
+    {
+     "n": "MAPE",
+     "tex": "\\frac{100}{n}\\sum\\left|\\frac{y-\\hat y}{y}\\right|",
+     "says": "Error in percent.",
+     "use": "Sales.",
+     "trap": "Explodes near zero."
+    },
+    {
+     "n": "Bland-Altman limits",
+     "tex": "\\bar d\\pm1.96\\,s_d",
+     "says": "Bias and spread between two instruments.",
+     "use": "Medical devices.",
+     "trap": "Correlation is not agreement."
+    },
+    {
+     "n": "Concordance correlation",
+     "tex": "\\frac{2\\rho\\sigma_x\\sigma_y}{\\sigma_x^2+\\sigma_y^2+(\\mu_x-\\mu_y)^2}",
+     "says": "Agreement in both trend and level.",
+     "use": "Emotion, medical scales.",
+     "trap": "Depends on the spread of the group."
+    }
+   ]
+  },
+  {
+   "name": "Forecasts",
+   "list": [
+    {
+     "n": "MASE",
+     "tex": "\\frac{\\mathrm{MAE}}{\\mathrm{MAE}_{\\text{naive}}}",
+     "says": "Below 1 beats the last season.",
+     "use": "Comparing many series.",
+     "trap": "The naive rule must be fitted on the training part."
+    },
+    {
+     "n": "CRPS",
+     "tex": "\\int(F(z)-\\mathbf 1_{z\\ge y})^2dz",
+     "says": "Error of a whole distribution.",
+     "use": "Weather, energy.",
+     "trap": "Needs a probabilistic forecast."
+    },
+    {
+     "n": "Pinball loss",
+     "tex": "\\rho_\\tau(y-\\hat q_\\tau)",
+     "says": "Quality of a quantile.",
+     "use": "Reserves, risk.",
+     "trap": "Report several quantiles."
+    },
+    {
+     "n": "Skill score",
+     "tex": "1-\\frac{E}{E_{\\text{ref}}}",
+     "says": "Gain over climate or persistence.",
+     "use": "Weather, sea level, wind.",
+     "trap": "State the reference."
+    }
+   ]
+  },
+  {
+   "name": "Remaining life",
+   "list": [
+    {
+     "n": "RUL score (PHM 2008)",
+     "tex": "\\sum e^{-d/13}-1\\ \\text{or}\\ e^{d/10}-1",
+     "says": "Late predictions cost more than early ones.",
+     "use": "Engines, bearings, batteries.",
+     "trap": "One unit can rule the sum."
+    },
+    {
+     "n": "α-λ accuracy",
+     "tex": "(1-\\alpha)r\\le\\hat r\\le(1+\\alpha)r",
+     "says": "Is the prediction inside a narrowing cone?",
+     "use": "Prognostics.",
+     "trap": "Choose α before the test."
+    },
+    {
+     "n": "Prognostic horizon",
+     "tex": "t_{\\text{fail}}-t_{\\text{first good}}",
+     "says": "How early the prediction can be trusted.",
+     "use": "Planning of repair.",
+     "trap": "Depends on the accepted error."
+    }
+   ]
+  },
+  {
+   "name": "Signal quality",
+   "list": [
+    {
+     "n": "Signal-to-noise ratio",
+     "tex": "10\\log_{10}\\frac{P_s}{P_n}",
+     "says": "Power of signal against noise, in dB.",
+     "use": "Every sensor.",
+     "trap": "Say in which band."
+    },
+    {
+     "n": "SI-SDR",
+     "tex": "10\\log_{10}\\frac{\\|\\alpha s\\|^2}{\\|\\alpha s-\\hat s\\|^2}",
+     "says": "Quality of a separated source, independent of gain.",
+     "use": "Voices, music.",
+     "trap": "Does not follow hearing exactly."
+    },
+    {
+     "n": "PESQ, POLQA, STOI",
+     "tex": "\\text{standards}",
+     "says": "Predicted speech quality and understanding.",
+     "use": "Telephony, hearing aids.",
+     "trap": "Made for certain kinds of damage only."
+    },
+    {
+     "n": "ENOB and SFDR",
+     "tex": "\\frac{\\mathrm{SINAD}-1.76}{6.02}",
+     "says": "Real bits and cleanness of a converter.",
+     "use": "Converters, radio.",
+     "trap": "Change with input frequency."
+    },
+    {
+     "n": "Total harmonic distortion",
+     "tex": "\\frac{\\sqrt{\\sum_{k\\ge2}V_k^2}}{V_1}",
+     "says": "Share of harmonics.",
+     "use": "Grid, amplifiers.",
+     "trap": "Says nothing about tones in between."
+    },
+    {
+     "n": "Mean opinion score",
+     "tex": "\\text{1 to 5}",
+     "says": "What listeners say.",
+     "use": "Speech and video.",
+     "trap": "Needs enough listeners and a good plan."
+    }
+   ]
+  },
+  {
+   "name": "Pictures",
+   "list": [
+    {
+     "n": "PSNR",
+     "tex": "10\\log_{10}\\frac{\\mathrm{MAX}^2}{\\mathrm{MSE}}",
+     "says": "Pixel error in dB.",
+     "use": "Compression.",
+     "trap": "Blurry can score well."
+    },
+    {
+     "n": "SSIM",
+     "tex": "\\text{luminance}\\cdot\\text{contrast}\\cdot\\text{structure}",
+     "says": "Likeness of structure.",
+     "use": "MRI, video.",
+     "trap": "Settings change the value."
+    },
+    {
+     "n": "LPIPS and FID",
+     "tex": "\\text{distance of features}",
+     "says": "Likeness in the eyes of a network.",
+     "use": "Generated pictures.",
+     "trap": "May reward invented detail."
+    },
+    {
+     "n": "Dice and IoU",
+     "tex": "\\frac{2|A\\cap B|}{|A|+|B|},\\ \\frac{|A\\cap B|}{|A\\cup B|}",
+     "says": "Overlap of two outlines.",
+     "use": "Organs, satellites.",
+     "trap": "Small objects are judged harshly."
+    },
+    {
+     "n": "Hausdorff distance (95 %)",
+     "tex": "\\text{mm}",
+     "says": "Worst distance between outlines, without the top 5 %.",
+     "use": "Radiotherapy.",
+     "trap": "Needs the pixel size."
+    },
+    {
+     "n": "mean average precision",
+     "tex": "\\frac1K\\sum \\mathrm{AP}_k",
+     "says": "Right box and right class.",
+     "use": "Objects on the road.",
+     "trap": "Say the overlap limit."
+    }
+   ]
+  },
+  {
+   "name": "Radio and radar",
+   "list": [
+    {
+     "n": "Bit error rate",
+     "tex": "\\frac{\\text{wrong bits}}{\\text{bits}}",
+     "says": "Errors on the link.",
+     "use": "Modems.",
+     "trap": "Plot against Eb/N0."
+    },
+    {
+     "n": "Error vector magnitude",
+     "tex": "\\frac{\\mathrm{rms}(\\text{error})}{\\mathrm{rms}(\\text{ideal})}",
+     "says": "Cloud size around the ideal points.",
+     "use": "Transmitters.",
+     "trap": "Includes the error of the receiver."
+    },
+    {
+     "n": "Spectral efficiency",
+     "tex": "\\text{bit/s/Hz}",
+     "says": "Use of the band.",
+     "use": "Mobile networks.",
+     "trap": "Limit: Shannon capacity."
+    },
+    {
+     "n": "Resolution and side lobes",
+     "tex": "\\Delta R=\\frac{c}{2B}",
+     "says": "Smallest distance that can be separated.",
+     "use": "Radar, sonar, ultrasound.",
+     "trap": "Zero padding does not improve it."
+    }
+   ]
+  },
+  {
+   "name": "Body signals",
+   "list": [
+    {
+     "n": "QRS sensitivity and +P",
+     "tex": "\\pm150\\ \\text{ms}",
+     "says": "Beats found, and beats invented.",
+     "use": "ECG.",
+     "trap": "Test on the standard databases, by patient."
+    },
+    {
+     "n": "Information transfer rate",
+     "tex": "\\frac{B}{T}\\ \\text{bit/min}",
+     "says": "Speed of a brain-computer interface.",
+     "use": "Spellers.",
+     "trap": "Assumes equal errors."
+    },
+    {
+     "n": "MARD",
+     "tex": "\\frac{100}{n}\\sum\\frac{|g-\\hat g|}{g}",
+     "says": "Mean relative error of glucose.",
+     "use": "Sugar sensors.",
+     "trap": "Add the error grid for safety."
+    },
+    {
+     "n": "AAMI limits",
+     "tex": "|\\bar d|\\le5,\\ s\\le8\\ \\text{mmHg}",
+     "says": "Rule for blood pressure devices.",
+     "use": "Cuffs and cuffless sensors.",
+     "trap": "Needs at least 85 people and the right mix of pressures."
+    }
+   ]
+  },
+  {
+   "name": "Language and ranking",
+   "list": [
+    {
+     "n": "Word error rate",
+     "tex": "\\frac{S+D+I}{N}",
+     "says": "Wrong, missing and invented words.",
+     "use": "Speech recognition.",
+     "trap": "Can exceed 100 %."
+    },
+    {
+     "n": "Perplexity",
+     "tex": "e^{-\\frac1n\\sum\\log p}",
+     "says": "How surprised the model is.",
+     "use": "Language models.",
+     "trap": "Only for the same word pieces."
+    },
+    {
+     "n": "BLEU, chrF, COMET",
+     "tex": "\\text{overlap or learned}",
+     "says": "Likeness to a human translation.",
+     "use": "Translation.",
+     "trap": "Overlap punishes good free translations."
+    },
+    {
+     "n": "NDCG and recall at k",
+     "tex": "\\frac{\\mathrm{DCG}}{\\mathrm{IDCG}}",
+     "says": "Are the best things on top?",
+     "use": "Search, recommendations.",
+     "trap": "Old clicks favour the old system."
+    }
+   ]
+  },
+  {
+   "name": "Learning by reward",
+   "list": [
+    {
+     "n": "Return and success rate",
+     "tex": "\\sum_t\\gamma^t r_t",
+     "says": "Reward collected, tasks solved.",
+     "use": "Robots, control.",
+     "trap": "Show many seeds and the spread."
+    }
+   ]
+  },
+  {
+   "name": "Groups without labels",
+   "list": [
+    {
+     "n": "Silhouette",
+     "tex": "\\frac{b-a}{\\max(a,b)}",
+     "says": "Tight inside, far outside.",
+     "use": "Choosing the number of groups.",
+     "trap": "Likes round groups."
+    },
+    {
+     "n": "Adjusted Rand index, NMI",
+     "tex": "\\text{0 is chance, 1 is equal}",
+     "says": "Agreement with known groups.",
+     "use": "Testing a method.",
+     "trap": "Needs the truth."
+    }
+   ]
+  },
+  {
+   "name": "Trust",
+   "list": [
+    {
+     "n": "Expected calibration error",
+     "tex": "\\sum_b\\frac{n_b}{n}|\\mathrm{acc}_b-\\mathrm{conf}_b|",
+     "says": "Gap between confidence and truth.",
+     "use": "Alarms, medicine.",
+     "trap": "Depends on the bins."
+    },
+    {
+     "n": "Brier score",
+     "tex": "\\frac1n\\sum(p-y)^2",
+     "says": "Error of probabilities.",
+     "use": "Weather, risk.",
+     "trap": "Mixes sharpness and calibration."
+    },
+    {
+     "n": "Coverage and width",
+     "tex": "P(y\\in C)",
+     "says": "Does the interval keep its promise, and is it narrow?",
+     "use": "Conformal prediction.",
+     "trap": "Look at each group, not only the mean."
+    },
+    {
+     "n": "Confidence interval and paired test",
+     "tex": "\\bar d\\pm t\\,\\frac{s_d}{\\sqrt n}",
+     "says": "Is the difference more than luck?",
+     "use": "Every comparison.",
+     "trap": "Folds of one dataset are not independent: use corrected tests and several datasets."
+    }
+   ]
+  },
+  {
+   "name": "Cost",
+   "list": [
+    {
+     "n": "Latency, memory, energy",
+     "tex": "\\text{ms, kB, mJ}",
+     "says": "What it costs to run.",
+     "use": "Devices.",
+     "trap": "Measure on the real device."
+    }
+   ]
+  }
+ ],
+ "fields": {
+  "climate": [
+   "Root mean square error",
+   "Skill score",
+   "R²"
+  ],
+  "tide": [
+   "Root mean square error",
+   "Skill score"
+  ],
+  "exo": [
+   "Detection and false alarm probability",
+   "Signal-to-noise ratio",
+   "ROC AUC"
+  ],
+  "seis": [
+   "Event F1 with tolerance",
+   "Detection delay",
+   "False alarms per day"
+  ],
+  "gw": [
+   "Signal-to-noise ratio",
+   "Detection and false alarm probability"
+  ],
+  "weather": [
+   "CRPS",
+   "Skill score",
+   "Brier score"
+  ],
+  "pulsar": [
+   "Signal-to-noise ratio",
+   "Root mean square error"
+  ],
+  "crops": [
+   "Dice and IoU",
+   "F1 score",
+   "R²"
+  ],
+  "ecg": [
+   "QRS sensitivity and +P",
+   "F1 score",
+   "Sensitivity (recall)"
+  ],
+  "ppg": [
+   "Mean absolute error",
+   "Bland-Altman limits",
+   "AAMI limits"
+  ],
+  "eeg": [
+   "Cohen’s kappa",
+   "Information transfer rate",
+   "False alarms per day"
+  ],
+  "emg": [
+   "Balanced accuracy",
+   "R²"
+  ],
+  "spike": [
+   "Precision (PPV)",
+   "Sensitivity (recall)"
+  ],
+  "cell": [
+   "Dice and IoU",
+   "mean average precision"
+  ],
+  "protein": [
+   "Root mean square error",
+   "Coverage and width"
+  ],
+  "speech": [
+   "Word error rate",
+   "PESQ, POLQA, STOI",
+   "SI-SDR"
+  ],
+  "music": [
+   "SI-SDR",
+   "F1 score",
+   "Mean opinion score"
+  ],
+  "sonar": [
+   "Detection and false alarm probability",
+   "Average precision (PR AUC)"
+  ],
+  "quiet": [
+   "Signal-to-noise ratio",
+   "PESQ, POLQA, STOI"
+  ],
+  "machine": [
+   "F1 score",
+   "RUL score (PHM 2008)",
+   "False alarms per day"
+  ],
+  "bridge": [
+   "Root mean square error",
+   "ROC AUC"
+  ],
+  "grid": [
+   "Total harmonic distortion",
+   "Detection delay"
+  ],
+  "imu": [
+   "Root mean square error",
+   "Balanced accuracy"
+  ],
+  "motor": [
+   "F1 score",
+   "False alarms per day"
+  ],
+  "wind": [
+   "F1 score",
+   "Skill score",
+   "False alarms per day"
+  ],
+  "battery": [
+   "Mean absolute error",
+   "α-λ accuracy"
+  ],
+  "pipe": [
+   "Mean absolute error",
+   "False alarms per day"
+  ],
+  "comms": [
+   "Bit error rate",
+   "Error vector magnitude",
+   "Spectral efficiency"
+  ],
+  "radar": [
+   "Resolution and side lobes",
+   "Detection and false alarm probability"
+  ],
+  "lidar": [
+   "Root mean square error",
+   "mean average precision"
+  ],
+  "ultra": [
+   "Resolution and side lobes",
+   "Dice and IoU",
+   "SSIM"
+  ],
+  "gnss": [
+   "Root mean square error",
+   "Bit error rate"
+  ],
+  "fibre": [
+   "Bit error rate",
+   "Signal-to-noise ratio"
+  ],
+  "mri": [
+   "SSIM",
+   "PSNR",
+   "Dice and IoU"
+  ],
+  "ct": [
+   "PSNR",
+   "SSIM",
+   "Dice and IoU"
+  ],
+  "nuclear": [
+   "Resolution and side lobes",
+   "Detection and false alarm probability"
+  ],
+  "chrom": [
+   "R²",
+   "Mean absolute error"
+  ],
+  "qubit": [
+   "Accuracy",
+   "Coverage and width"
+  ],
+  "collider": [
+   "ROC AUC",
+   "Signal-to-noise ratio"
+  ],
+  "finance": [
+   "Pinball loss",
+   "Return and success rate",
+   "Confidence interval and paired test"
+  ],
+  "dna": [
+   "Average precision (PR AUC)",
+   "Matthews correlation"
+  ],
+  "image": [
+   "Dice and IoU",
+   "F1 score"
+  ],
+  "codec": [
+   "PSNR",
+   "SSIM",
+   "Mean opinion score"
+  ],
+  "cyber": [
+   "Average precision (PR AUC)",
+   "False alarms per day"
+  ],
+  "digits": [
+   "Accuracy",
+   "Word error rate"
+  ],
+  "language": [
+   "Perplexity",
+   "BLEU, chrF, COMET"
+  ],
+  "recsys": [
+   "NDCG and recall at k",
+   "ROC AUC"
+  ],
+  "robot": [
+   "Return and success rate",
+   "Latency, memory, energy"
+  ],
+  "drive": [
+   "mean average precision",
+   "Detection delay",
+   "Latency, memory, energy"
+  ]
+ }
+}

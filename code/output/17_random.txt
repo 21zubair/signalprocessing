@@ -1,0 +1,3 @@
+measured spread of the mean: 0.283
+with n = 1000:          0.063
+with n_eff = 53:       0.276

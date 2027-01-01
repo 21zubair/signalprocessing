@@ -1,0 +1,3 @@
+straight line, new data:  0.71
+network, training data:   1.00
+network, new data:        0.98

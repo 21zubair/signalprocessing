@@ -1,0 +1,5 @@
+accuracy 86.8 %
+error bar if windows were independent: 1.7 %
+error bar over machines:               3.8 %
+best of 20 coin tosses on 100 cases: 59 % on average
+accuracy 97.5 %, recall 50 %, precision 20 %

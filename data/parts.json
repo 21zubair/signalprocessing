@@ -1,0 +1,1372 @@
+{
+"climate": {
+"Earth": [
+"The body whose temperature is asked for.",
+"Climate models, satellite orbits, navigation"
+],
+"Land": [
+"Warms faster than the sea and breathes carbon dioxide in summer.",
+"Farming, forest and city climate studies"
+],
+"Air": [
+"A thin shell that lets light in and holds heat back.",
+"Weather models, aircraft design, air quality"
+],
+"Carbon dioxide": [
+"Gas that absorbs infrared light, which is also how it is measured.",
+"Gas analysers, greenhouses, breathing monitors, leak tests"
+]
+},
+"tide": {
+"Sea": [
+"Rises and falls with the pull of Moon and Sun.",
+"Ports, coastal protection, tidal power"
+],
+"Tide gauge": [
+"Records the water level every few minutes.",
+"Harbours, tsunami warning, height reference of maps"
+],
+"Moon": [
+"Main engine of the tide, about twice as strong as the Sun.",
+"Tide tables, laser ranging"
+],
+"Mooring": [
+"Holds the gauge or buoy in place.",
+"Buoys, wind farms, ships"
+]
+},
+"exo": {
+"Star": [
+"Its light is the signal; spots and waves on it are the noise.",
+"Stellar physics, navigation by stars"
+],
+"Corona": [
+"Thin hot gas around the star.",
+"Space weather forecasts"
+],
+"Orbit": [
+"Sets the period between two dips.",
+"Satellites, timing of observations"
+],
+"Planet": [
+"Hides a tiny part of the star and dims it by a percent or less.",
+"Search for other worlds"
+],
+"Telescope": [
+"Collects light and counts photons.",
+"Astronomy, Earth observation, laser links"
+]
+},
+"gw": {
+"Spacetime": [
+"Is stretched by less than the width of a proton over kilometres.",
+"Tests of gravity"
+],
+"Black holes": [
+"Circle faster and faster: the chirp.",
+"Source models for matched filters"
+]
+},
+"seis": {
+"Rock layers": [
+"Bend and reflect the waves.",
+"Search for water, oil and storage sites"
+],
+"Fault": [
+"The surface on which rock slips.",
+"Hazard maps, dam and tunnel planning"
+],
+"Focus": [
+"The place where the slip begins.",
+"Location of earthquakes, early warning"
+],
+"Waves": [
+"P waves come first, S waves shake harder.",
+"Early warning, pictures of the deep Earth"
+],
+"Seismometer": [
+"A mass on a spring that stays at rest while the ground moves.",
+"Volcanoes, buildings, test ban monitoring"
+],
+"House": [
+"Answers with its own frequency, about 10 Hz divided by the number of floors.",
+"Building codes, dampers"
+]
+},
+"ecg": {
+"Heart wall": [
+"The muscle that pumps; its voltage is the ECG.",
+"Pacemakers, infarction tests, heart models"
+],
+"Ventricles": [
+"The two strong chambers that make the R peak.",
+"Defibrillators, rhythm analysis"
+],
+"Aorta": [
+"Takes the blood to the body; its wall smooths the pressure.",
+"Pulse wave speed, stents"
+],
+"Pulmonary artery": [
+"Takes blood without oxygen to the lungs.",
+"Pressure catheters, search for clots"
+],
+"Pulmonary veins": [
+"Bring fresh blood back; extra beats often start here.",
+"Treatment of atrial fibrillation"
+],
+"Vena cava": [
+"Brings used blood back to the heart.",
+"Dialysis, intensive care"
+],
+"Coronary arteries": [
+"Feed the heart itself; a blocked one means infarction.",
+"ST changes in the ECG, CT angiography, stents"
+],
+"Heart veins": [
+"Carry blood from the heart muscle.",
+"Path for a pacemaker lead to the left side"
+],
+"Valves": [
+"Doors that open one way; their closing is the heart sound.",
+"Stethoscopes, echo Doppler, artificial valves"
+],
+"Papillary muscles": [
+"Hold the strings of the valves.",
+"Echo cardiography, valve repair"
+],
+"Sinus node": [
+"The natural pacemaker, 60 to 100 beats per minute at rest.",
+"Heart rate variability, pacemaker design"
+],
+"Conduction paths": [
+"Fast fibres that make the chambers contract in the right order.",
+"Bundle branch block, resynchronisation"
+],
+"Electrodes": [
+"Turn ion current in the body into electron current in a wire.",
+"ECG, EEG, EMG, chest straps"
+]
+},
+"ppg": {
+"Finger": [
+"Thin enough for light to pass through.",
+"Pulse oximeters, blood pressure at the finger"
+],
+"Nail": [
+"Nail polish can disturb the light.",
+"Correct placing of the clip"
+],
+"Clip": [
+"Holds light and sensor face to face.",
+"Hospitals, ambulances, aviation"
+],
+"Red and infrared light": [
+"Two colours that oxygen-rich blood absorbs differently.",
+"Oximeters, watches, brain oximetry"
+],
+"Light sensor": [
+"A photodiode that turns light into current.",
+"Remote controls, smoke alarms, fibre links"
+],
+"Artery": [
+"Swells with every beat and dims the light.",
+"Pulse, blood pressure, stiffness"
+]
+},
+"eeg": {
+"Frontal lobe": [
+"Planning, attention and will.",
+"Anaesthesia monitors, attention research"
+],
+"Movement strip": [
+"Sends orders to the muscles; its rhythm drops when you imagine a movement.",
+"Brain-computer interfaces, stroke training"
+],
+"Touch strip": [
+"Map of the body’s skin.",
+"Evoked potentials, touch for prostheses"
+],
+"Parietal lobe": [
+"Space and attention; the P300 is largest here.",
+"Spelling by brain waves"
+],
+"Temporal lobe": [
+"Hearing, language and memory.",
+"Epilepsy tests, decoding of speech"
+],
+"Occipital lobe": [
+"Vision; source of the alpha rhythm.",
+"Interfaces with flickering lights, eye tests"
+],
+"Cingulate gyrus": [
+"Joins feeling, pain and control.",
+"Pain and depression research"
+],
+"Insula": [
+"Feels the inside of the body.",
+"Studies of heartbeat and taste"
+],
+"Hippocampus": [
+"Writes new memories.",
+"Epilepsy surgery, Alzheimer’s disease"
+],
+"Amygdala": [
+"Marks what is dangerous or important.",
+"Fear and emotion research"
+],
+"Thalamus": [
+"Relay of almost all senses; makes sleep spindles.",
+"Sleep staging, deep stimulation"
+],
+"Basal ganglia": [
+"Choose and smooth movements.",
+"Deep brain stimulation in Parkinson’s disease"
+],
+"Corpus callosum": [
+"About 200 million fibres between both halves.",
+"Diffusion MRI, split brain studies"
+],
+"Ventricles": [
+"Chambers with clear fluid.",
+"Pressure measurement, MRI"
+],
+"Hypothalamus and pituitary": [
+"Control hormones, temperature and the daily clock.",
+"Hormone tests, circadian rhythm"
+],
+"Optic nerves": [
+"About a million fibres from each eye.",
+"Visual evoked potentials"
+],
+"Cerebellum": [
+"Fine timing of movement; holds most neurons of the brain.",
+"Balance tests, robot control ideas"
+],
+"Brain stem": [
+"Breathing, heart rate, waking; passes hearing on within 10 ms.",
+"Newborn hearing test, coma"
+],
+"Left half": [
+"For most people the main side for language.",
+"Planning of surgery"
+],
+"Right half": [
+"Strong in space and melody.",
+"Studies of attention"
+],
+"Electrodes": [
+"Pick up 10 to 100 microvolts on the scalp.",
+"Epilepsy, sleep, interfaces"
+],
+"Cables": [
+"Carry tiny signals; moving them makes false waves.",
+"Shielding and active electrodes"
+]
+},
+"emg": {
+"Bones": [
+"The levers on which muscles pull.",
+"Motion models, implants"
+],
+"Biceps and brachialis": [
+"Bend the elbow.",
+"First test of a new EMG sensor, prostheses"
+],
+"Triceps": [
+"Stretches the elbow.",
+"Exoskeletons, rehabilitation"
+],
+"Finger flexors": [
+"Close the hand, by tendons through the wrist.",
+"Hand prostheses, grip control"
+],
+"Finger extensors": [
+"Open the hand.",
+"Gesture control, strain injuries at the keyboard"
+],
+"Hand muscles": [
+"Fine moves of thumb and fingers.",
+"Nerve tests, instruments for musicians"
+],
+"Muscles": [
+"Each contraction adds many small pulses.",
+"Fatigue, prostheses, sport"
+],
+"Electrodes": [
+"Two close together subtract what is common.",
+"Differential amplifiers in all body sensors"
+],
+"Skin": [
+"Blurs the signal and works as a low-pass filter.",
+"Limits of surface EMG"
+]
+},
+"spike": {
+"Dendrites": [
+"Collect inputs from thousands of other cells.",
+"Model for artificial neurons"
+],
+"Cell body": [
+"Adds the inputs and decides to fire.",
+"Integrate-and-fire models"
+],
+"Axon": [
+"The cable of the cell, up to a metre long.",
+"Nerve conduction tests"
+],
+"Insulating sheath": [
+"Myelin makes the pulse jump and run faster.",
+"Multiple sclerosis diagnosis"
+],
+"Travelling spike": [
+"A pulse of 0.1 V inside the cell that lasts about 1 ms.",
+"Spike sorting, neural codes"
+],
+"Electrode": [
+"A fine tip that hears the nearest cells.",
+"Brain implants, cochlear implants"
+]
+},
+"speech": {
+"Stand": [
+"Keeps the distance to the mouth constant.",
+"Studios, stages"
+],
+"Microphone body": [
+"Holds the amplifier close to the membrane.",
+"Studios, measurement microphones"
+],
+"Grille": [
+"Stops wind and pops.",
+"Outdoor recording"
+],
+"Membrane": [
+"A thin foil that follows the air pressure.",
+"Microphones, hearing aids, pressure sensors"
+],
+"Sound waves": [
+"Small changes of pressure, 20 µPa at the threshold of hearing.",
+"All acoustics"
+]
+},
+"music": {
+"Body": [
+"A box that turns string motion into loud sound.",
+"Violins, loudspeaker boxes"
+],
+"Sound hole": [
+"With the air inside it makes a resonator.",
+"Bass reflex boxes, silencers"
+],
+"Neck": [
+"Shorter string, higher tone: 12 frets are an octave.",
+"String instruments"
+],
+"Head": [
+"Tuning pegs set the tension.",
+"Tuners based on autocorrelation"
+],
+"Bridge": [
+"Passes vibration from strings to body; place for a pickup.",
+"Electric instruments"
+],
+"Strings": [
+"Vibrate in many whole-number modes at once.",
+"Teaching of harmonics, sensors with vibrating wires"
+],
+"Sound waves": [
+"A tone is a row of harmonics that fade at different speeds.",
+"Synthesis, tuning"
+]
+},
+"sonar": {
+"Ship": [
+"Carries the transducer and makes noise itself.",
+"Fishing, sea maps"
+],
+"Sea surface": [
+"Reflects sound like a mirror with opposite sign.",
+"Models of underwater sound"
+],
+"Sound beam": [
+"Narrow for detail, wide for search.",
+"Ultrasound, echo sounders"
+],
+"Sea floor": [
+"Returns an echo after twice the depth divided by 1500 m/s.",
+"Charts, cable routes"
+],
+"Whale": [
+"Calls from 10 Hz (blue whale) to above 100 kHz (porpoise clicks).",
+"Protection at wind farms and shipping lanes"
+]
+},
+"machine": {
+"Outer ring": [
+"Usually stands still in the housing.",
+"Wheels, motors, turbines"
+],
+"Inner ring": [
+"Turns with the shaft; its damage is modulated once per turn.",
+"Shafts of every kind"
+],
+"Balls": [
+"Roll between the rings and carry the load.",
+"Bearings, ball screws, valves"
+],
+"Cage": [
+"Keeps the balls apart; turns at about 0.4 times the shaft speed.",
+"High-speed spindles, jet engines"
+],
+"Shaft": [
+"Carries torque.",
+"Motors, pumps, ships, cars"
+],
+"Damage": [
+"A pit that gives a click each time a ball passes.",
+"Test data for diagnosis"
+],
+"Accelerometer": [
+"A piezo crystal or chip that feels vibration.",
+"Machines, cars, buildings, phones"
+]
+},
+"bridge": {
+"Deck": [
+"Carries the traffic and bends the most.",
+"Load tests, road weighing"
+],
+"Towers": [
+"Pass the load of the cables to the ground.",
+"Tilt and temperature monitoring"
+],
+"Cables": [
+"Their frequency tells their tension.",
+"Cable force tests, lifts, cranes"
+],
+"Hangers": [
+"Short cables that suffer from fatigue.",
+"Inspection with vibration"
+],
+"Sensors": [
+"Measure acceleration, strain and tilt for years.",
+"Dams, towers, stadiums"
+],
+"Water": [
+"Pushes and scours the foundations.",
+"Scour sensors"
+]
+},
+"grid": {
+"Pylons": [
+"Hold the conductors high and apart.",
+"Transmission lines, mobile antennas"
+],
+"Insulators": [
+"Stop the current from going to ground.",
+"Lines, railways, substations"
+],
+"Conductors": [
+"Aluminium around steel.",
+"Lines; their temperature limits the load"
+],
+"Current": [
+"Changes direction 50 or 60 times a second.",
+"Metering, protection"
+],
+"Ground": [
+"The way back for fault current.",
+"Fault location, lightning protection"
+]
+},
+"imu": {
+"Outer ring": [
+"First of three rings that let the wheel keep its direction.",
+"Camera stabilisers, compasses"
+],
+"Middle ring": [
+"Second axis of freedom.",
+"Gimbals of telescopes and rockets"
+],
+"Inner ring": [
+"Third axis; three avoid most lock situations.",
+"Spacecraft navigation"
+],
+"Gyro wheel": [
+"Keeps its axis in space, so turning can be measured.",
+"Ships, satellites, bicycles"
+],
+"Down": [
+"Gravity, the reference for tilt.",
+"Levels, phones, aircraft"
+],
+"Base": [
+"Turns with the vehicle.",
+"Aircraft, drones, robots"
+]
+},
+"finance": {
+"Trading days": [
+"The uneven clock of markets.",
+"Calendars in forecasts"
+],
+"Volume": [
+"How much was traded.",
+"Liquidity, detection of unusual trades"
+],
+"Price": [
+"The last agreement between two parties.",
+"Forecasting, accounting"
+],
+"Range of risk": [
+"Interval in which most changes fall.",
+"Value at risk, insurance"
+],
+"Floor": [
+"The base line of the picture.",
+"Reading charts from a fair zero"
+]
+},
+"comms": {
+"Mast": [
+"Height gives range.",
+"Mobile phones, radio, wind measurement"
+],
+"Dishes": [
+"Thin beams between masts.",
+"Microwave links, satellites"
+],
+"Panel antennas": [
+"Each covers a sector of about 120 degrees.",
+"4G and 5G cells"
+],
+"Radio waves": [
+"Carry bits in amplitude and phase.",
+"Wi-Fi, television, radar"
+],
+"Equipment hut": [
+"Converters, processors and batteries.",
+"Base stations, edge computing"
+],
+"Phone": [
+"Estimates the channel a thousand times per second.",
+"Everywhere"
+]
+},
+"radar": {
+"Your car": [
+"Carries the sensor and moves itself.",
+"Driver assistance"
+],
+"Car ahead": [
+"Returns an echo with delay and Doppler shift.",
+"Cruise control, emergency braking"
+],
+"Windows": [
+"Almost clear for light, a loss for radio.",
+"Placing of sensors"
+],
+"Wheels": [
+"Spin and give a typical micro-Doppler.",
+"Telling cars from bicycles"
+],
+"Radar sensor": [
+"Sends a chirp of up to 4 GHz width at 77 GHz.",
+"Cars, doors, level meters, breathing sensors"
+],
+"Radar waves": [
+"About 4 mm long; pass fog and rain.",
+"Cars, aircraft, weather"
+],
+"Road": [
+"Gives a second path that can cancel the echo.",
+"Multipath models"
+]
+},
+"lidar": {
+"Base": [
+"Holds motor and electronics.",
+"Surveying, cars"
+],
+"Turning head": [
+"Sweeps the beams 5 to 20 times a second.",
+"Cars, robots, mapping"
+],
+"Laser beams": [
+"Pulses of a few nanoseconds.",
+"Distance meters, speed checks"
+],
+"Measured points": [
+"Each has place, time and brightness.",
+"3D maps, forests, archaeology"
+]
+},
+"ultra": {
+"Probe": [
+"Sends and hears through 64 to 256 elements.",
+"Hospitals, weld tests"
+],
+"Crystals": [
+"Piezo ceramic: voltage makes motion and motion makes voltage.",
+"Parking sensors, sonar, lighters"
+],
+"Sound beams": [
+"Focused by small delays.",
+"Imaging, kidney stone treatment"
+],
+"Tissue layers": [
+"Each border reflects a little.",
+"Pregnancy, muscles, thyroid"
+],
+"Echo": [
+"Its delay is depth, its phase is motion.",
+"Images, blood flow"
+],
+"Heart valve": [
+"Opens and closes in milliseconds.",
+"Echo cardiography"
+]
+},
+"mri": {
+"Magnet": [
+"Superconducting, 1.5 to 7 tesla.",
+"Hospitals, chemistry, accelerators"
+],
+"Gradient coils": [
+"Make the field depend on place; the source of the noise.",
+"MRI, magnetic traps"
+],
+"Receiver coil": [
+"Picks up microvolts at 64 to 300 MHz.",
+"MRI, contactless cards"
+],
+"Table": [
+"Moves the person in millimetres.",
+"MRI, CT, radiotherapy"
+],
+"Person": [
+"About 60 % water: many protons.",
+"Patients, athletes, volunteers"
+],
+"Spinning protons": [
+"Turn at 42.58 MHz per tesla.",
+"MRI, spectroscopy, field meters"
+]
+},
+"ct": {
+"Gantry": [
+"Turns the tube 2 to 4 times a second.",
+"CT, airport scanners"
+],
+"X-ray tube": [
+"Electrons hit tungsten.",
+"Medicine, crystal analysis, security"
+],
+"Detector": [
+"Hundreds of channels count X-rays.",
+"CT, inspection of castings"
+],
+"X-ray fan": [
+"One view; about 1000 views make a picture.",
+"Tomography of any object"
+],
+"Table": [
+"Moves through the ring for a spiral.",
+"CT, radiotherapy"
+],
+"Person": [
+"Each tissue weakens the rays differently.",
+"Diagnosis, planning"
+]
+},
+"nuclear": {
+"Nucleus": [
+"Sends out the gamma photon.",
+"Medicine, dating, energy"
+],
+"Electron shells": [
+"Give the characteristic X-rays.",
+"Material analysis"
+],
+"Gamma photon": [
+"Its energy names the isotope.",
+"Border control, geology"
+],
+"Crystal": [
+"Turns one photon into thousands of light photons.",
+"PET scanners, security"
+],
+"Flash of light": [
+"Lasts about 230 ns in sodium iodide.",
+"Timing, pulse shape"
+],
+"Light amplifier": [
+"Multiplies electrons a million times.",
+"Night vision, telescopes"
+],
+"Shield": [
+"Lead that keeps the background out.",
+"Laboratories, hospitals"
+]
+},
+"chrom": {
+"Glass column": [
+"The path on which substances separate.",
+"Drug purification, water tests"
+],
+"Packing": [
+"Holds some substances longer than others.",
+"Filters, catalysts"
+],
+"Substance A": [
+"Leaves first.",
+"Peak 1"
+],
+"Substance B": [
+"Leaves later and wider.",
+"Peak 2"
+],
+"Detector": [
+"Gives a voltage when something passes.",
+"Gas alarms, food tests"
+],
+"Flask": [
+"Collects the fractions.",
+"Laboratories"
+],
+"Drops": [
+"Carry the separated substances.",
+"Fraction collectors"
+],
+"Stand": [
+"Keeps the column upright.",
+"Laboratories"
+]
+},
+"qubit": {
+"Cooling plates": [
+"Each stage is colder, down to 0.01 K.",
+"Quantum computers, physics of materials"
+],
+"Posts": [
+"Hold the plates and pass little heat.",
+"Cryostats"
+],
+"Microwave lines": [
+"Bring pulses of 4 to 8 GHz.",
+"Control of qubits, radio telescopes"
+],
+"Mixing chamber": [
+"Helium-3 and helium-4 take the last heat.",
+"Coldest lasting places on Earth"
+],
+"Chip": [
+"Aluminium circuits that act like atoms.",
+"Computing, sensing"
+],
+"Shield can": [
+"Keeps magnetic fields and light away.",
+"Sensitive detectors"
+]
+},
+"dna": {
+"Backbone": [
+"Sugar and phosphate; its charge pulls it through a gel or pore.",
+"Sequencing, forensics"
+],
+"Base pairs": [
+"A with T, G with C.",
+"Genetic tests, data storage"
+],
+"Every third base": [
+"Genes repeat with period 3: a peak in the spectrum.",
+"Finding genes"
+],
+"Sliding window": [
+"The part that is analysed now.",
+"Any short-time analysis"
+]
+},
+"image": {
+"Satellite": [
+"Repeats its path every few days.",
+"Earth observation, weather"
+],
+"Solar panels": [
+"Power of some kilowatts.",
+"Spacecraft, houses"
+],
+"Ground": [
+"Reflects each colour differently.",
+"Maps, farming"
+],
+"Scan line": [
+"One row of pixels per moment.",
+"Scanners, factories"
+],
+"View": [
+"About 100 to 300 km wide.",
+"Coverage planning"
+]
+},
+"weather": {
+"Cloud": [
+"Droplets that scatter light and radar.",
+"Rain radar, flight"
+],
+"Sun": [
+"Drives everything.",
+"Solar power forecast"
+],
+"Rain": [
+"Its echo gives the rain rate.",
+"Flood warning"
+],
+"Mast": [
+"Standard height 10 m for wind.",
+"Airports, wind farms"
+],
+"Wind cups": [
+"Turn faster with the wind.",
+"Weather stations, cranes, sailing"
+]
+},
+"pulsar": {
+"Neutron star": [
+"Heavier than the Sun, as large as a city.",
+"Tests of gravity"
+],
+"Radio beams": [
+"Sweep past like a lighthouse.",
+"Pulsar clocks, navigation in space"
+],
+"Magnetic field": [
+"Up to a hundred million tesla.",
+"Plasma physics"
+],
+"Radio dish": [
+"Collects power far below 10⁻²⁶ W/m² per hertz.",
+"Astronomy, deep space links"
+],
+"Dish mount": [
+"Follows the sky to a hundredth of a degree.",
+"Telescopes, satellite stations"
+]
+},
+"crops": {
+"Field": [
+"Rows make a periodic texture.",
+"Row tracking of robots"
+],
+"Healthy plants": [
+"Reflect much near infrared.",
+"Vegetation index"
+],
+"Sick plants": [
+"Lose infrared before the eye sees it.",
+"Early treatment"
+],
+"Drone": [
+"Flies a planned grid.",
+"Farming, inspection, rescue"
+],
+"Camera view": [
+"Overlapping pictures are stitched.",
+"Mapping"
+]
+},
+"quiet": {
+"Head band": [
+"Presses the cups for a tight seal.",
+"Headphones, hearing protection"
+],
+"Ear cups": [
+"Stop high tones by mass.",
+"Hearing protection"
+],
+"Cushions": [
+"Seal and damp.",
+"Headphones, helmets"
+],
+"Outer microphones": [
+"Hear the noise first.",
+"Headphones, cars, phones"
+],
+"Loudspeakers": [
+"Play music and the opposite of the noise.",
+"Headphones, active ducts"
+],
+"Noise waves": [
+"Low tones are long and easy to cancel.",
+"Aircraft cabins, trains"
+],
+"Opposite waves": [
+"Same size, opposite sign.",
+"Active control of sound and vibration"
+]
+},
+"cell": {
+"Membrane": [
+"The outline that segmentation looks for.",
+"Cell counting, drug tests"
+],
+"Nucleus": [
+"Dark in stained tissue; its shape warns of cancer.",
+"Pathology"
+],
+"Nucleolus": [
+"Factory of ribosomes.",
+"Cell activity"
+],
+"Mitochondria": [
+"Power stations.",
+"Metabolism studies"
+],
+"Vesicles": [
+"Small packets in motion.",
+"Tracking of particles"
+],
+"Microscope lens": [
+"Resolution about 0.2 µm with light.",
+"Biology, chips, materials"
+],
+"Light": [
+"Bends and blurs: the point spread function.",
+"Deconvolution"
+]
+},
+"protein": {
+"Helix": [
+"3.6 amino acids per turn.",
+"Drug design"
+],
+"Oil-loving letters": [
+"Hide inside.",
+"Folding models"
+],
+"Water-loving letters": [
+"Stay outside.",
+"Design of soluble proteins"
+],
+"Sheet": [
+"Flat ribbons side by side.",
+"Silk, structure of antibodies"
+],
+"Loops": [
+"Flexible; often the working site.",
+"Enzymes, antibodies"
+]
+},
+"motor": {
+"Stator": [
+"Iron sheets with slots.",
+"Motors, generators"
+],
+"Windings": [
+"Make the turning field.",
+"Motors, transformers"
+],
+"Rotor": [
+"Bars in a cage, dragged by the field.",
+"Pumps, fans, lifts"
+],
+"Broken bar": [
+"Adds sidebands at twice the slip frequency.",
+"Current signature analysis"
+],
+"Shaft": [
+"Delivers the torque.",
+"All drives"
+],
+"Foot": [
+"Loose feet make vibration at the turning speed.",
+"Machine set-up"
+],
+"Current clamp": [
+"Reads current without cutting the wire.",
+"Motor diagnosis, energy audits"
+]
+},
+"wind": {
+"Tower": [
+"Sways at about 0.3 Hz.",
+"Turbines, masts, chimneys"
+],
+"Nacelle": [
+"The house of the machines.",
+"Turbines"
+],
+"Blades": [
+"Pass the tower three times per turn.",
+"Turbines, helicopters, fans"
+],
+"Gearbox": [
+"Raises about 15 to 1500 turns per minute.",
+"Turbines, cranes, ships"
+],
+"Generator": [
+"Turns motion into current.",
+"Power plants, cars, bicycles"
+],
+"Vibration sensor": [
+"Listens to gears and bearings.",
+"All rotating machines"
+],
+"Ground": [
+"The foundation and the cable to the grid.",
+"Turbines at land and sea"
+]
+},
+"battery": {
+"Can": [
+"Steel or aluminium shell.",
+"Cars, laptops, tools"
+],
+"Rolled layers": [
+"Anode, separator and cathode, metres long.",
+"Cells, capacitors"
+],
+"Poles": [
+"Contacts for current and voltage.",
+"All batteries"
+],
+"Lithium ions": [
+"Wander between the electrodes.",
+"Phones, cars, storage"
+],
+"Meter leads": [
+"Four wires avoid the error of the cables.",
+"Precise resistance measurement"
+],
+"Meter": [
+"Counts charge and measures voltage.",
+"Battery management"
+]
+},
+"pipe": {
+"Water pipe": [
+"Carries water, and sound at about 300 to 1400 m/s.",
+"Cities, plants, buildings"
+],
+"Leak": [
+"Hisses like a broad-band source.",
+"Water, gas, compressed air"
+],
+"Sensors": [
+"Two of them give the place by the delay.",
+"Leak search, gunshot location"
+],
+"Sound in the pipe": [
+"Runs both ways from the leak.",
+"Pipelines, oil wells"
+],
+"Street": [
+"Adds traffic noise.",
+"Night measurements"
+],
+"Soil": [
+"Damps high tones.",
+"Buried pipes, ground radar"
+]
+},
+"gnss": {
+"Earth": [
+"Turns during the travel of the signal.",
+"Coordinates, maps"
+],
+"Satellites": [
+"Atomic clocks at 20,000 km.",
+"Navigation, timing of networks"
+],
+"Solar panels": [
+"Power the transmitter.",
+"Spacecraft"
+],
+"Orbits": [
+"Known to a few centimetres afterwards.",
+"Surveying, geodesy"
+],
+"Travel times": [
+"About 67 to 86 ms.",
+"Positioning, time transfer"
+],
+"Radio signals": [
+"Arrive 100 times weaker than the noise.",
+"Spread spectrum radio"
+],
+"Receiver": [
+"Correlates with the code of each satellite.",
+"Phones, ships, tractors"
+]
+},
+"fibre": {
+"Jacket": [
+"Protects against water and teeth.",
+"Cables in ground and sea"
+],
+"Strength fibres": [
+"Aramid that takes the pull.",
+"Cables, vests"
+],
+"Coating": [
+"Soft plastic against small bends.",
+"All fibres"
+],
+"Glass": [
+"Cladding with a slightly lower index.",
+"Fibres, endoscopes"
+],
+"Core": [
+"About 9 µm wide; the light stays inside.",
+"Internet, sensors, lasers"
+],
+"Break": [
+"Sends an echo back.",
+"Reflectometer, repair teams"
+],
+"Light pulse": [
+"Spreads on its way: dispersion.",
+"Links, distance measurement"
+]
+},
+"collider": {
+"Magnet and muon chambers": [
+"Bend and catch the last particles.",
+"Detectors, medicine beams"
+],
+"Calorimeter": [
+"Stops particles and measures their energy.",
+"Physics, medical imaging"
+],
+"Tracker": [
+"Thin silicon layers that mark points.",
+"Physics, space, X-ray cameras"
+],
+"Beam pipe": [
+"Better vacuum than near space.",
+"Accelerators, chip factories"
+],
+"Collision": [
+"40 million crossings per second.",
+"Trigger systems"
+],
+"Tracks": [
+"Curved lines; the curve gives the momentum.",
+"Kalman tracking"
+],
+"Protons": [
+"Almost as fast as light.",
+"Research, tumour therapy"
+]
+},
+"codec": {
+"Picture blocks": [
+"8 by 8 pixels in JPEG.",
+"Photos, video"
+],
+"One block": [
+"Neighbouring pixels are alike.",
+"Prediction, compression"
+],
+"Cosine patterns": [
+"64 building blocks.",
+"JPEG, MP3, video"
+],
+"Kept numbers": [
+"Few low frequencies hold most of the picture.",
+"Compression, features"
+],
+"Dropped numbers": [
+"Fine detail the eye hardly misses.",
+"Rate control"
+],
+"Path": [
+"Zigzag from low to high frequency.",
+"Entropy coding"
+]
+},
+"cyber": {
+"Servers": [
+"Hold the services.",
+"Data centres"
+],
+"Computers": [
+"Each has its usual behaviour.",
+"Companies, homes"
+],
+"Lines": [
+"Carry the packets that are counted.",
+"Network probes"
+],
+"Packets": [
+"Size, time and address are the signal.",
+"Traffic analysis"
+],
+"Hidden caller": [
+"Software that phones home.",
+"Malware hunting"
+],
+"Steady beat": [
+"A regular pattern is suspicious.",
+"Autocorrelation of traffic"
+],
+"Shield": [
+"Blocks and reports.",
+"Firewalls"
+]
+},
+"digits": {
+"Written digit": [
+"28 by 28 grey values.",
+"Post, banks, forms"
+],
+"Empty pixels": [
+"Inputs without ink.",
+"Sparse data"
+],
+"Connections": [
+"Each has a weight that is learned.",
+"All neural networks"
+],
+"Neurons": [
+"Add, bend, pass on.",
+"All neural networks"
+],
+"Answers": [
+"Ten outputs, one per digit.",
+"Classifiers"
+],
+"The answer: 3": [
+"The largest output wins.",
+"Softmax decision"
+],
+"Last links": [
+"Show what led to the answer.",
+"Explanation of networks"
+]
+},
+"language": {
+"Words": [
+"Cut into pieces called tokens.",
+"Search, translation, chat"
+],
+"Next word": [
+"Chosen from a list of probabilities.",
+"Writing aids, code"
+],
+"Layers": [
+"Dozens, each refines the meaning.",
+"Transformers"
+],
+"Attention": [
+"Each word looks at the others.",
+"Text, speech, proteins, signals"
+],
+"Links upward": [
+"Keep the old meaning and add to it.",
+"Residual networks"
+],
+"Likely words": [
+"The distribution from which one is drawn.",
+"Sampling, perplexity"
+]
+},
+"recsys": {
+"Known ratings": [
+"The few that exist.",
+"Shops, films"
+],
+"Filled gaps": [
+"Guessed from similar people and things.",
+"Recommendations, missing sensor data"
+],
+"Table": [
+"People times things, almost empty.",
+"Matrix completion"
+],
+"People": [
+"Rows with hidden tastes.",
+"Personalisation"
+],
+"Suggestion": [
+"The best guess that is still new.",
+"Shops, music, news"
+],
+"Hidden tastes": [
+"Short vectors whose product gives the rating.",
+"Factor models"
+]
+},
+"robot": {
+"Base": [
+"The fixed point of all coordinates.",
+"Industrial arms"
+],
+"Arm": [
+"Light and stiff to avoid vibration.",
+"Welding, surgery"
+],
+"Joints": [
+"Motor, gear and encoder.",
+"Robots, telescopes"
+],
+"Object": [
+"Its weight and slip must be felt.",
+"Warehouses, kitchens"
+],
+"Table": [
+"The known plane for calibration.",
+"Factories, labs"
+],
+"Camera": [
+"The eye; often 30 pictures per second.",
+"Inspection, driving"
+],
+"Reward so far": [
+"The number that learning tries to raise.",
+"Reinforcement learning"
+]
+},
+"drive": {
+"Car": [
+"Needs an answer within about 0.1 s.",
+"Driver assistance, robot taxis"
+],
+"Windows": [
+"The place of the front camera.",
+"Cameras, rain sensors"
+],
+"Wheels": [
+"Counted for speed and distance.",
+"Odometry, brakes"
+],
+"Road": [
+"Free space or not.",
+"Path planning"
+],
+"Lane lines": [
+"Found as curves in the picture.",
+"Lane keeping"
+],
+"Camera and lidar": [
+"One sees colour, the other distance.",
+"Sensor fusion"
+],
+"Field of view": [
+"What the sensors can see now.",
+"Sensor layout"
+],
+"Pedestrian": [
+"Small, slow and most important.",
+"Emergency braking"
+],
+"Cyclist": [
+"Faster and harder to predict.",
+"Motion forecast"
+],
+"Found objects": [
+"Boxes with class, speed and doubt.",
+"Tracking, planning"
+]
+}
+}
