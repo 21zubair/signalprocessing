@@ -20,3 +20,7 @@ Some words were added to the word list for this site.
 ## From the sister site
 
 The controls in `senses/`, the 3D kit (`holo/kit.js`), the hologram material (`holo/concept.js`) and the music (`assets/js/music.js`) come from [Mission Fault Diagnostics](https://github.com/21zubair/mission-fault-diagnostics) by the same author, MIT.
+
+## Anatomy
+
+The shapes in `holo/anatomy/*.bin` are made from BodyParts3D, © The Database Center for Life Science, licensed under [CC Attribution-Share Alike 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en). They were read from the copy at https://github.com/Kevin-Mattheus-Moerman/BodyParts3D. Changes: fewer triangles, parts joined into groups, vessels near the heart cut, packed with `tools/anatomy/pack.py`. These files are shared under the same licence, not under the licence of the rest of this site. Paper: N. Mitsuhashi et al., BodyParts3D: 3D structure database for anatomical concepts, Nucleic Acids Research 37, 2009.

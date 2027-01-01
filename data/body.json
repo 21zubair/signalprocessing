@@ -1,0 +1,1649 @@
+{
+ "systems": [
+  {
+   "id": "nerves",
+   "name": "Brain and nerves",
+   "lead": "Cells that talk in millivolts. From outside only large groups acting together can be heard.",
+   "show": [
+    "Brain",
+    "Spine",
+    "Eyes",
+    "Ears"
+   ],
+   "shell": [
+    "Skin"
+   ]
+  },
+  {
+   "id": "senses",
+   "name": "Senses",
+   "lead": "Light, sound, touch and balance become electrical signals within milliseconds.",
+   "show": [
+    "Eyes",
+    "Ears",
+    "Skull",
+    "Brain"
+   ],
+   "shell": []
+  },
+  {
+   "id": "heart",
+   "name": "Heart and blood vessels",
+   "lead": "A pump with its own clock. Its voltage, pressure, sound and motion can all be recorded.",
+   "show": [
+    "Heart",
+    "Arteries",
+    "Veins",
+    "Lung vessels"
+   ],
+   "shell": [
+    "Ribs and breastbone",
+    "Skin"
+   ]
+  },
+  {
+   "id": "lungs",
+   "name": "Lungs and breathing",
+   "lead": "Air flow, chest motion, sound and gas: four views of one slow rhythm.",
+   "show": [
+    "Lungs",
+    "Throat and windpipe",
+    "Diaphragm"
+   ],
+   "shell": [
+    "Ribs and breastbone",
+    "Skin"
+   ]
+  },
+  {
+   "id": "muscles",
+   "name": "Muscles",
+   "lead": "Every contraction starts with electricity that can be read on the skin.",
+   "show": [
+    "Face muscles",
+    "Neck and back muscles",
+    "Chest and belly muscles",
+    "Arm muscles",
+    "Leg muscles"
+   ],
+   "shell": []
+  },
+  {
+   "id": "bones",
+   "name": "Bones and joints",
+   "lead": "Posture and walking are signals of motion and force.",
+   "show": [
+    "Skull",
+    "Spine",
+    "Ribs and breastbone",
+    "Arms and shoulders",
+    "Hips and legs"
+   ],
+   "shell": [
+    "Skin"
+   ]
+  },
+  {
+   "id": "gut",
+   "name": "Digestion",
+   "lead": "Slow electrical waves drive the stomach and the bowel, a few per minute.",
+   "show": [
+    "Stomach",
+    "Liver",
+    "Gallbladder",
+    "Pancreas",
+    "Small intestine",
+    "Large intestine"
+   ],
+   "shell": [
+    "Ribs and breastbone",
+    "Skin"
+   ]
+  },
+  {
+   "id": "water",
+   "name": "Kidneys and bladder",
+   "lead": "Filters whose work is read from images, flow and chemistry.",
+   "show": [
+    "Kidneys",
+    "Ureters and bladder",
+    "Adrenal glands",
+    "Arteries",
+    "Veins"
+   ],
+   "shell": [
+    "Hips and legs",
+    "Skin"
+   ]
+  },
+  {
+   "id": "hormones",
+   "name": "Glands, blood and defence",
+   "lead": "Chemical signals: minutes to months instead of milliseconds.",
+   "show": [
+    "Pancreas",
+    "Adrenal glands",
+    "Thymus",
+    "Spleen",
+    "Liver",
+    "Brain"
+   ],
+   "shell": [
+    "Skin"
+   ]
+  },
+  {
+   "id": "skin",
+   "name": "Skin and temperature",
+   "lead": "The largest organ, and the place where almost all sensors sit.",
+   "show": [
+    "Skin"
+   ],
+   "shell": []
+  },
+  {
+   "id": "whole",
+   "name": "Whole body",
+   "lead": "Sleep, stress, birth and movement need several signals at once.",
+   "show": [
+    "Brain",
+    "Heart",
+    "Lungs",
+    "Arteries",
+    "Veins",
+    "Spine",
+    "Ribs and breastbone",
+    "Arms and shoulders",
+    "Hips and legs",
+    "Skull"
+   ],
+   "shell": [
+    "Skin"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "cortex",
+   "sys": "nerves",
+   "name": "Cerebral cortex",
+   "m": [
+    "Brain"
+   ],
+   "what": "A folded sheet of about 16 billion neurons, 2 to 4 mm thick. Currents of pyramidal cells that point the same way add up and reach the scalp.",
+   "sig": [
+    [
+     "EEG",
+     "0.1 to 100 Hz",
+     "10 to 100 µV",
+     "Electrodes on the scalp"
+    ],
+    [
+     "ECoG",
+     "0.1 to 200 Hz",
+     "up to about 1 mV",
+     "Electrodes on the brain surface"
+    ],
+    [
+     "MEG",
+     "0.1 to 200 Hz",
+     "about 100 fT",
+     "Superconducting or optically pumped magnetometers"
+    ],
+    [
+     "fMRI (BOLD)",
+     "below 0.2 Hz",
+     "1 to 3 % change",
+     "MRI scanner"
+    ]
+   ],
+   "read": "Remove eye and muscle traces, filter, average over repeats or compare band power: delta, theta, alpha, beta, gamma.",
+   "use": "Epilepsy, coma, sleep, anaesthesia, brain-computer interfaces, speech decoding.",
+   "lab": "eeg",
+   "topic": "eeg",
+   "past": [
+    [
+     1875,
+     "Richard Caton measures currents on the brains of rabbits and monkeys."
+    ],
+    [
+     1924,
+     "Hans Berger records the first human EEG and publishes it in 1929."
+    ],
+    [
+     1968,
+     "David Cohen measures the magnetic field of the alpha rhythm."
+    ],
+    [
+     1992,
+     "Three groups show functional MRI with the BOLD signal."
+    ],
+    [
+     2023,
+     "Implanted electrodes and neural networks turn attempted speech into text at about 60 to 80 words per minute."
+    ]
+   ]
+  },
+  {
+   "id": "deep",
+   "sys": "nerves",
+   "name": "Deep brain: thalamus, basal ganglia, hippocampus",
+   "m": [
+    "Brain"
+   ],
+   "what": "Relay stations and memory. They are too deep to be heard well from the scalp.",
+   "sig": [
+    [
+     "Local field potential",
+     "1 to 300 Hz",
+     "10 µV to 1 mV",
+     "Thin implanted leads"
+    ],
+    [
+     "Single spikes",
+     "300 Hz to 7 kHz",
+     "50 to 500 µV",
+     "Microelectrodes"
+    ]
+   ],
+   "read": "Beta power (13 to 30 Hz) in the subthalamic nucleus follows the stiffness of Parkinson’s disease; spikes are sorted by shape.",
+   "use": "Deep brain stimulation, search for the start of a seizure, memory research.",
+   "lab": "spike",
+   "topic": "spike",
+   "past": [
+    [
+     1971,
+     "O’Keefe and Dostrovsky describe place cells in the hippocampus."
+    ],
+    [
+     1987,
+     "Benabid’s team treats tremor with high-frequency stimulation of the thalamus."
+    ],
+    [
+     2017,
+     "Neuropixels probes record hundreds of neurons on one shank."
+    ]
+   ]
+  },
+  {
+   "id": "cerebellum",
+   "sys": "nerves",
+   "name": "Cerebellum and brain stem",
+   "m": [
+    "Brain"
+   ],
+   "what": "Fine control of movement, and the clock for breathing and heart rate. The brain stem answers a click within 10 ms.",
+   "sig": [
+    [
+     "Brainstem evoked response",
+     "100 Hz to 3 kHz",
+     "0.1 to 1 µV",
+     "Scalp electrodes, 1000 or more clicks averaged"
+    ]
+   ],
+   "read": "Average many repeats; the delays of waves I to V show where the path is slow.",
+   "use": "Hearing test of newborns, monitoring during surgery.",
+   "lab": "eeg",
+   "topic": "b-ear",
+   "past": [
+    [
+     1971,
+     "Jewett and Williston describe the brainstem response of humans."
+    ]
+   ]
+  },
+  {
+   "id": "cord",
+   "sys": "nerves",
+   "name": "Spinal cord and peripheral nerves",
+   "m": [
+    "Spine"
+   ],
+   "what": "Cables between brain and body. Fast fibres conduct at about 50 to 60 m/s, thin pain fibres near 1 m/s.",
+   "sig": [
+    [
+     "Compound nerve action potential",
+     "2 Hz to 3 kHz",
+     "1 to 100 µV",
+     "Surface or needle electrodes"
+    ],
+    [
+     "Somatosensory evoked potential",
+     "1 Hz to 3 kHz",
+     "0.5 to 5 µV",
+     "Scalp and spine electrodes"
+    ],
+    [
+     "H reflex",
+     "20 Hz to 10 kHz",
+     "mV",
+     "Muscle electrodes"
+    ]
+   ],
+   "read": "Stimulate at two places; distance divided by the difference of the delays gives the speed.",
+   "use": "Carpal tunnel, neuropathy, spine surgery, nerve prostheses.",
+   "lab": "emg",
+   "topic": "b-nerve",
+   "past": [
+    [
+     1850,
+     "Hermann von Helmholtz measures the speed of a nerve."
+    ],
+    [
+     1952,
+     "Hodgkin and Huxley explain the action potential with equations."
+    ],
+    [
+     1967,
+     "Shealy implants the first spinal cord stimulator against pain."
+    ]
+   ]
+  },
+  {
+   "id": "eye",
+   "sys": "senses",
+   "name": "Eye",
+   "m": [
+    "Eyes"
+   ],
+   "what": "The retina turns light into voltage. The eye itself is a small battery: the front is positive against the back.",
+   "sig": [
+    [
+     "Electroretinogram",
+     "0.3 to 300 Hz",
+     "up to 500 µV",
+     "Electrode on or near the eye"
+    ],
+    [
+     "Electrooculogram",
+     "0 to 30 Hz",
+     "50 to 3500 µV",
+     "Electrodes beside the eyes"
+    ],
+    [
+     "Gaze and pupil",
+     "30 to 2000 frames/s",
+     "degrees, mm",
+     "Infrared camera"
+    ]
+   ],
+   "read": "a wave and b wave of the flash response; saccades found by speed thresholds.",
+   "use": "Retina disease, reading research, driver attention, control by gaze.",
+   "lab": "drive",
+   "topic": "b-eye",
+   "past": [
+    [
+     1865,
+     "Frithiof Holmgren records the response of the eye to light."
+    ],
+    [
+     1941,
+     "Lorrin Riggs introduces the contact lens electrode."
+    ]
+   ]
+  },
+  {
+   "id": "ear",
+   "sys": "senses",
+   "name": "Ear and hearing",
+   "m": [
+    "Ears"
+   ],
+   "what": "The cochlea is a mechanical frequency analyser: high tones near the entrance, low tones at the far end, 20 Hz to 20 kHz.",
+   "sig": [
+    [
+     "Otoacoustic emission",
+     "0.5 to 8 kHz",
+     "-10 to 20 dB SPL",
+     "Microphone in the ear canal"
+    ],
+    [
+     "Auditory brainstem response",
+     "100 Hz to 3 kHz",
+     "below 1 µV",
+     "Scalp electrodes"
+    ],
+    [
+     "Cochlear implant drive",
+     "250 to 3500 pulses/s per electrode",
+     "µA to mA",
+     "Electrodes in the cochlea"
+    ]
+   ],
+   "read": "A bank of band filters, loudness compression and envelopes: the same steps in the cochlea, in MFCC features and in implants.",
+   "use": "Newborn screening, hearing aids, cochlear implants, finding the speaker you attend to.",
+   "lab": "quiet",
+   "topic": "b-ear",
+   "past": [
+    [
+     1928,
+     "Georg von Békésy describes the travelling wave in the cochlea."
+    ],
+    [
+     1957,
+     "Djourno and Eyriès stimulate a hearing nerve directly."
+    ],
+    [
+     1978,
+     "David Kemp discovers sounds that come out of the ear."
+    ],
+    [
+     1991,
+     "Blake Wilson publishes the interleaved pulse strategy used in implants."
+    ]
+   ]
+  },
+  {
+   "id": "balance",
+   "sys": "senses",
+   "name": "Balance organ",
+   "m": [
+    "Ears"
+   ],
+   "what": "Three ring canals feel rotation and two small stones of calcium feel gravity: a biological inertial unit.",
+   "sig": [
+    [
+     "Nystagmus",
+     "0.5 to 5 beats/s",
+     "degrees per second",
+     "Video goggles"
+    ],
+    [
+     "Vestibular evoked potential",
+     "10 Hz to 1 kHz",
+     "10 to 200 µV",
+     "Neck electrodes"
+    ]
+   ],
+   "read": "Compare the speed of the eye with the speed of the head; the ratio is the gain of the reflex.",
+   "use": "Dizziness, astronauts, virtual reality sickness.",
+   "lab": "imu",
+   "topic": "b-ear",
+   "past": [
+    [
+     1914,
+     "Robert Bárány receives the Nobel Prize for work on the balance organ."
+    ],
+    [
+     1988,
+     "Halmagyi and Curthoys describe the head impulse test."
+    ]
+   ]
+  },
+  {
+   "id": "wall",
+   "sys": "heart",
+   "name": "Heart muscle and conduction",
+   "m": [
+    "Heart"
+   ],
+   "what": "The sinus node starts each beat. The wave runs through the atria, waits about 0.1 s in the AV node and then spreads over the ventricles.",
+   "sig": [
+    [
+     "ECG",
+     "0.05 to 150 Hz",
+     "about 1 mV",
+     "Electrodes on the skin"
+    ],
+    [
+     "Intracardiac electrogram",
+     "30 to 500 Hz",
+     "0.1 to 20 mV",
+     "Catheter"
+    ],
+    [
+     "Heart rate variability",
+     "0.003 to 0.4 Hz",
+     "ms",
+     "From beat to beat times"
+    ]
+   ],
+   "read": "Remove drift, find R peaks, measure PR, QRS and QT; neural networks read the whole trace.",
+   "use": "Arrhythmia, infarction, pacemakers, smart watches.",
+   "lab": "ecg",
+   "topic": "ecg",
+   "past": [
+    [
+     1887,
+     "Augustus Waller records the first human ECG."
+    ],
+    [
+     1901,
+     "Willem Einthoven builds the string galvanometer and names P, Q, R, S, T."
+    ],
+    [
+     1961,
+     "Norman Holter describes the portable recorder."
+    ],
+    [
+     1985,
+     "Pan and Tompkins publish their QRS detector."
+    ],
+    [
+     2019,
+     "A deep network reads 12 rhythms at the level of cardiologists."
+    ]
+   ]
+  },
+  {
+   "id": "valves",
+   "sys": "heart",
+   "name": "Heart valves and sounds",
+   "m": [
+    "Heart"
+   ],
+   "what": "Closing valves make the two heart sounds; turbulent flow makes murmurs.",
+   "sig": [
+    [
+     "Phonocardiogram",
+     "20 to 1000 Hz",
+     "Pa, very small",
+     "Digital stethoscope"
+    ],
+    [
+     "Seismocardiogram",
+     "1 to 50 Hz",
+     "about 10 mg",
+     "Acceleration sensor on the chest"
+    ],
+    [
+     "Echo Doppler",
+     "1 to 10 MHz carrier",
+     "m/s",
+     "Ultrasound probe"
+    ]
+   ],
+   "read": "Split the record into first sound, systole, second sound and diastole, then look at the spectrum between the sounds.",
+   "use": "Valve disease, heart failure, screening of children.",
+   "lab": "ultra",
+   "topic": "ultra",
+   "past": [
+    [
+     1816,
+     "René Laennec invents the stethoscope."
+    ],
+    [
+     1954,
+     "Edler and Hertz record the first echocardiogram."
+    ],
+    [
+     1976,
+     "Holen and Hatle begin to estimate pressure from Doppler speed."
+    ]
+   ]
+  },
+  {
+   "id": "vessels",
+   "sys": "heart",
+   "name": "Arteries and veins",
+   "m": [
+    "Arteries",
+    "Veins"
+   ],
+   "what": "Each beat sends a pressure wave through the arteries at about 5 to 15 m/s. Stiff vessels carry it faster.",
+   "sig": [
+    [
+     "Arterial pressure",
+     "0 to 20 Hz",
+     "80 to 120 mmHg",
+     "Cuff, catheter, tonometer"
+    ],
+    [
+     "Photoplethysmogram",
+     "0.5 to 10 Hz",
+     "0.1 to 2 % of the light",
+     "LED and photodiode"
+    ],
+    [
+     "Doppler flow",
+     "kHz shift",
+     "cm/s",
+     "Ultrasound probe"
+    ]
+   ],
+   "read": "The delay between ECG and finger pulse, or between two places, gives the pulse wave velocity.",
+   "use": "Blood pressure, stiffness, surgery monitors, watches.",
+   "lab": "ppg",
+   "topic": "b-vessel",
+   "past": [
+    [
+     1733,
+     "Stephen Hales measures blood pressure in a horse."
+    ],
+    [
+     1896,
+     "Scipione Riva-Rocci introduces the arm cuff."
+    ],
+    [
+     1905,
+     "Nikolai Korotkoff listens to the sounds under the cuff."
+    ],
+    [
+     1937,
+     "Alrick Hertzman describes photoplethysmography."
+    ],
+    [
+     1974,
+     "Takuo Aoyagi invents pulse oximetry."
+    ]
+   ]
+  },
+  {
+   "id": "airways",
+   "sys": "lungs",
+   "name": "Lungs and airways",
+   "m": [
+    "Lungs",
+    "Throat and windpipe"
+   ],
+   "what": "About half a litre of air moves with each quiet breath. Crackles and wheezes reveal fluid and narrow airways.",
+   "sig": [
+    [
+     "Air flow and volume",
+     "0 to 20 Hz",
+     "0.1 to 10 L/s",
+     "Spirometer"
+    ],
+    [
+     "Lung sounds",
+     "100 to 2500 Hz",
+     "very small",
+     "Stethoscope, microphones"
+    ],
+    [
+     "Carbon dioxide",
+     "0 to 5 Hz",
+     "up to 5 kPa",
+     "Infrared capnograph"
+    ]
+   ],
+   "read": "Spectrograms separate wheezes (long, tonal) from crackles (short clicks).",
+   "use": "Asthma, COPD, pneumonia, ventilators.",
+   "lab": "speech",
+   "topic": "b-lungs",
+   "past": [
+    [
+     1846,
+     "John Hutchinson presents the spirometer."
+    ],
+    [
+     1943,
+     "Karl Luft builds the infrared gas analyser that led to capnography."
+    ],
+    [
+     1977,
+     "Raymond Murphy’s group shows lung sounds on a stretched time axis."
+    ]
+   ]
+  },
+  {
+   "id": "drive",
+   "sys": "lungs",
+   "name": "Diaphragm and breathing rhythm",
+   "m": [
+    "Diaphragm",
+    "Ribs and breastbone"
+   ],
+   "what": "The main breathing muscle, driven 12 to 20 times per minute by the brain stem.",
+   "sig": [
+    [
+     "Chest and belly motion",
+     "0.1 to 0.7 Hz",
+     "mm to cm",
+     "Belts, radar, camera"
+    ],
+    [
+     "Impedance",
+     "0.1 to 2 Hz",
+     "about 1 Ω",
+     "ECG electrodes"
+    ],
+    [
+     "Diaphragm EMG",
+     "30 to 300 Hz",
+     "µV",
+     "Electrodes"
+    ]
+   ],
+   "read": "Band filter around the breathing rate, autocorrelation, and a check whether chest and belly move together.",
+   "use": "Sleep apnoea, infants, contactless monitoring by radar.",
+   "lab": "radar",
+   "topic": "b-lungs",
+   "past": [
+    [
+     1975,
+     "James Lin measures breathing with microwaves from a distance."
+    ],
+    [
+     1981,
+     "Sullivan treats sleep apnoea with air pressure through a mask."
+    ]
+   ]
+  },
+  {
+   "id": "voice",
+   "sys": "lungs",
+   "name": "Voice and throat",
+   "m": [
+    "Throat and windpipe",
+    "Face muscles"
+   ],
+   "what": "The vocal folds open and close about 100 to 250 times per second; the mouth filters this source into vowels.",
+   "sig": [
+    [
+     "Voice",
+     "80 Hz to 8 kHz",
+     "60 dB SPL at 1 m",
+     "Microphone"
+    ],
+    [
+     "Electroglottogram",
+     "20 Hz to 5 kHz",
+     "impedance change",
+     "Two electrodes on the neck"
+    ],
+    [
+     "Swallowing",
+     "20 Hz to 3 kHz",
+     "very small",
+     "Microphone, acceleration sensor"
+    ]
+   ],
+   "read": "Pitch, jitter, shimmer, harmonics to noise, formants by linear prediction.",
+   "use": "Voice disorders, Parkinson’s disease, speech recognition, swallowing tests.",
+   "lab": "speech",
+   "topic": "b-voice",
+   "past": [
+    [
+     1939,
+     "Homer Dudley presents the vocoder."
+    ],
+    [
+     1957,
+     "Philippe Fabre introduces electroglottography."
+    ],
+    [
+     1971,
+     "Atal and Hanauer describe speech by linear prediction."
+    ]
+   ]
+  },
+  {
+   "id": "arm",
+   "sys": "muscles",
+   "name": "Arm and hand muscles",
+   "m": [
+    "Arm muscles"
+   ],
+   "what": "About 20 muscles in the forearm move the fingers through long tendons.",
+   "sig": [
+    [
+     "Surface EMG",
+     "20 to 450 Hz",
+     "50 µV to 5 mV",
+     "Electrodes on the skin"
+    ],
+    [
+     "High-density EMG",
+     "20 to 500 Hz",
+     "µV to mV",
+     "Grids with 64 or more electrodes"
+    ],
+    [
+     "Needle EMG",
+     "20 Hz to 10 kHz",
+     "0.1 to 10 mV",
+     "Needle"
+    ]
+   ],
+   "read": "Band filter, rectify, smooth; or split the signal into single motor units by source separation.",
+   "use": "Hand prostheses, rehabilitation, control of computers at the wrist.",
+   "lab": "emg",
+   "topic": "emg",
+   "past": [
+    [
+     1849,
+     "Emil du Bois-Reymond records the current of a human muscle."
+    ],
+    [
+     1948,
+     "Reinhold Reiter shows a hand driven by muscle signals."
+    ],
+    [
+     2007,
+     "Holobar and Zazula separate motor units with convolution kernel compensation."
+    ]
+   ]
+  },
+  {
+   "id": "trunk",
+   "sys": "muscles",
+   "name": "Trunk, back and neck muscles",
+   "m": [
+    "Neck and back muscles",
+    "Chest and belly muscles"
+   ],
+   "what": "They hold posture for hours, so fatigue is the main question.",
+   "sig": [
+    [
+     "Surface EMG",
+     "20 to 450 Hz",
+     "µV to mV",
+     "Electrodes on the skin"
+    ]
+   ],
+   "read": "With fatigue the median frequency falls while the amplitude rises. The heart’s own signal must be removed.",
+   "use": "Back pain, work design, sport.",
+   "lab": "emg",
+   "topic": "emg",
+   "past": [
+    [
+     1981,
+     "Stulen and De Luca describe the median frequency as a measure of fatigue."
+    ]
+   ]
+  },
+  {
+   "id": "leg",
+   "sys": "muscles",
+   "name": "Leg muscles",
+   "m": [
+    "Leg muscles"
+   ],
+   "what": "The strongest muscles of the body, active in a fixed order during each step.",
+   "sig": [
+    [
+     "Surface EMG",
+     "20 to 450 Hz",
+     "µV to mV",
+     "Electrodes on the skin"
+    ],
+    [
+     "Ultrasound of muscle",
+     "5 to 15 MHz",
+     "mm",
+     "Ultrasound probe"
+    ]
+   ],
+   "read": "Cut the record into steps, scale each to 100 % and average.",
+   "use": "Gait analysis, exoskeletons, stroke.",
+   "lab": "emg",
+   "topic": "b-joint",
+   "past": [
+    [
+     1987,
+     "David Winter publishes reference patterns of human gait."
+    ]
+   ]
+  },
+  {
+   "id": "face",
+   "sys": "muscles",
+   "name": "Face muscles",
+   "m": [
+    "Face muscles"
+   ],
+   "what": "More than 30 small muscles that show feeling, and disturb every EEG.",
+   "sig": [
+    [
+     "Facial EMG",
+     "20 to 500 Hz",
+     "µV",
+     "Small electrodes"
+    ],
+    [
+     "Expression",
+     "25 to 60 frames/s",
+     "pixels",
+     "Camera"
+    ]
+   ],
+   "read": "Brow and cheek activity are compared with rest.",
+   "use": "Emotion research, facial palsy, silent speech.",
+   "lab": "emg",
+   "topic": "b-stress",
+   "past": [
+    [
+     1862,
+     "Duchenne de Boulogne studies expressions with electricity."
+    ],
+    [
+     1978,
+     "Ekman and Friesen publish the Facial Action Coding System."
+    ]
+   ]
+  },
+  {
+   "id": "spine",
+   "sys": "bones",
+   "name": "Skull, spine and ribs",
+   "m": [
+    "Skull",
+    "Spine",
+    "Ribs and breastbone"
+   ],
+   "what": "Protection and posture. Bone is remodelled all the time in answer to load.",
+   "sig": [
+    [
+     "Posture and sway",
+     "0 to 10 Hz",
+     "mm, degrees",
+     "Force plate, IMU"
+    ],
+    [
+     "Bone density",
+     "two X-ray energies",
+     "g/cm²",
+     "DXA scanner"
+    ],
+    [
+     "Bone conduction",
+     "0.25 to 4 kHz",
+     "dB",
+     "Vibrator on the skull"
+    ]
+   ],
+   "read": "Sway is described by path length and entropy; density by the score against young adults.",
+   "use": "Osteoporosis, balance, hearing tests.",
+   "lab": "ct",
+   "topic": "b-joint",
+   "past": [
+    [
+     1895,
+     "Wilhelm Röntgen takes the first X-ray picture of a hand."
+    ],
+    [
+     1987,
+     "Dual X-ray absorptiometry comes into clinics."
+    ]
+   ]
+  },
+  {
+   "id": "hip",
+   "sys": "bones",
+   "name": "Hips, legs and walking",
+   "m": [
+    "Hips and legs"
+   ],
+   "what": "A step lasts about one second. The foot presses with a little more than body weight.",
+   "sig": [
+    [
+     "Ground force",
+     "0 to 50 Hz",
+     "up to 1.2 times body weight",
+     "Force plate"
+    ],
+    [
+     "Motion",
+     "0 to 20 Hz",
+     "m/s², °/s",
+     "IMU, cameras"
+    ],
+    [
+     "Joint sounds",
+     "1 to 20 kHz",
+     "very small",
+     "Contact microphone"
+    ]
+   ],
+   "read": "Detect heel strike and toe off, then speed, symmetry and regularity (autocorrelation, entropy).",
+   "use": "Parkinson’s disease, falls, sport, artificial joints.",
+   "lab": "imu",
+   "topic": "b-joint",
+   "past": [
+    [
+     1878,
+     "Eadweard Muybridge photographs a galloping horse."
+    ],
+    [
+     1895,
+     "Braune and Fischer calculate human walking in three dimensions."
+    ],
+    [
+     1990,
+     "Kadaba and colleagues publish the marker set of clinical gait analysis."
+    ]
+   ]
+  },
+  {
+   "id": "hand",
+   "sys": "bones",
+   "name": "Shoulders, arms and hands",
+   "m": [
+    "Arms and shoulders"
+   ],
+   "what": "27 bones in each hand and fine control of position and force.",
+   "sig": [
+    [
+     "Tremor",
+     "3 to 12 Hz",
+     "µm to cm",
+     "Acceleration sensor"
+    ],
+    [
+     "Grip force",
+     "0 to 20 Hz",
+     "N",
+     "Load cell"
+    ]
+   ],
+   "read": "A peak at 4 to 6 Hz at rest suggests Parkinson’s disease, 6 to 12 Hz in action essential tremor.",
+   "use": "Movement disorders, robots, surgery training.",
+   "lab": "imu",
+   "topic": "imu",
+   "past": [
+    [
+     1817,
+     "James Parkinson describes the shaking palsy."
+    ]
+   ]
+  },
+  {
+   "id": "stomach",
+   "sys": "gut",
+   "name": "Stomach",
+   "m": [
+    "Stomach"
+   ],
+   "what": "A natural pacemaker sends three slow waves per minute over the stomach.",
+   "sig": [
+    [
+     "Electrogastrogram",
+     "0.03 to 0.15 Hz",
+     "100 to 500 µV",
+     "Electrodes on the belly"
+    ],
+    [
+     "Pressure",
+     "0 to 5 Hz",
+     "mmHg",
+     "Catheter"
+    ],
+    [
+     "pH",
+     "0 to 1 Hz",
+     "pH 1 to 7",
+     "Capsule or catheter"
+    ]
+   ],
+   "read": "Long windows of several minutes; the share of normal rhythm between 2 and 4 cycles per minute.",
+   "use": "Nausea, slow stomach emptying, diabetes.",
+   "lab": "tide",
+   "topic": "b-gut",
+   "past": [
+    [
+     1922,
+     "Walter Alvarez records the first electrogastrogram."
+    ],
+    [
+     2000,
+     "The camera capsule for the bowel is published."
+    ]
+   ]
+  },
+  {
+   "id": "bowel",
+   "sys": "gut",
+   "name": "Small and large intestine",
+   "m": [
+    "Small intestine",
+    "Large intestine"
+   ],
+   "what": "About 7 m of tube that mixes and moves. The small intestine has 8 to 12 slow waves per minute.",
+   "sig": [
+    [
+     "Bowel sounds",
+     "100 to 1000 Hz",
+     "very small",
+     "Microphones on the belly"
+    ],
+    [
+     "Slow waves",
+     "0.13 to 0.2 Hz",
+     "µV to mV",
+     "Electrodes"
+    ],
+    [
+     "Motion",
+     "0.05 to 0.2 Hz",
+     "mm",
+     "MRI, ultrasound"
+    ]
+   ],
+   "read": "Find short bursts of sound by energy, count them per minute.",
+   "use": "After surgery, irritable bowel, newborns.",
+   "lab": "speech",
+   "topic": "b-gut",
+   "past": [
+    [
+     1905,
+     "Walter Cannon describes the sounds of the bowel."
+    ]
+   ]
+  },
+  {
+   "id": "liver",
+   "sys": "gut",
+   "name": "Liver, gallbladder and pancreas",
+   "m": [
+    "Liver",
+    "Gallbladder",
+    "Pancreas"
+   ],
+   "what": "Chemical works of the body. Scar tissue makes the liver stiff, and stiffness can be measured.",
+   "sig": [
+    [
+     "Shear wave",
+     "50 to 500 Hz",
+     "1 to 10 m/s",
+     "Ultrasound elastography"
+    ],
+    [
+     "Images",
+     "1 to 5 MHz",
+     "mm",
+     "Ultrasound, CT, MRI"
+    ]
+   ],
+   "read": "Track a shear wave with ultrasound; speed squared times density gives the stiffness.",
+   "use": "Liver fibrosis without a needle, tumours.",
+   "lab": "ultra",
+   "topic": "ultra",
+   "past": [
+    [
+     1991,
+     "Jonathan Ophir introduces elastography."
+    ],
+    [
+     2003,
+     "Transient elastography of the liver is published."
+    ]
+   ]
+  },
+  {
+   "id": "kidney",
+   "sys": "water",
+   "name": "Kidneys and adrenal glands",
+   "m": [
+    "Kidneys",
+    "Adrenal glands"
+   ],
+   "what": "They filter about 180 L of blood water a day and control pressure and salt.",
+   "sig": [
+    [
+     "Blood flow",
+     "0 to 20 Hz",
+     "cm/s",
+     "Doppler ultrasound"
+    ],
+    [
+     "Filter rate",
+     "hours",
+     "mL/min",
+     "Blood tests"
+    ],
+    [
+     "Pressure rhythm",
+     "0.02 to 0.3 Hz",
+     "mmHg",
+     "Catheter (research)"
+    ]
+   ],
+   "read": "The resistive index compares peak and end flow of each beat; trends of creatinine show failure days ahead.",
+   "use": "Kidney failure, transplants, high blood pressure.",
+   "lab": "ppg",
+   "topic": "b-vessel",
+   "past": [
+    [
+     1943,
+     "Willem Kolff builds the first artificial kidney."
+    ],
+    [
+     1990,
+     "Oscillation and chaos are described in the pressure of kidney tubules."
+    ]
+   ]
+  },
+  {
+   "id": "bladder",
+   "sys": "water",
+   "name": "Bladder",
+   "m": [
+    "Ureters and bladder"
+   ],
+   "what": "Stretch sensors report filling; a reflex and the will empty it.",
+   "sig": [
+    [
+     "Bladder pressure",
+     "0 to 10 Hz",
+     "0 to 100 cmH₂O",
+     "Catheter"
+    ],
+    [
+     "Urine flow",
+     "0 to 5 Hz",
+     "0 to 50 mL/s",
+     "Flow meter"
+    ],
+    [
+     "Filling",
+     "ultrasound",
+     "mL",
+     "Wearable probe"
+    ]
+   ],
+   "read": "Subtract belly pressure from bladder pressure, then look for contractions.",
+   "use": "Incontinence, spinal cord injury, reminders for children and the elderly.",
+   "lab": "pipe",
+   "topic": "b-nerve",
+   "past": [
+    [
+     1948,
+     "Willard Drake describes the uroflowmeter."
+    ]
+   ]
+  },
+  {
+   "id": "sugar",
+   "sys": "hormones",
+   "name": "Pancreas and blood sugar",
+   "m": [
+    "Pancreas"
+   ],
+   "what": "Insulin is released in pulses every 5 to 15 minutes; sugar follows meals over hours.",
+   "sig": [
+    [
+     "Glucose",
+     "minutes to hours",
+     "4 to 10 mmol/L",
+     "Enzyme sensor under the skin"
+    ],
+    [
+     "Insulin",
+     "minutes to hours",
+     "pmol/L",
+     "Blood test"
+    ]
+   ],
+   "read": "Smooth, correct the delay of about 5 to 10 minutes, forecast 30 to 60 minutes ahead.",
+   "use": "Diabetes, artificial pancreas, sport.",
+   "lab": "chrom",
+   "topic": "b-blood",
+   "past": [
+    [
+     1921,
+     "Banting and Best isolate insulin."
+    ],
+    [
+     1962,
+     "Clark and Lyons describe the enzyme electrode."
+    ],
+    [
+     1999,
+     "The first continuous glucose monitor is approved in the United States."
+    ],
+    [
+     2016,
+     "The first hybrid closed loop pump is approved."
+    ]
+   ]
+  },
+  {
+   "id": "clock",
+   "sys": "hormones",
+   "name": "Hormones and the daily clock",
+   "m": [
+    "Brain",
+    "Adrenal glands"
+   ],
+   "what": "Cortisol peaks in the morning, melatonin at night. The clock sits in the hypothalamus.",
+   "sig": [
+    [
+     "Cortisol",
+     "one cycle per day",
+     "nmol/L",
+     "Saliva, sweat sensors"
+    ],
+    [
+     "Core temperature",
+     "one cycle per day",
+     "about 1 °C",
+     "Pill, ear"
+    ],
+    [
+     "Activity",
+     "0 to 10 Hz, over weeks",
+     "counts",
+     "Watch"
+    ]
+   ],
+   "read": "Fit a cosine of 24 hours (cosinor) and read phase and amplitude.",
+   "use": "Shift work, jet lag, depression, timing of medicines.",
+   "lab": "climate",
+   "topic": "b-stress",
+   "past": [
+    [
+     1729,
+     "Jean-Jacques de Mairan sees a plant keep its rhythm in the dark."
+    ],
+    [
+     1971,
+     "Konopka and Benzer find the first clock gene."
+    ],
+    [
+     2017,
+     "The Nobel Prize honours the discovery of the clock mechanism."
+    ]
+   ]
+  },
+  {
+   "id": "blood",
+   "sys": "hormones",
+   "name": "Blood, spleen and immune system",
+   "m": [
+    "Spleen",
+    "Thymus",
+    "Liver"
+   ],
+   "what": "Cells and molecules counted one by one.",
+   "sig": [
+    [
+     "Flow cytometry",
+     "pulses of µs",
+     "light",
+     "Laser and photodetectors"
+    ],
+    [
+     "Oxygen saturation",
+     "0.5 to 10 Hz",
+     "95 to 100 %",
+     "Red and infrared light"
+    ],
+    [
+     "Single cell RNA",
+     "counts",
+     "genes",
+     "Sequencer"
+    ]
+   ],
+   "read": "Pulse detection, clustering of cells, ratio of two colours of light.",
+   "use": "Leukaemia, infection, intensive care.",
+   "lab": "dna",
+   "topic": "dna",
+   "past": [
+    [
+     1953,
+     "Wallace Coulter patents the cell counter."
+    ],
+    [
+     1965,
+     "Mack Fulwyler builds the first cell sorter."
+    ]
+   ]
+  },
+  {
+   "id": "sweat",
+   "sys": "skin",
+   "name": "Sweat glands",
+   "m": [
+    "Skin"
+   ],
+   "what": "Sweat glands answer to the nerves of stress and make the skin conduct.",
+   "sig": [
+    [
+     "Electrodermal activity",
+     "0 to 5 Hz",
+     "1 to 20 µS",
+     "Two electrodes on fingers or wrist"
+    ]
+   ],
+   "read": "Separate the slow level from quick responses, which rise within 1 to 3 s after an event.",
+   "use": "Stress, pain, emotion, seizures.",
+   "lab": "ppg",
+   "topic": "b-skin",
+   "past": [
+    [
+     1888,
+     "Charles Féré describes the change of skin resistance."
+    ],
+    [
+     1890,
+     "Ivan Tarchanoff measures it without an outside current."
+    ],
+    [
+     2010,
+     "Benedek and Kaernbach separate level and response by deconvolution."
+    ]
+   ]
+  },
+  {
+   "id": "heat",
+   "sys": "skin",
+   "name": "Skin temperature and blood flow",
+   "m": [
+    "Skin"
+   ],
+   "what": "The skin gives away heat; its blood flow can change a hundredfold.",
+   "sig": [
+    [
+     "Temperature",
+     "0 to 0.1 Hz",
+     "25 to 37 °C",
+     "Thermistor, infrared camera"
+    ],
+    [
+     "Laser Doppler",
+     "20 Hz to 20 kHz",
+     "arbitrary units",
+     "Laser probe"
+    ],
+    [
+     "Pulse in video",
+     "0.7 to 4 Hz",
+     "below 1 % of the colour",
+     "Ordinary camera"
+    ]
+   ],
+   "read": "Wavelets split skin blood flow into heart, breath, muscle tone, nerve and vessel wall rhythms.",
+   "use": "Burns, diabetes feet, fever screening, heart rate by camera.",
+   "lab": "image",
+   "topic": "ppg",
+   "past": [
+    [
+     1975,
+     "Michael Stern measures skin blood flow with laser Doppler."
+    ],
+    [
+     2008,
+     "Verkruysse reads the pulse from ordinary video."
+    ]
+   ]
+  },
+  {
+   "id": "sleep",
+   "sys": "whole",
+   "name": "Sleep",
+   "m": [
+    "Brain",
+    "Heart",
+    "Lungs"
+   ],
+   "what": "Four to six cycles of about 90 minutes: light, deep and REM sleep.",
+   "sig": [
+    [
+     "Polysomnogram",
+     "0.1 to 100 Hz",
+     "µV to mV",
+     "EEG, EOG, EMG, flow, oxygen"
+    ]
+   ],
+   "read": "Cut into 30 s pieces, label each W, N1, N2, N3 or REM; networks reach the agreement of human scorers.",
+   "use": "Apnoea, insomnia, jet lag, watches.",
+   "lab": "eeg",
+   "topic": "b-sleep",
+   "past": [
+    [
+     1953,
+     "Aserinsky and Kleitman discover REM sleep."
+    ],
+    [
+     1968,
+     "Rechtschaffen and Kales publish the scoring rules."
+    ],
+    [
+     2007,
+     "The AASM manual renews them."
+    ],
+    [
+     2017,
+     "DeepSleepNet scores sleep from one EEG channel."
+    ]
+   ]
+  },
+  {
+   "id": "stress",
+   "sys": "whole",
+   "name": "Stress and emotion",
+   "m": [
+    "Brain",
+    "Heart",
+    "Adrenal glands"
+   ],
+   "what": "Two branches of the autonomic nervous system: one speeds up, one slows down.",
+   "sig": [
+    [
+     "Heart rate variability",
+     "0.04 to 0.4 Hz",
+     "ms",
+     "ECG, watch"
+    ],
+    [
+     "Skin conductance",
+     "0 to 5 Hz",
+     "µS",
+     "Wrist sensor"
+    ],
+    [
+     "Breathing",
+     "0.1 to 0.5 Hz",
+     "mm",
+     "Belt"
+    ]
+   ],
+   "read": "Combine several signals and always test on people the model has not seen.",
+   "use": "Work, driving, mental health, pilots.",
+   "lab": "ppg",
+   "topic": "b-stress",
+   "past": [
+    [
+     1915,
+     "Walter Cannon describes the fight or flight reaction."
+    ],
+    [
+     1981,
+     "Akselrod explains the bands of heart rate variability."
+    ],
+    [
+     2018,
+     "The WESAD dataset for wearable stress detection appears."
+    ]
+   ]
+  },
+  {
+   "id": "birth",
+   "sys": "whole",
+   "name": "Pregnancy and birth",
+   "m": [
+    "Heart",
+    "Arteries"
+   ],
+   "what": "Two hearts in one body, and a muscle that learns to contract together.",
+   "sig": [
+    [
+     "Fetal heart rate",
+     "0 to 4 Hz",
+     "110 to 160 per minute",
+     "Doppler ultrasound"
+    ],
+    [
+     "Fetal ECG",
+     "1 to 100 Hz",
+     "10 to 50 µV",
+     "Electrodes on the belly"
+    ],
+    [
+     "Uterine EMG",
+     "0.1 to 5 Hz",
+     "10 to 200 µV",
+     "Electrodes on the belly"
+    ]
+   ],
+   "read": "Subtract the mother’s heartbeat (adaptive filter or source separation), then follow rate and contractions.",
+   "use": "Monitoring in labour, risk of early birth.",
+   "lab": "ecg",
+   "topic": "b-birth",
+   "past": [
+    [
+     1818,
+     "François Mayor hears the heart of an unborn child."
+    ],
+    [
+     1906,
+     "Max Cremer records a fetal ECG."
+    ],
+    [
+     1958,
+     "Edward Hon introduces electronic fetal monitoring."
+    ],
+    [
+     1975,
+     "Widrow’s adaptive noise canceller extracts the fetal heartbeat."
+    ]
+   ]
+  },
+  {
+   "id": "wear",
+   "sys": "whole",
+   "name": "Wearables and digital twins",
+   "m": [
+    "Heart",
+    "Lungs",
+    "Brain",
+    "Arms and shoulders"
+   ],
+   "what": "Many weak sensors, worn for months, can beat one good measurement.",
+   "sig": [
+    [
+     "Watch signals",
+     "0 to 100 Hz",
+     "mixed",
+     "Light, motion, temperature, ECG"
+    ],
+    [
+     "Radar and Wi-Fi",
+     "GHz carrier",
+     "mm of motion",
+     "Antennas in the room"
+    ]
+   ],
+   "read": "Synchronise, mark bad stretches, learn the normal state of each person, and report changes.",
+   "use": "Early illness, heart failure at home, sport, space flight.",
+   "lab": "ppg",
+   "topic": "b-fusion",
+   "past": [
+    [
+     1982,
+     "The first wireless heart rate monitor with a chest strap is sold in Finland."
+    ],
+    [
+     2018,
+     "A watch with a one-lead ECG is cleared in the United States."
+    ],
+    [
+     2024,
+     "Foundation models are trained on months of wearable data."
+    ]
+   ]
+  }
+ ]
+}
