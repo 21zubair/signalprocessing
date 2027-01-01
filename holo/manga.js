@@ -33,7 +33,7 @@ export class Ink {
   }
   /* before the picture: hidden pass; after it: the lines */
   before(scene, eye, time, P) { const { gl, rt, size } = this; gl.getDrawingBufferSize(size); if (rt.width !== size.x || rt.height !== size.y) rt.setSize(size.x, size.y); all.res.value.copy(size); all.dotsize.value = 4.6 * gl.getPixelRatio(); all.night.value = 1; all.dusk.value = 1; this.m.uniforms.px.value.set(1 / size.x, 1 / size.y); this.m.uniforms.ink.value.set('#dff3f2'); this.m.uniforms.w.value = 1.15 * gl.getPixelRatio(); this.m.uniforms.away.value = eye.position.length(); this.m.uniforms.beat.value = still ? 0 : Math.floor(time * 7) % 64;
-    const mask = eye.layers.mask, env = scene.environment; eye.layers.set(0); scene.overrideMaterial = this.probe; gl.getClearColor(this.keep); const a = gl.getClearAlpha(); gl.setClearColor(0, 0); gl.setRenderTarget(rt); gl.clear(); gl.render(scene, eye); gl.setRenderTarget(null); gl.setClearColor(this.keep, a); scene.overrideMaterial = null; scene.environment = env; eye.layers.mask = mask; }
+    const mask = eye.layers.mask, env = scene.environment; eye.layers.set(0); eye.layers.enable(2); scene.overrideMaterial = this.probe; gl.getClearColor(this.keep); const a = gl.getClearAlpha(); gl.setClearColor(0, 0); gl.setRenderTarget(rt); gl.clear(); gl.render(scene, eye); gl.setRenderTarget(null); gl.setClearColor(this.keep, a); scene.overrideMaterial = null; scene.environment = env; eye.layers.mask = mask; }
   after() { this.gl.autoClear = false; this.gl.render(this.scene, this.cam); this.gl.autoClear = true; }
   lamp(x, y) { all.torch.value.set((x + 1) / 2, (y + 1) / 2); }
   dispose() { this.rt.dispose(); this.probe.dispose(); this.m.dispose(); this.scene.children[0].geometry.dispose(); }

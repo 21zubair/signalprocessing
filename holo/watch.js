@@ -1,7 +1,7 @@
 // The start page: a home-made wrist gadget with a dial. All fields stand around it on two rings that turn all the way round;
 // the chosen one comes apart, flies over, and locks together again above the watch.
 import { THREE, TAU, lathe, pipe, cyl, disc, torus, ball, box, at, arr, gear, rod, tube } from './kit.js';
-import { View, Model, palette, calm, kept, keep } from './stage.js';
+import { View, Model, inked, palette, calm, kept, keep } from './stage.js';
 import { toon, pen } from './manga.js';
 const { Vector3, Color } = THREE, { sin, cos, PI, min, max, abs, hypot, round, floor } = Math, mix = (a, b, u) => a + (b - a) * u, soft = u => u * u * (3 - 2 * u), clamp = u => min(1, max(0, u));
 
@@ -17,11 +17,12 @@ const gadget = n => m => {
   const top = [0.98, 0.98, -0.62]; m.s('Aerial', [rod([0.74, 0.05, -0.72], top, 0.02), tube(arr(40, i => { const u = i / 39, a = u * 5 * TAU; return [[0.78 + 0.13 * u + 0.055 * cos(a), 0.2 + 0.5 * u, -0.7 + 0.055 * u + 0.055 * sin(a)]]; }), 0.011)]); m.p('Lamp', at(ball(0.075, { n: 8, seg: 16 }), ...top));
   m.s('Crank', at([cyl('x', 0.07, 1.06, 1.3, { seg: 12, lines: 6 }), cyl('x', 0.13, 1.3, 1.4, { seg: 10, lines: 10 })], 0, -0.02, 0.0));
 };
-/* all shapes of one colour become one, so that 29 objects stay light */
+/* All shapes of one colour become one, and all inked shapes one more for the hidden pass (layer 2). Only the version in use stays in the scene: ten thousand hidden parts cost more time than the drawing. */
+const FLATS = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
 function bake(M) {
   const root = new THREE.Group(), base = M.m.root; base.updateMatrixWorld(true); const inv = base.matrixWorld.clone().invert(), t = new THREE.Matrix4(), join = (L, get) => { let n = 0; const P = L.map(o => { const g = get(o).clone().applyMatrix4(t.multiplyMatrices(inv, o.matrixWorld)); const q = g.index ? g.toNonIndexed() : g; n += q.attributes.position.count; return q; }), g = new THREE.BufferGeometry(); for (const k of ['position', 'normal']) { if (!P.every(q => q.attributes[k])) continue; const a = new Float32Array(n * 3); let i = 0; for (const q of P) { a.set(q.attributes[k].array, i); i += q.attributes[k].array.length; } g.setAttribute(k, new THREE.BufferAttribute(a, 3)); } P.forEach(q => q.dispose()); return g; };
-  for (const i of M.m.items.values()) { const A = i.meshes.filter(o => o.visible || M.mode === 'wire'), L = []; for (const h of i.objs) h.traverse(o => { if (o.isLineSegments) L.push(o); }); if (A.length) { const o = new THREE.Mesh(join(A, q => q.geometry), i.solid); root.add(o); i.meshes.push(o); pen(o, () => M.pen ?? 1); } if (L.length) { const o = new THREE.LineSegments(join(L, q => q.geometry), i.line); o.layers.set(1); root.add(o); } }
-  const g = base.parent; root.position.copy(base.position); g.add(root); M.still = root; M.full = base; M.swap = v => { base.visible = v; root.visible = !v; }; M.swap(false);
+  const ink = []; for (const i of M.m.items.values()) { const A = i.meshes.filter(o => o.visible || M.mode === 'wire'), L = []; if (inked(i)) ink.push(...A); for (const h of i.objs) h.traverse(o => { if (o.isLineSegments) L.push(o); }); if (A.length) { const o = new THREE.Mesh(join(A, q => q.geometry), i.solid); root.add(o); i.meshes.push(o); pen(o, () => M.pen ?? 1); } if (L.length) { const o = new THREE.LineSegments(join(L, q => q.geometry), i.line); o.layers.set(1); root.add(o); } }
+  const g = base.parent; root.position.copy(base.position); g.add(root); if (ink.length) { const o = M.shape = new THREE.Mesh(join(ink, q => q.geometry), FLATS); o.layers.set(2); pen(o, () => M.pen ?? 1); root.add(o); } M.still = root; M.full = base; M.swap = v => { g.remove(v ? root : base); g.add(v ? base : root); }; M.swap(false);
 }
 /* two rings around the watch, seen from above: half width, half height on the screen, depth */
 const RINGS = { wide: [[4.5, 1.5, 2.3], [3.45, 1.08, 1.7]], tall: [[1.42, 1.72, 0.5], [1.02, 1.26, 0.35]] }, wrap = (v, n) => ((v % n) + n) % n;
@@ -76,7 +77,7 @@ export class Watch extends View {
   frame(dt) {
     if (this.drift && !this.held) { this.wait = (this.wait || 0) + dt; if (this.wait > 4.2) { this.wait = 0; this.to = round(this.to) + 1; } }
     this.pos += (this.to - this.pos) * (calm ? 1 : min(1, dt * 8)); this.tilt += (this.tiltTo - this.tilt) * min(1, dt * 8); this.place(); const now = wrap(round(this.pos), this.n); if (now !== this.cur) { this.cur = now; this.since0 = this.time; this.snap = 1; this.rush = max(this.rush, 0.55); this.light(); this.point(this.hover); if (this.hover === now) this.tip.hidden = true; this.opt.tuned(now); }
-    const next = this.order.shift(); if (next !== undefined) { const t0 = performance.now(), m = new Model(this.ids[next], this.mode0); bake(m); m.born = calm ? 1 : 0; m.u = next === this.cur ? (calm ? 1 : 0.02) : 0; this.items[next] = m; this.scene.add(m.root); m.paint(); this.slowest = max(this.slowest || 0, performance.now() - t0); }
+    const from = performance.now(), may = max(8, 250 * (this.real || 0)); /* a slow screen gets several objects per picture */ do { const next = this.order.shift(); if (next === undefined) break; const t0 = performance.now(), m = new Model(this.ids[next], this.mode0); bake(m); m.born = calm ? 1 : 0; m.u = next === this.cur ? (calm ? 1 : 0.02) : 0; this.items[next] = m; this.scene.add(m.root); m.paint(); this.slowest = max(this.slowest || 0, performance.now() - t0); } while (performance.now() - from < may);
     const t = this.time, run = this.run, out = run === undefined ? 0 : soft(clamp((run - 0.2) / 0.55)), hit = run === undefined ? 0 : sin(PI * clamp(run / 0.3)); if (run !== undefined) { this.run += this.real || dt; if (run > 0.2 && !this.boom) { this.boom = true; this.rush = 1.3; this.opt.flash?.(this.wp); } if (run > 1.02) { this.run = undefined; this.opt.open(this.cur); return; } } const P0 = new Vector3(), v = new Vector3(), L = this.hand?.leanTo || [0, 0]; this.lean ||= [0, 0]; this.lean = this.lean.map((q, i) => q + (L[i] - q) * min(1, dt * 6)); this.snap = max(0, (this.snap || 0) - dt * 3);
     /* the watch: the dial turns, sinks when pressed, the lamp blinks when something locks in */
     const turn = -this.pos / this.n * TAU; this.watch.root.rotation.y = turn; this.glass.rotation.y = -turn; this.dial.rotation.y = 2 * turn; this.dial.position.y = this.dial.userData.home.y - 0.07 * hit; this.face.position.set(this.seat[0], this.seat[1] + 0.03 * sin(t * 1.6) - 0.12 * hit, this.seat[2]); this.face.rotation.z = 0.02 * sin(t * 1.1) + 0.05 * sin(40 * this.snap) * this.snap; this.face.rotation.y = this.lean[0] * 0.5; this.face.rotation.x = 0.3 + 0.36 * this.tilt; this.watch.tick(t, dt); this.lamp.solid.emissiveIntensity = 0.45 + 1.6 * this.snap + 0.25 * sin(t * 5); this.draw();
@@ -90,5 +91,7 @@ export class Watch extends View {
     this.rise.forEach((m, i) => { const q = calm ? i / 3 : (t * 0.45 + i / 3) % 1; m.position.set(0, base + h * 0.72 * q, mix(z0, this.mid.z, q * 0.72)); m.scale.setScalar(this.size1 * mix(0.38, 0.72, q)); m.material.opacity = 0.75 * sin(PI * q) * fade; m.visible = fade > 0.01; }); this.shock.forEach((m, i) => { const q = run === undefined ? 0 : clamp((run - 0.18 - i * 0.12) / 0.6); m.visible = q > 0 && q < 1; m.position.copy(this.face.position); m.scale.setScalar(0.4 + 7 * q); m.material.opacity = (1 - q) * 0.9; }); this.halo.material.opacity = this.plain.opacity = this.flat.uniforms.o.value = 1 - out;
     if (!this.tip.hidden && this.hover !== null) { const [x, y] = this.px[this.hover], w = this.tip.offsetWidth / 2 + 8; this.tip.style.transform = `translate(${min(this.w - w, max(w, x))}px,${y - this.unit * this.size0 * 1.9}px) translate(-50%,-100%)`; } this.busy = abs(this.to - this.pos) > 0.002 || this.order.length > 0;
   }
-  dispose() { this.tip.remove(); super.dispose(); }
+  /* the hidden pass sees one shape for each resting object */
+  thin(v) { for (const m of this.items) if (m && !m.on) for (const o of m.still.children) if (o !== m.shape) o.visible = !v; }
+  dispose() { this.tip.remove(); this.items.forEach(m => m?.root.add(m.still, m.full)); super.dispose(); }
 }
