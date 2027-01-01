@@ -40,7 +40,7 @@ class View {
     this.time = 0; this.last = 0; this.seen = true; this.ro = new ResizeObserver(() => this.size()); this.ro.observe(host); this.io = new IntersectionObserver(e => { this.seen = e.at(-1).isIntersecting; if (this.seen) this.kick(); }); this.io.observe(host); this.size();
   }
   size() { const w = this.w = this.canvas.clientWidth, h = this.h = this.canvas.clientHeight; if (!w || !h) return; this.gl.setSize(w, h, false); this.eye.aspect = w / h; this.fit?.(); this.eye.updateProjectionMatrix(); this.kick(); }
-  kick() { if (!this.raf && this.seen && !this.dead) this.raf = requestAnimationFrame(n => { this.raf = 0; if (!this.host.isConnected) return this.dispose(); const dt = Math.min(0.05, (n - (this.last || n)) / 1000); this.last = n; if (!calm) this.time += dt; this.frame(calm ? 0 : dt); this.gl.render(this.scene, this.eye); if (!calm || this.busy) this.kick(); }); }
+  kick() { if (!this.raf && this.seen && !this.dead) this.raf = requestAnimationFrame(n => { this.raf = 0; if (!this.host.isConnected) return this.dispose(); const dt = Math.min(0.05, (n - (this.last || n)) / 1000); this.last = n; if (!calm) this.time += dt; this.frame(calm ? 0 : dt); this.gl.render(this.scene, this.eye); if (this.over?.any) this.over.render(this.gl, n / 1000, this.col ||= palette()); if (!calm || this.busy) this.kick(); }); }
   dispose() { this.dead = true; cancelAnimationFrame(this.raf); this.ro.disconnect(); this.io.disconnect(); this.scene.traverse(o => { o.geometry?.dispose(); }); this.gl.dispose(); this.gl.forceContextLoss(); }
 }
 /* A light ring under the object, and the beam that carries it. */
@@ -63,8 +63,14 @@ export class Stage extends View {
     super(host, `3D hologram: ${name}`); this.opt = opt; this.id = id; this.rig = new THREE.Group(); this.turn = new THREE.Group(); this.rig.add(this.turn); this.scene.add(this.rig); this.base = projector(); this.base.position.y = -1.08; this.rig.add(this.base); this.ribbon = new Ribbon(); this.rig.add(this.ribbon.o); this.yaw = 0.5; this.pitch = 0.16; this.zoom = 1; this.spin = !calm; this.vy = 0; this.openTo = 0; this.names = true; this.view = 'object';
     this.tags = document.createElement('div'); this.tags.className = 'tags'; this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); this.tags.append(this.svg); host.append(this.tags); this.model = new Model(id, kept(), 0.6); this.turn.add(this.model.root); this.label(); this.paint(); this.pointer(); this.grow = calm ? 1 : 0; this.fit();
   }
+  /* what hands, eyes and voice may do with this view */
+  get steer() {
+    const s = this; return this.hand ||= { get W() { return s.w; }, get H() { return s.h; }, kick: () => s.kick(), get over() { return s.over; }, set over(v) { s.over = v; s.kick(); }, set busy(v) { s.held = v; }, get busy() { return s.held; }, set v(a) { s.vy = a[0]; }, leanTo: [0, 0],
+      turn(x, y = 0, z = 0) { s.yaw += x; s.pitch = Math.min(1.2, Math.max(-0.35, s.pitch + y)); s.tilt = (s.tilt || 0) + z; s.kick(); }, zoom(f) { s.zoom = Math.min(2.4, Math.max(0.6, s.zoom * f)); s.kick(); },
+      aim(x, y) { let best = null, d = 130; if (x !== null) for (const q of s.lab) { const e = Math.hypot(q.px - x * s.w, q.py - y * s.h); if (e < d) { d = e; best = q.i.key; } } if (best !== s.model.hot) s.mark(best); } };
+  }
   fit() { if (!this.rig) return; const a = this.w / this.h, d = a < 1 ? 5.6 / Math.max(0.62, a) : 5.6; this.dist = d; }
-  paint() { const P = palette(); this.tint(); this.model.paint(); this.land?.paint(); this.base.paint(P); this.ribbon.paint(P); this.kick(); }
+  paint() { const P = this.col = palette(); this.tint(); this.model.paint(); this.land?.paint(); this.base.paint(P); this.ribbon.paint(P); this.kick(); }
   mode(m) { try { localStorage.setItem('se-draw', m); } catch { /* private mode */ } this.model.paint(m); this.land?.paint(m === 'xray' ? 'xray' : 'holo'); this.kick(); }
   signal(x, show) { this.ribbon.set(x, show); this.kick(); }
   /* grid[time][frequency] with values 0..1 becomes mountains of light */
@@ -87,10 +93,10 @@ export class Stage extends View {
     c.addEventListener('wheel', e => { if (!e.ctrlKey && document.activeElement !== c) return; e.preventDefault(); this.zoom = Math.min(2.4, Math.max(0.6, this.zoom * Math.exp(-e.deltaY * 0.0014))); this.kick(); }, { passive: false });
     c.addEventListener('keydown', e => { const k = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, 0.1], ArrowDown: [0, -0.1] }[e.key]; if (k) { this.yaw += k[0]; this.pitch = Math.min(1.2, Math.max(-0.35, this.pitch + k[1])); } else if (e.key === '+' || e.key === '=') this.zoom = Math.min(2.4, this.zoom * 1.12); else if (e.key === '-') this.zoom = Math.max(0.6, this.zoom / 1.12); else return; e.preventDefault(); this.kick(); });
   }
-  reset() { this.yaw = 0.5; this.pitch = 0.16; this.zoom = 1; this.openTo = 0; this.kick(); }
+  reset() { this.yaw = 0.5; this.pitch = 0.16; this.zoom = 1; this.openTo = 0; this.tilt = 0; this.kick(); }
   frame(dt) {
     const k = calm ? 1 : Math.min(1, dt * 5); if (!this.held) { this.yaw += this.vy * dt; this.vy *= Math.exp(-3 * dt); if (this.spin && this.view === 'object') this.yaw += 0.22 * dt; } this.grow += (1 - this.grow) * Math.min(1, dt * 3.5); const o = this.model.open + (this.openTo - this.model.open) * k; this.model.apart(Math.abs(o - this.openTo) < 0.002 ? this.openTo : o);
-    this.turn.rotation.y = this.yaw; this.turn.scale.set(1, 0.02 + 0.98 * this.grow, 1); const d = this.dist / this.zoom * (1 + 0.3 * this.model.open); this.eye.position.set(0, Math.sin(this.pitch) * d, Math.cos(this.pitch) * d); this.eye.lookAt(0, -0.06, 0);
+    this.turn.rotation.y = this.yaw; this.turn.rotation.z = this.tilt || 0; const L = this.hand?.leanTo || [0, 0]; this.lean ||= [0, 0]; this.lean = this.lean.map((v, i) => v + (L[i] - v) * Math.min(1, dt * 6)); this.turn.scale.set(1, 0.02 + 0.98 * this.grow, 1); const d = this.dist / this.zoom * (1 + 0.3 * this.model.open); this.eye.position.set(this.lean[0] * 2.2, Math.sin(this.pitch) * d - this.lean[1] * 1.6, Math.cos(this.pitch) * d); this.eye.lookAt(0, -0.06, 0);
     (this.view === 'land' ? this.land : this.model)?.tick(this.time, dt); const W = 2.1 * Math.max(0.8, this.w / this.h); if (this.view === 'object') this.ribbon.run(this.time, (u, v) => [(u - 0.5) * 2 * W, -0.84 + 0.25 * v, -1.5]); this.scene.updateMatrixWorld(); this.eye.updateMatrixWorld(); this.place();
   }
 }
@@ -100,8 +106,13 @@ export class Ring extends View {
   constructor(host, ids, opt) {
     super(host, 'A ring of holograms, one for each field. Use the dial below to turn it.'); this.ids = ids; this.opt = opt; this.n = ids.length; this.pos = this.to = opt.start; this.step = 0.3; this.R = 7.4; this.items = ids.map(() => null); this.ring = new THREE.Group(); this.scene.add(this.ring); this.floor = floor(); this.floor.material.uniforms.sh.value = 0; this.floor.scale.setScalar(11); this.floor.position.y = -1.1; this.scene.add(this.floor); this.base = projector(1.05); this.base.position.set(0, -1.09, this.R); this.scene.add(this.base); this.ribbon = new Ribbon(700); this.scene.add(this.ribbon.o); this.drift = !calm; this.paint(); this.pointer(); this.fit();
   }
+  get steer() {
+    const s = this; return this.hand ||= { get W() { return s.w; }, get H() { return s.h; }, kick: () => s.kick(), get over() { return s.over; }, set over(v) { s.over = v; s.kick(); }, set busy(v) { if (s.held && !v) s.go(Math.round(s.to)); s.held = v; if (v) s.drift = false; }, get busy() { return s.held; }, set v(a) { /* the ring has no swing */ }, leanTo: [0, 0],
+      turn(x) { s.drift = false; s.to = Math.min(s.n - 1, Math.max(0, s.to - x * 0.9)); s.opt.turn?.(s.to, Math.abs(x) * 60); s.kick(); }, zoom() { /* nothing to enlarge here */ },
+      aim(x, y) { const k = x === null ? null : s.pick({ offsetX: x * s.w, offsetY: y * s.h }); if (k !== s.aimed) { s.aimed = k; s.since = performance.now(); } else if (k !== null && performance.now() - s.since > 700 && k !== Math.round(s.to)) s.go(k); } };
+  }
   fit() { if (!this.ring) return; const wide = this.w > 900; this.shift = wide ? 0.17 : 0; this.eye.setViewOffset(this.w, this.h, -this.shift * this.w, wide ? -this.h * 0.0 : 0, this.w, this.h); this.cam = wide ? 7.6 : 6.9; }
-  paint() { const P = palette(); this.items.forEach(m => m?.paint()); this.base.paint(P); this.floor.material.uniforms.c.value.copy(P.part); this.ribbon.paint(P); this.kick(); }
+  paint() { const P = this.col = palette(); this.items.forEach(m => m?.paint()); this.base.paint(P); this.floor.material.uniforms.c.value.copy(P.part); this.ribbon.paint(P); this.kick(); }
   signal(x, show) { this.ribbon.set(x, show); }
   pointer() {
     const c = this.canvas; let x0 = null, moved = 0; c.addEventListener('pointerdown', e => { x0 = e.clientX; moved = 0; c.setPointerCapture(e.pointerId); this.drift = false; });

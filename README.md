@@ -8,6 +8,8 @@ Signal processing in every field that uses it, from tides to gamma rays.
 
 ![One field: the quantum computer as a hologram with named parts](docs/field.jpg)
 
+![A hand in front of the camera becomes a hologram and points at an electrode](docs/hands.jpg)
+
 ![A signal in 3D: time, frequency and strength as mountains](docs/terrain.jpg)
 
 | Part | What is in it | Where |
@@ -15,6 +17,7 @@ Signal processing in every field that uses it, from tides to gamma rays.
 | Fields | 29 fields: heart, brain, speech, whales, machines, power grid, radar, MRI, X-rays, qubits, genes and more. Each has a simulated signal, the calculation of a specialist, the usual mistake and links to real data | `data/fields.json`, `assets/js/signals.js` |
 | Holograms | 29 models to turn, take apart and see as hologram, X-ray or solid. The signal runs through the scene and can be seen as a landscape | `holo/` |
 | Sound | Every signal can be heard, sped up or slowed down into the range of our ears; effects and quiet music are calculated in the browser | `assets/js/sound.js`, `assets/js/music.js` |
+| Hands, eyes, voice | Turn, open and change the holograms with hand signs, with your eyes or by voice; record your own signs and words. Camera and microphone open only after a click, and everything is computed on the device | `senses/` |
 | Course | 16 chapters from sampling to honest testing, each with a live lab, a worked example, a question and a Python program | `content/`, `data/course.json`, `assets/js/labs.js` |
 | Methods | 61 methods: what they do, where they fail, the Python call | `data/methods.json` |
 | Features | 29 features with formulas, calculated live | `assets/js/features.js` |
@@ -41,7 +44,7 @@ node --test tests/*.test.js
 pip install numpy scipy && python -m unittest discover tests
 ```
 
-The tests check that each field finds the value that was put in, that filters, spectra and entropies agree with SciPy and NumPy, and that each Python program prints what the site shows.
+The tests check that each field finds the value that was put in, that filters, spectra and entropies agree with SciPy and NumPy, that simulated hand and eye signs are told apart, and that each Python program prints what the site shows.
 
 ## Add a field
 
