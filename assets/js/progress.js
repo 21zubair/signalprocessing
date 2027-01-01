@@ -4,7 +4,7 @@ import { LEVELS } from './levels.js';
 const KEY = 'se-game'; let mem = { u: null, l: {} };
 const clean = l => Object.fromEntries(Object.entries(l || {}).filter(([k, v]) => +k >= 1 && +k <= LEVELS.length && [1, 2, 3].includes(v)));
 const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && typeof v === 'object') mem = { u: typeof v.u === 'string' ? v.u : null, l: clean(v.l) }; } catch { /* stays in memory */ } return mem; };
-const write = v => { mem = v; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* lasts until the page is closed */ } };
+const write = v => { mem = v; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* lasts until the page is closed */ } globalThis.dispatchEvent?.(new Event('se-player')); };
 export const done = () => read().l;
 export const player = () => api.signed() ? read().u : null;
 export const next = () => { const l = done(); let n = 1; while (l[n]) n++; return Math.min(n, LEVELS.length); };
