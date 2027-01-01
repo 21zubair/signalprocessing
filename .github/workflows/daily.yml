@@ -31,5 +31,5 @@ jobs:
           git add data/live feeds
           if git diff --cached --quiet; then echo "Nothing new today."; exit 0; fi
           git commit -m "Daily update $(date -u +%F)"
-          git pull --rebase && git push
+          git pull --rebase -X theirs && git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true   # pushes by a workflow do not rebuild the site by themselves

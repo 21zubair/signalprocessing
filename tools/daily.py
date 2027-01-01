@@ -18,9 +18,12 @@ LIVE, FEEDS, SITE = ROOT / "data/live", ROOT / "feeds", "https://21zubair.github
 AGENT = "signal-encyclopedia (https://github.com/21zubair/signalprocessing)"
 KEEP_DAYS, PER_TOPIC = 75, 24
 TODAY = datetime.datetime.now(datetime.timezone.utc).date()
+SUNDAY = TODAY.weekday() == 6
 TOPICS = json.loads((ROOT / "data/topics.json").read_text("utf-8"))
 NOT = re.compile(r"^(retract|corrigend|errat|correction|editorial|withdrawn|expression of concern|comment on|reply to|author index|table of contents|front matter|issue information)|retracted", re.I)
 BODY = {"Human body", "Body and brain"}
+COMPUTE = {"Learning", "Learning machines", "Numbers and codes"}   # at arXiv only in computer science, statistics and signal processing
+SIGNAL = re.compile(r"signal|audio|speech|sound|music|acoust|eeg|ecg|emg|medical|cardi|neuro|brain|time.?series|sensor|radar|lidar|video|imag|segment|remote.sens|satellite|climate|weather|physics|quantum|energy|fault|anomal|forecast|robot|seism|wireless", re.I)
 
 
 def get(url, tries=2, wait=8, **head):
@@ -82,7 +85,7 @@ def save(name, doc):
 
 
 stem = lambda w: re.sub(r"(ies|es|s|ing|al|ic|ed|y)$", "", w)
-words = lambda t: {stem(w) for w in re.findall(r"[a-z0-9]{3,}", t.lower())}
+words = lambda t: {stem(w) for w in re.findall(r"[a-z0-9]{2,}", t.lower())}
 key = lambda t: re.sub(r"\W", "", t.lower())
 
 
@@ -100,7 +103,10 @@ def names(L):
 # ---------- papers
 def arxiv(topic, since):
     a = "{http://www.w3.org/2005/Atom}"
-    q = urllib.parse.urlencode({"search_query": " OR ".join(f'ti:"{p}"' for p in topic["find"]) + " OR " + " OR ".join(f'abs:"{p}"' for p in topic["find"][:3]), "sortBy": "submittedDate", "sortOrder": "descending", "max_results": 20})
+    ask = " OR ".join(f'ti:"{p}"' for p in topic["find"]) + " OR " + " OR ".join(f'abs:"{p}"' for p in topic["find"][:3])
+    if topic["area"] in COMPUTE:
+        ask = f"({ask}) AND (cat:cs.* OR cat:stat.* OR cat:eess.*)"
+    q = urllib.parse.urlencode({"search_query": ask, "sortBy": "submittedDate", "sortOrder": "descending", "max_results": 20})
     for e in ET.fromstring(get("https://export.arxiv.org/api/query?" + q)).iter(a + "entry"):
         m = re.search(r"abs/([^v]+)", e.findtext(a + "id") or "")
         date = (e.findtext(a + "published") or "")[:10]
@@ -127,8 +133,9 @@ def europepmc(topic, since):
 def papers(days):
     since, doc = str(TODAY - datetime.timedelta(days)), load("papers.json", {"papers": []})
     have, fresh = {key(p["t"]): p for p in doc["papers"]}, 0
-    body = [t for t in TURN if t["area"] in BODY]
-    found = sum(side_by_side(("arXiv", TURN, lambda t: arxiv(t, since), 3.1), ("Crossref", TURN, lambda t: crossref(t, since), 1), ("Europe PMC", body, lambda t: europepmc(t, since), 0.5)), [])
+    body, many = [t for t in TURN if t["area"] in BODY], collections.Counter(k for p in doc["papers"] for k in p["k"])
+    back = lambda t: since if many[t["id"]] >= 8 else min(since, str(TODAY - datetime.timedelta(KEEP_DAYS - 5)))   # rare topics: look further back
+    found = sum(side_by_side(("arXiv", TURN, lambda t: arxiv(t, back(t)), 3.1), ("Crossref", TURN, lambda t: crossref(t, back(t)), 1), ("Europe PMC", body, lambda t: europepmc(t, back(t)), 0.5)), [])
     if not found:
         sys.exit("No source answered. Nothing was changed.")
     for topic, L in found:
@@ -144,9 +151,12 @@ def papers(days):
                     old.update(v=p["v"], u=p["u"]); old.pop("p")
             else:
                 have[k] = dict(p, k=[topic["id"]], n=str(TODAY)); fresh += 1
-    limit, count, keep = str(TODAY - datetime.timedelta(KEEP_DAYS)), collections.Counter(), []
+    limit, count, keep, series = str(TODAY - datetime.timedelta(KEEP_DAYS)), collections.Counter(), [], collections.Counter()
     for p in sorted(have.values(), key=lambda p: (p["d"], p["t"]), reverse=True):
         if p["d"] < limit or all(count[k] >= PER_TOPIC for k in p["k"]):
+            continue
+        same = (p["v"], " ".join(p["t"].lower().split()[:3])); series[same] += 1
+        if p["v"] != "arXiv" and series[same] > 2:   # the same title again and again with another country: a paper mill
             continue
         count.update(p["k"]); keep.append(p)
     doc = {"updated": str(TODAY), "papers": keep}
@@ -218,7 +228,7 @@ def contests():
     L = json.loads(get("https://raw.githubusercontent.com/mlcontests/mlcontests.github.io/master/competitions.json")); L = L.get("data", L) if isinstance(L, dict) else L; out = []
     for c in L:
         end, u = day(c.get("deadline")), safe((c.get("url") or "").split("?ref=")[0])
-        if end and u and end >= str(TODAY):
+        if end and u and end >= str(TODAY) and SIGNAL.search(" ".join([c["name"], *(c.get("tags") or [])])):
             out.append(dict(t=clean(c["name"]), by=clean(c.get("sponsor") or c.get("platform") or ""), at=clean(c.get("platform") or ""), u=u, end=end, prize=clean(c.get("prize") or ""), tags=[clean(x) for x in c.get("tags") or []][:5]))
     save("contests.json", {"updated": str(TODAY), "items": sorted(out, key=lambda c: c["end"])}); print("Contests:", len(out))
 
@@ -236,19 +246,19 @@ def match(title, year, person=""):
 
 def classics():
     doc = load("classics.json", {"links": {}, "top": {}})
-    H = [dict(h, id=h["t"][:40]) for L in json.loads((ROOT / "data/history.json").read_text("utf-8")).values() for h in L if h.get("t") and not doc["links"].get(h["t"])]
+    H = [dict(h, id=h["t"][:40]) for L in json.loads((ROOT / "data/history.json").read_text("utf-8")).values() for h in L if h.get("t") and (h["t"] not in doc["links"] or SUNDAY and not doc["links"][h["t"]])]
     H = list({h["t"]: h for h in H}.values())
     def top(topic):
         best = {}
-        for p in topic["find"][:3]:
-            q = urllib.parse.urlencode({"query.title": p, "filter": "type:journal-article", "sort": "is-referenced-by-count", "order": "desc", "rows": 50, "select": "DOI,title,author,issued,container-title,is-referenced-by-count"})
+        for p, by in [(p, by) for p in topic["find"][:3] for by in ("is-referenced-by-count", "relevance")]:
+            q = urllib.parse.urlencode({"query.title": p, "filter": "type:journal-article", "sort": by, "order": "desc", "rows": 120, "select": "DOI,title,author,issued,container-title,is-referenced-by-count"})
             for m in json.loads(get("https://api.crossref.org/works?" + q))["message"]["items"]:
                 t = clean((m.get("title") or [""])[0])
                 if t and words(p) <= words(t) and not NOT.search(t):
                     best[m["DOI"]] = dict(t=t[:260], a=names([clean(f"{x.get('given', '')} {x.get('family', '')}") for x in m.get("author", [])]), y=((m.get("issued") or {}).get("date-parts") or [[0]])[0][0] or 0, v=clean((m.get("container-title") or [""])[0]), u="https://doi.org/" + urllib.parse.quote(m["DOI"], safe="/:;()._-"), c=m.get("is-referenced-by-count", 0))
             time.sleep(0.7)
         return sorted(best.values(), key=lambda m: -m["c"])[:8]
-    links, best = side_by_side(("Crossref, history", H, lambda h: [match(h["t"], h["y"], h.get("by", ""))], 1, 900), ("Crossref, most cited", TURN, top, 1, 1200))
+    links, best = side_by_side(("Crossref, history", H, lambda h: [match(h["t"], h["y"], h.get("by", ""))], 1, 900), ("Crossref, most cited", [t for t in TURN if SUNDAY or not doc["top"].get(t["id"])], top, 1, 900))
     for h, L in links:
         doc["links"][h["t"]] = L[0]
     for topic, L in best:
@@ -285,8 +295,8 @@ if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--days", type=int, default=10); a.add_argument("--only", default=""); o = a.parse_args()
     jobs = {"papers": lambda: papers(o.days), "datasets": lambda: datasets(o.days), "code": code, "contests": contests, "classics": classics, "links": links}
     for n, job in jobs.items():
-        if o.only and n not in o.only.split(",") or not o.only and n in ("classics", "code", "links") and TODAY.weekday() != 6 and (n == "links" or (LIVE / f"{n}.json").exists()):
-            continue                # programs and classics change slowly: on Sundays
+        if o.only and n not in o.only.split(",") or not o.only and n in ("code", "links") and not SUNDAY and (n == "links" or (LIVE / f"{n}.json").exists()):
+            continue                # programs change slowly: on Sundays; classics fill their gaps every day
         try:
             job()
         except Exception as e:      # one part must not stop the others
