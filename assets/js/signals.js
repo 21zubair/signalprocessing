@@ -1,12 +1,12 @@
 /* One simulated signal per field, and the calculation that a specialist would do on it.
    make(p) returns { fs, x, yl, xl?, answer }. answer.est holds what was estimated and what was put in. */
 import { TAU, rng, range, mean, std, rms, median, argmax, fft, fft2, spectrum, welch, envelope, bandpass, filtfilt, butter, matched, autocorr, movmean, peaks, refine, lstsq } from './dsp.js';
-const P = (id, name, min, max, step, value, unit = '') => ({ id, name, min, max, step, value, unit });
-const gauss = (t, c, w) => Math.exp(-0.5 * ((t - c) / w) ** 2);
-const noise = (n, s, seed) => { const r = rng(seed); return range(n, () => s * r.n()); };
+export const P = (id, name, min, max, step, value, unit = '') => ({ id, name, min, max, step, value, unit });
+export const gauss = (t, c, w) => Math.exp(-0.5 * ((t - c) / w) ** 2);
+export const noise = (n, s, seed) => { const r = rng(seed); return range(n, () => s * r.n()); };
 const pink = (n, s, seed) => { const r = rng(seed); let a = 0, b = 0, c = 0; const x = range(n, () => { const w = r.n(); a = 0.997 * a + 0.03 * w; b = 0.97 * b + 0.06 * w; c = 0.8 * c + 0.1 * w; return a + b + c; }); const k = s / std(x); return x.map(v => v * k); };
-const est = (label, value, truth, unit, digits = 2) => ({ label, value, truth, unit, digits });
-const at = (f, v) => { let k = 0; while (k < f.length - 1 && f[k] < v) k++; return k; };
+export const est = (label, value, truth, unit, digits = 2) => ({ label, value, truth, unit, digits });
+export const at = (f, v) => { let k = 0; while (k < f.length - 1 && f[k] < v) k++; return k; };
 
 export const SIG = {};
 

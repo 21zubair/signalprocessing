@@ -552,7 +552,7 @@
  {
   "id": "cnn",
   "name": "Convolutional networks",
-  "family": "Learning and features",
+  "family": "Deep learning",
   "does": "Learn their own filters from labelled examples.",
   "limit": "Need many independent recordings, and learn shortcuts if the data offer them.",
   "chapter": "decision",
@@ -607,6 +607,176 @@
   "limit": "Speeds above a limit fold back, as in aliasing.",
   "chapter": "sampling",
   "py": "numpy.fft",
+  "origin": ""
+ },
+ {
+  "id": "xcorr",
+  "name": "Cross-correlation delay",
+  "family": "Noise and detection",
+  "does": "Slides one record along another. The best fit is the time difference.",
+  "limit": "A pure tone fits at every period. It needs a wide band.",
+  "chapter": "noise",
+  "py": "scipy.signal.correlate",
+  "origin": "Generalised form: Knapp and Carter, 1976"
+ },
+ {
+  "id": "dct",
+  "name": "Discrete cosine transform",
+  "family": "Images and arrays",
+  "does": "Writes a block as a sum of cosines. Most of the energy lands in a few numbers.",
+  "limit": "Blocks become visible when too few numbers are kept.",
+  "chapter": "images",
+  "py": "scipy.fft.dctn",
+  "origin": "Ahmed, Natarajan and Rao, 1974"
+ },
+ {
+  "id": "markov",
+  "name": "Markov and n-gram models",
+  "family": "Tracking and models",
+  "does": "Predicts the next value from the last one or few.",
+  "limit": "Forgets everything older than its window.",
+  "chapter": "decision",
+  "py": "numpy",
+  "origin": "Used for text by Shannon, 1948"
+ },
+ {
+  "id": "knn",
+  "name": "Nearest neighbours",
+  "family": "Learning and features",
+  "does": "Gives a new case the label of the most similar known cases.",
+  "limit": "Slow with much data, and sensitive to the scale of each feature.",
+  "chapter": "decision",
+  "py": "sklearn.neighbors.KNeighborsClassifier",
+  "origin": "Cover and Hart, 1967"
+ },
+ {
+  "id": "svm",
+  "name": "Support vector machine",
+  "family": "Learning and features",
+  "does": "Draws the boundary with the widest margin between classes.",
+  "limit": "Scale the features first. Slow beyond some ten thousand examples.",
+  "chapter": "decision",
+  "py": "sklearn.svm.SVC",
+  "origin": "Cortes and Vapnik, 1995"
+ },
+ {
+  "id": "forest",
+  "name": "Random forest",
+  "family": "Learning and features",
+  "does": "Lets many decision trees vote, each grown on other samples and features.",
+  "limit": "Cannot predict beyond the range that it has seen.",
+  "chapter": "decision",
+  "py": "sklearn.ensemble.RandomForestClassifier",
+  "origin": "Breiman, 2001"
+ },
+ {
+  "id": "boosting",
+  "name": "Gradient boosting",
+  "family": "Learning and features",
+  "does": "Adds small trees one by one, each correcting the errors so far.",
+  "limit": "Learns noise if it runs too long. Stop early.",
+  "chapter": "decision",
+  "py": "sklearn.ensemble.HistGradientBoostingClassifier",
+  "origin": "Friedman, 2001"
+ },
+ {
+  "id": "factorisation",
+  "name": "Matrix factorisation",
+  "family": "Learning and features",
+  "does": "Explains a large table with a few hidden numbers per row and column.",
+  "limit": "Knows nothing about new people or new things.",
+  "chapter": "features",
+  "py": "sklearn.decomposition.NMF",
+  "origin": "Made popular by Koren, Bell and Volinsky, 2009"
+ },
+ {
+  "id": "reinforcement",
+  "name": "Reinforcement learning",
+  "family": "Learning and features",
+  "does": "Learns by trying actions and receiving rewards.",
+  "limit": "Needs very many trials, and exploits every gap in the reward.",
+  "chapter": "decision",
+  "py": "gymnasium",
+  "origin": "Q-learning: Watkins, 1989"
+ },
+ {
+  "id": "federated",
+  "name": "Federated learning",
+  "family": "Learning and features",
+  "does": "Several owners train one model together and keep their data at home.",
+  "limit": "Differing data slow it down, and the shared updates can still leak information.",
+  "chapter": "decision",
+  "py": "flwr",
+  "origin": "McMahan et al., 2017"
+ },
+ {
+  "id": "mlp",
+  "name": "Neural network with full layers",
+  "family": "Deep learning",
+  "does": "Stacks weighted sums and bends. Can learn any smooth relation.",
+  "limit": "Many weights and little data mean learning by heart.",
+  "chapter": "decision",
+  "py": "torch.nn.Linear",
+  "origin": "Training by backpropagation: Rumelhart, Hinton and Williams, 1986"
+ },
+ {
+  "id": "lstm",
+  "name": "LSTM and recurrent networks",
+  "family": "Deep learning",
+  "does": "Reads a sequence step by step and decides what to remember.",
+  "limit": "Slow to train, and very old events still fade.",
+  "chapter": "decision",
+  "py": "torch.nn.LSTM",
+  "origin": "Hochreiter and Schmidhuber, 1997"
+ },
+ {
+  "id": "transformer",
+  "name": "Transformer",
+  "family": "Deep learning",
+  "does": "Every piece of the sequence looks at every other and weighs what matters.",
+  "limit": "Cost grows with the square of the length, and it needs much data.",
+  "chapter": "decision",
+  "py": "torch.nn.Transformer",
+  "origin": "Vaswani et al., 2017"
+ },
+ {
+  "id": "autoencoder",
+  "name": "Autoencoder",
+  "family": "Deep learning",
+  "does": "Squeezes a signal through a narrow middle and rebuilds it. A large rebuilding error marks something unusual.",
+  "limit": "Can learn to rebuild the faults too.",
+  "chapter": "features",
+  "py": "torch.nn.Module",
+  "origin": "Deep version: Hinton and Salakhutdinov, 2006"
+ },
+ {
+  "id": "unet",
+  "name": "U-Net segmentation",
+  "family": "Deep learning",
+  "does": "Labels every pixel: down to see the context, up again to draw the outline.",
+  "limit": "Needs outlines drawn by hand for training.",
+  "chapter": "images",
+  "py": "torch.nn.Conv2d",
+  "origin": "Ronneberger, Fischer and Brox, 2015"
+ },
+ {
+  "id": "diffusion",
+  "name": "Diffusion models",
+  "family": "Deep learning",
+  "does": "Learn to remove noise step by step, and create new pictures or sounds from pure noise.",
+  "limit": "Slow to sample. What they create is plausible and was never measured.",
+  "chapter": "decision",
+  "py": "diffusers",
+  "origin": "Sohl-Dickstein et al., 2015; Ho, Jain and Abbeel, 2020"
+ },
+ {
+  "id": "transfer",
+  "name": "Transfer learning",
+  "family": "Deep learning",
+  "does": "Starts from a network trained on a large collection and adjusts it with few examples.",
+  "limit": "Helps less the further the new signals are from the old ones.",
+  "chapter": "decision",
+  "py": "torchvision.models",
   "origin": ""
  }
 ]

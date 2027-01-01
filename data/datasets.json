@@ -178,5 +178,77 @@
   "rate": "depends on the satellite",
   "access": "Free",
   "field": "image"
+ },
+ {
+  "id": "era5",
+  "name": "ERA5 reanalysis",
+  "url": "https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-v5",
+  "what": "Hourly state of the air, land and sea of the whole planet since 1940",
+  "rate": "1 hour",
+  "access": "Read the terms on the page",
+  "field": "weather"
+ },
+ {
+  "id": "atnf",
+  "name": "ATNF Pulsar Catalogue",
+  "url": "https://www.atnf.csiro.au/research/pulsar/psrcat/",
+  "what": "Period, dispersion, distance and more for the known pulsars",
+  "rate": "one row per pulsar",
+  "access": "Public",
+  "field": "pulsar"
+ },
+ {
+  "id": "bbbc",
+  "name": "Broad Bioimage Benchmark Collection",
+  "url": "https://bbbc.broadinstitute.org/",
+  "what": "Microscope pictures with the expected result for counting and outlining cells",
+  "rate": "pictures",
+  "access": "Free download",
+  "field": "cell"
+ },
+ {
+  "id": "pdb",
+  "name": "Protein Data Bank",
+  "url": "https://www.rcsb.org/",
+  "what": "Measured three-dimensional structures of proteins and other large molecules",
+  "rate": "one file per structure",
+  "access": "Free",
+  "field": "protein"
+ },
+ {
+  "id": "cern",
+  "name": "CERN Open Data",
+  "url": "https://opendata.cern.ch/",
+  "what": "Collision data and software of the ALICE, ATLAS, CMS and LHCb experiments",
+  "rate": "events",
+  "access": "Read the terms on the page",
+  "field": "collider"
+ },
+ {
+  "id": "ids2017",
+  "name": "CIC-IDS2017",
+  "url": "https://www.unb.ca/cic/datasets/ids-2017.html",
+  "what": "Five days of network traffic with labelled attacks, as captures and as tables",
+  "rate": "flows",
+  "access": "Download form on the page",
+  "field": "cyber"
+ },
+ {
+  "id": "optdigits",
+  "name": "Optical recognition of handwritten digits",
+  "url": "https://archive.ics.uci.edu/dataset/80",
+  "what": "Handwritten digits as 8 × 8 pictures",
+  "rate": "8 × 8 pixels",
+  "access": "Open, give credit",
+  "field": "digits"
+ },
+ {
+  "id": "movielens",
+  "name": "MovieLens",
+  "url": "https://grouplens.org/datasets/movielens/",
+  "what": "Ratings of films by many people, up to 32 million",
+  "rate": "ratings",
+  "access": "Free with terms, no redistribution",
+  "field": "recsys"
  }
 ]

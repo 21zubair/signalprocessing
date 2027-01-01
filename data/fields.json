@@ -24,7 +24,8 @@
   "look": "Raise the scatter until you can no longer see the rise by eye. The fit still finds it.",
   "data": [
    "gml"
-  ]
+  ],
+  "use": "SM"
  },
  {
   "id": "tide",
@@ -51,7 +52,8 @@
   "look": "Shorten the record below 15 days and watch the peaks of M2 and S2 melt into one.",
   "data": [
    "coops"
-  ]
+  ],
+  "use": "S"
  },
  {
   "id": "exo",
@@ -78,7 +80,8 @@
   "look": "Lower the dip below 400 ppm. It disappears from the trace, and the folded search still finds the orbit.",
   "data": [
    "mast"
-  ]
+  ],
+  "use": "SMD"
  },
  {
   "id": "seis",
@@ -105,7 +108,8 @@
   "look": "Move the distance and watch the gap between P and S. Then raise the ground noise until P is missed.",
   "data": [
    "stead"
-  ]
+  ],
+  "use": "SMD"
  },
  {
   "id": "gw",
@@ -132,7 +136,96 @@
   "look": "At noise 1.5 the chirp can hardly be seen. The template with the right mass still stands out.",
   "data": [
    "gwosc"
+  ],
+  "use": "SMD"
+ },
+ {
+  "id": "weather",
+  "name": "Weather forecasting",
+  "group": "Earth and sky",
+  "lo": 1e-07,
+  "hi": 0.001,
+  "use": "SMD",
+  "q": "What will tomorrow be like?",
+  "about": "Temperature swings with the season and remembers yesterday. A model learns that memory from old records. Large neural networks do the same with maps of the whole planet.",
+  "sensor": "Stations, balloons, satellites, radar",
+  "rate": "every minute to every 6 hours",
+  "steps": [
+   "Remove the season",
+   "Learn how today depends on yesterday",
+   "Forecast step by step",
+   "Compare with simple rules"
+  ],
+  "methods": [
+   "stl",
+   "lsq",
+   "lstm",
+   "transformer"
+  ],
+  "trap": "A forecast must beat two simple rules: tomorrow is like today, and tomorrow is like the average of that date.",
+  "look": "Raise the memory. The learned forecast stays useful for more days, then meets the yearly average.",
+  "data": [
+   "era5"
   ]
+ },
+ {
+  "id": "pulsar",
+  "name": "Pulsars and radio astronomy",
+  "group": "Earth and sky",
+  "lo": 30000000.0,
+  "hi": 100000000000.0,
+  "use": "SM",
+  "q": "How much gas lies between us and the star?",
+  "about": "A pulsar ticks like a clock. Free electrons on the way delay low radio frequencies more than high ones, so the pulse smears. The right correction makes it sharp again and tells how much gas is there.",
+  "sensor": "Radio dishes and arrays",
+  "rate": "up to some GHz, then averaged to about 10 kHz",
+  "steps": [
+   "Split the band into channels",
+   "Delay each channel for a trial amount of gas",
+   "Add up and fold at the period",
+   "Keep the sharpest pulse"
+  ],
+  "methods": [
+   "fold",
+   "average",
+   "stft",
+   "forest"
+  ],
+  "trap": "Radio noise from people has no dispersion and piles up at zero. Search programs must learn to reject it.",
+  "look": "Set the gas to 10 and then to 90. The signal summed without correction is flat in the second case.",
+  "data": [
+   "atnf"
+  ]
+ },
+ {
+  "id": "crops",
+  "name": "Farming with drones",
+  "group": "Earth and sky",
+  "lo": null,
+  "hi": null,
+  "use": "SMD",
+  "q": "Which plants are in trouble?",
+  "about": "Healthy leaves reflect near infrared and absorb red. The difference over the sum of the two is a map of plant health. A threshold or a trained network marks the sick patches.",
+  "sensor": "Multispectral cameras on drones and satellites",
+  "rate": "centimetres to metres per pixel",
+  "steps": [
+   "Line up the colour bands",
+   "Calculate the plant index for each pixel",
+   "Separate sick from healthy",
+   "Measure the area"
+  ],
+  "methods": [
+   "fft2",
+   "cluster",
+   "unet",
+   "cnn"
+  ],
+  "trap": "Bare soil, shade and the time of day change the index too. Compare fields flown under the same light.",
+  "look": "Raise the noise. The threshold is set by the data alone and still finds the share, until the two groups overlap.",
+  "data": [
+   "copernicus"
+  ],
+  "per": "counted per pixel, not per second"
  },
  {
   "id": "ecg",
@@ -159,7 +252,8 @@
   "look": "Set the mains hum to its maximum. The upper trace is hard to read and the lower one does not change.",
   "data": [
    "mitdb"
-  ]
+  ],
+  "use": "SMD"
  },
  {
   "id": "ppg",
@@ -186,7 +280,8 @@
   "look": "Lower the saturation: the cloud turns, because red gains strength against infrared.",
   "data": [
    "bidmc"
-  ]
+  ],
+  "use": "SMD"
  },
  {
   "id": "eeg",
@@ -214,7 +309,8 @@
   "look": "Set the alpha strength to 0. The band still has power, and the program still reports a \"peak\".",
   "data": [
    "eegmmidb"
-  ]
+  ],
+  "use": "SMD"
  },
  {
   "id": "emg",
@@ -241,7 +337,8 @@
   "look": "Lower the effort to 0.1 mV and see how far the detected start moves.",
   "data": [
    "ninapro"
-  ]
+  ],
+  "use": "SMD"
  },
  {
   "id": "spike",
@@ -268,7 +365,68 @@
   "look": "Raise the background until the two clouds touch. From there on, sorting gives wrong neurons.",
   "data": [
    "dandi"
-  ]
+  ],
+  "use": "SMD"
+ },
+ {
+  "id": "cell",
+  "name": "Microscopy and pathology",
+  "group": "Body and brain",
+  "lo": null,
+  "hi": null,
+  "use": "SMD",
+  "q": "How many cells are there, and are they healthy?",
+  "about": "A stained nucleus is a bright spot. Smooth, threshold, separate and count. Deep networks learn to outline cells that touch and to grade tissue.",
+  "sensor": "Cameras on microscopes, slide scanners",
+  "rate": "0.1 to 1 µm per pixel",
+  "steps": [
+   "Remove noise and uneven light",
+   "Find the threshold from the histogram",
+   "Label connected regions",
+   "Count and measure them"
+  ],
+  "methods": [
+   "histogram",
+   "cluster",
+   "unet",
+   "transfer"
+  ],
+  "trap": "A network trained on slides from one hospital can fail on the stain of another.",
+  "look": "Raise the noise and watch the count. The smoothing before the threshold does most of the work.",
+  "data": [
+   "bbbc"
+  ],
+  "per": "counted per pixel, not per second"
+ },
+ {
+  "id": "protein",
+  "name": "Protein structure",
+  "group": "Body and brain",
+  "lo": null,
+  "hi": null,
+  "use": "SD",
+  "q": "How does this chain fold?",
+  "about": "A protein is a text of 20 letters. In a helix every turn takes about 3.6 letters, so water-loving and oil-loving letters alternate with that period. Deep networks read thousands of related texts and predict the whole shape.",
+  "sensor": "Sequencing, X-ray crystals, cryo-electron microscopy",
+  "rate": "one value per letter",
+  "steps": [
+   "Turn letters into numbers",
+   "Look for periods in a window",
+   "Compare with related proteins",
+   "Predict distances, then the shape"
+  ],
+  "methods": [
+   "fft",
+   "transformer",
+   "cluster",
+   "hmm"
+  ],
+  "trap": "A confident drawing is not a measurement. Predicted shapes come with a score for each letter: read it.",
+  "look": "Lower the strength of the pattern. The peak near 100 degrees sinks into the noise of a short text.",
+  "data": [
+   "pdb"
+  ],
+  "per": "counted per letter, not per second"
  },
  {
   "id": "speech",
@@ -295,7 +453,8 @@
   "look": "Switch the vowel: the pitch stays, the spectrogram changes. Then do the opposite.",
   "data": [
    "librispeech"
-  ]
+  ],
+  "use": "SMD"
  },
  {
   "id": "music",
@@ -322,7 +481,8 @@
   "look": "A tuner needs 1 cent. Move the slider by one and read the estimate.",
   "data": [
    "maestro"
-  ]
+  ],
+  "use": "SMD"
  },
  {
   "id": "sonar",
@@ -349,7 +509,34 @@
   "look": "Raise the sea noise until the echo can no longer be seen. The match still finds the floor.",
   "data": [
    "watkins"
-  ]
+  ],
+  "use": "SMD"
+ },
+ {
+  "id": "quiet",
+  "name": "Noise cancelling",
+  "group": "Sound",
+  "lo": 20,
+  "hi": 2000,
+  "use": "SD",
+  "q": "How do headphones make silence?",
+  "about": "A microphone outside hears the noise first. A filter learns how the noise changes on its way to the ear, and the loudspeaker plays its opposite. Newer devices also use small neural networks that keep voices.",
+  "sensor": "Microphones outside and inside the ear cup",
+  "rate": "16 to 768 kHz",
+  "steps": [
+   "Record the noise outside",
+   "Filter it with the present guess of the path",
+   "Subtract",
+   "Correct the guess with what is left"
+  ],
+  "methods": [
+   "adaptive",
+   "filter",
+   "xcorr"
+  ],
+  "trap": "The loudspeaker must be faster than the sound. High notes change too quickly, so they are blocked by foam.",
+  "look": "Make the learning step large. The noise falls faster, then the filter becomes restless.",
+  "data": []
  },
  {
   "id": "machine",
@@ -377,7 +564,8 @@
   "look": "Compare the plain spectrum with the envelope spectrum. The fault rate is only clear in the second.",
   "data": [
    "cwru"
-  ]
+  ],
+  "use": "SMD"
  },
  {
   "id": "bridge",
@@ -402,7 +590,8 @@
   ],
   "trap": "Temperature alone can move the frequencies by several per cent over a year, as much as real damage.",
   "look": "The frequency follows the square root of stiffness: 40 % of stiffness lost lowers it by only 23 %.",
-  "data": []
+  "data": [],
+  "use": "SMD"
  },
  {
   "id": "grid",
@@ -427,6 +616,144 @@
   ],
   "trap": "If the window is not a whole number of periods, the fundamental leaks over all harmonics.",
   "look": "Add 5th harmonic until the wave has flat tops. That is what a building full of power supplies looks like.",
+  "data": [],
+  "use": "SMD"
+ },
+ {
+  "id": "imu",
+  "name": "Navigation and motion",
+  "group": "Machines and power",
+  "lo": 0.001,
+  "hi": 200.0,
+  "q": "Which way is up?",
+  "about": "A gyroscope is smooth and drifts away. An accelerometer knows where down is and shakes. Each is good where the other is bad, so a low-pass of one and a high-pass of the other are added.",
+  "sensor": "MEMS gyroscopes, accelerometers, satellite receivers",
+  "rate": "50 to 1,000 Hz",
+  "steps": [
+   "Calibrate offset and scale",
+   "Integrate the gyroscope",
+   "Pull slowly toward gravity",
+   "Use a Kalman filter when the noise is known"
+  ],
+  "methods": [
+   "kalman",
+   "complementary",
+   "filter"
+  ],
+  "trap": "Gravity and acceleration look the same to the sensor. In a long curve \"down\" points to the side.",
+  "look": "Put the trust at 0.8, then at 0.999. In between lies the best value, and it moves with the drift.",
+  "data": [
+   "har"
+  ],
+  "use": "SMD"
+ },
+ {
+  "id": "motor",
+  "name": "Electric motors",
+  "group": "Machines and power",
+  "lo": 0.1,
+  "hi": 10000.0,
+  "use": "SMD",
+  "q": "Is a rotor bar broken?",
+  "about": "The supply current carries a picture of the rotor. A broken bar lets the current swell at twice the slip frequency and leaves two small lines beside the mains line.",
+  "sensor": "Current clamps, no access to the motor needed",
+  "rate": "1 to 50 kHz",
+  "steps": [
+   "Record the current under load",
+   "Take a long spectrum",
+   "Look close to the mains line",
+   "Compare the side lines with the main line"
+  ],
+  "methods": [
+   "fft",
+   "window",
+   "envelope",
+   "svm"
+  ],
+  "trap": "At low load the side lines move under the foot of the mains line. Test at half load or more.",
+  "look": "Lower the slip. The side lines move towards the mains line until the window can no longer separate them.",
+  "data": []
+ },
+ {
+  "id": "wind",
+  "name": "Wind turbines",
+  "group": "Machines and power",
+  "lo": 0.01,
+  "hi": 20000.0,
+  "use": "SMD",
+  "q": "Is the gearbox healthy when the wind never stands still?",
+  "about": "The speed changes all the time and smears every line of the spectrum. Sample by shaft angle in place of time, and each gear becomes a sharp line at its number of teeth.",
+  "sensor": "Accelerometers, speed sensor, oil, temperature",
+  "rate": "5 to 50 kHz",
+  "steps": [
+   "Measure speed with vibration",
+   "Sample again at equal angles",
+   "Order spectrum and envelope",
+   "Follow trends at equal load"
+  ],
+  "methods": [
+   "order",
+   "envelope",
+   "federated",
+   "forest"
+  ],
+  "trap": "Load changes vibration more than early damage does. Compare only states with similar wind.",
+  "look": "Raise the change of speed. The plain spectrum smears, the order spectrum stays sharp.",
+  "data": [
+   "cwru"
+  ]
+ },
+ {
+  "id": "battery",
+  "name": "Batteries",
+  "group": "Machines and power",
+  "lo": 1e-05,
+  "hi": 10000.0,
+  "use": "SMD",
+  "q": "How old is this battery?",
+  "about": "When current flows the voltage drops at once by the inner resistance, then slowly by chemistry. The first drop grows with age. Filters and networks turn voltage and current into charge and health.",
+  "sensor": "Voltage, current and temperature of each cell",
+  "rate": "1 to 10 Hz, impedance up to 10 kHz",
+  "steps": [
+   "Record voltage and current",
+   "Fit a simple electric model",
+   "Track the charge with a filter",
+   "Predict the remaining life"
+  ],
+  "methods": [
+   "lsq",
+   "kalman",
+   "lstm",
+   "boosting"
+  ],
+  "trap": "Resistance also rises in the cold. Without temperature a cold battery looks old.",
+  "look": "Raise the resistance and watch the steps in the voltage. The slow part after each step is the chemistry.",
+  "data": []
+ },
+ {
+  "id": "pipe",
+  "name": "Water and gas leaks",
+  "group": "Machines and power",
+  "lo": 5,
+  "hi": 5000.0,
+  "use": "SM",
+  "q": "Where under the street is the leak?",
+  "about": "A leak hisses, and the sound runs along the pipe both ways. Two sensors hear it at slightly different times. The difference gives the place.",
+  "sensor": "Hydrophones or accelerometers on valves",
+  "rate": "1 to 10 kHz",
+  "steps": [
+   "Record both ends at the same time",
+   "Filter to the band of the leak",
+   "Correlate",
+   "Turn delay into distance"
+  ],
+  "methods": [
+   "xcorr",
+   "filter",
+   "coherence"
+  ],
+  "trap": "The speed of sound depends on the pipe. In plastic it is several times slower than in steel, and a wrong value moves the hole you dig.",
+  "look": "Move the leak to the middle. Both sounds arrive together and the peak stands at zero.",
   "data": []
  },
  {
@@ -455,7 +782,8 @@
   "look": "Go down to 5 dB and count: the clouds overlap and some bits are wrong. Error correction would repair most.",
   "data": [
    "radioml"
-  ]
+  ],
+  "use": "SMD"
  },
  {
   "id": "radar",
@@ -481,7 +809,8 @@
   ],
   "trap": "Zero padding draws a smoother curve and does not separate two cars. Only more bandwidth does: 150 MHz gives 1 m.",
   "look": "Bring the second car to within 1 m. The peaks merge however low the noise is.",
-  "data": []
+  "data": [],
+  "use": "SMD"
  },
  {
   "id": "lidar",
@@ -506,7 +835,8 @@
   ],
   "trap": "Averaging N pulses lowers the noise by √N only if nothing moves. A walking person in 100 pulses is a smear.",
   "look": "Take 1 pulse, then 4, 100, 400. Each factor of four halves the noise.",
-  "data": []
+  "data": [],
+  "use": "SMD"
  },
  {
   "id": "ultra",
@@ -531,6 +861,61 @@
   ],
   "trap": "At 5 MHz a wavelength in tissue is 0.3 mm. Boundaries closer than about one pulse length cannot be told apart.",
   "look": "Make the wall 1 mm thin and see the two echoes move together.",
+  "data": [],
+  "use": "SMD"
+ },
+ {
+  "id": "gnss",
+  "name": "Satellite navigation",
+  "group": "Radio, light and echo",
+  "lo": 1100000000.0,
+  "hi": 1700000000.0,
+  "use": "S",
+  "q": "Where am I?",
+  "about": "Each satellite sends its own code, far below the noise. A receiver slides a copy along until it fits. The shift is the travel time, and four satellites give the place and the time.",
+  "sensor": "Antenna and radio receiver",
+  "rate": "2 to 50 MHz",
+  "steps": [
+   "Correlate with the code of each satellite",
+   "Find delay and Doppler shift",
+   "Track both with loops",
+   "Solve for place and clock"
+  ],
+  "methods": [
+   "matched",
+   "pll",
+   "kalman",
+   "acf"
+  ],
+  "trap": "Echoes from buildings arrive later and pull the peak. In streets this is the largest error.",
+  "look": "Raise the noise to 20 dB. The code is invisible in the signal and the peak still stands.",
+  "data": []
+ },
+ {
+  "id": "fibre",
+  "name": "Optical fibre",
+  "group": "Radio, light and echo",
+  "lo": 190000000000000.0,
+  "hi": 240000000000000.0,
+  "use": "SMD",
+  "q": "Where is the cable broken?",
+  "about": "A light pulse sends back a faint glow from every metre of glass. The glow falls steadily with distance, and a break ends it. The same idea turns a cable into thousands of microphones.",
+  "sensor": "Laser and light detector at one end",
+  "rate": "10 to 500 MHz",
+  "steps": [
+   "Send short pulses and average",
+   "Show the glow in decibels",
+   "Fit the straight part",
+   "Find where it leaves the line"
+  ],
+  "methods": [
+   "average",
+   "lsq",
+   "threshold",
+   "cnn"
+  ],
+  "trap": "A long pulse sees farther and blurs more. Two faults closer than the pulse become one.",
+  "look": "Raise the noise. The break must be found before the glow sinks into the floor.",
   "data": []
  },
  {
@@ -558,7 +943,8 @@
   "look": "A short decay gives a wide line. Go down to 10 ms, then up to 120 ms.",
   "data": [
    "fastmri"
-  ]
+  ],
+  "use": "SMD"
  },
  {
   "id": "ct",
@@ -585,7 +971,8 @@
   "look": "Use 10 views and streaks appear. Find out how many views this slice needs.",
   "data": [
    "lodopab"
-  ]
+  ],
+  "use": "SMD"
  },
  {
   "id": "nuclear",
@@ -610,7 +997,8 @@
   ],
   "trap": "At high count rates pulses ride on each other. The sum is counted at the wrong energy.",
   "look": "Raise the count rate. Counts appear above the line, where no photon has that energy.",
-  "data": []
+  "data": [],
+  "use": "SMD"
  },
  {
   "id": "chrom",
@@ -635,7 +1023,8 @@
   ],
   "trap": "Heavy smoothing makes the trace pretty and the peaks lower and wider. Use area, not height.",
   "look": "Change the amount of B and follow the ratio of the two areas.",
-  "data": []
+  "data": [],
+  "use": "SM"
  },
  {
   "id": "qubit",
@@ -660,33 +1049,36 @@
   ],
   "trap": "The noise is binomial: with N shots the error is √(p(1−p)/N), so it changes along the curve.",
   "look": "Use 5 shots per point, then 500. The peak stays and the floor drops.",
-  "data": []
+  "data": [],
+  "use": "SM"
  },
  {
-  "id": "imu",
-  "name": "Navigation and motion",
-  "group": "Machines and power",
-  "lo": 0.001,
-  "hi": 200.0,
-  "q": "Which way is up?",
-  "about": "A gyroscope is smooth and drifts away. An accelerometer knows where down is and shakes. Each is good where the other is bad, so a low-pass of one and a high-pass of the other are added.",
-  "sensor": "MEMS gyroscopes, accelerometers, satellite receivers",
-  "rate": "50 to 1,000 Hz",
+  "id": "collider",
+  "name": "Particle physics",
+  "group": "Matter and imaging",
+  "lo": 40000000.0,
+  "hi": 1000000000.0,
+  "use": "SMD",
+  "q": "Is there a new particle in the data?",
+  "about": "Each collision leaves tracks and energy. Calculate the mass of the parent for millions of events and draw a histogram. A new particle is a small bump on a smooth slope.",
+  "sensor": "Silicon trackers, calorimeters, muon chambers",
+  "rate": "40 million crossings per second",
   "steps": [
-   "Calibrate offset and scale",
-   "Integrate the gyroscope",
-   "Pull slowly toward gravity",
-   "Use a Kalman filter when the noise is known"
+   "Choose interesting events at once",
+   "Measure tracks and energies",
+   "Calculate the mass",
+   "Fit slope and bump together"
   ],
   "methods": [
-   "kalman",
-   "complementary",
-   "filter"
+   "histogram",
+   "fitting",
+   "boosting",
+   "cnn"
   ],
-  "trap": "Gravity and acceleration look the same to the sensor. In a long curve \"down\" points to the side.",
-  "look": "Put the trust at 0.8, then at 0.999. In between lies the best value, and it moves with the drift.",
+  "trap": "Look in many places and a bump appears by chance. The search must be fixed before the data are opened.",
+  "look": "Lower the number of signal events until you would no longer bet on the bump.",
   "data": [
-   "har"
+   "cern"
   ]
  },
  {
@@ -712,7 +1104,8 @@
   ],
   "trap": "Prices wander, so two unrelated price series often show a high correlation. Correlate returns.",
   "look": "Set the memory to 0. The lower curve falls to zero and the wild periods vanish.",
-  "data": []
+  "data": [],
+  "use": "SMD"
  },
  {
   "id": "dna",
@@ -739,7 +1132,9 @@
   "look": "Lower the codon preference to 0.1 and see the gene sink into the background.",
   "data": [
    "ncbi"
-  ]
+  ],
+  "use": "SMD",
+  "per": "counted per base, not per second"
  },
  {
   "id": "image",
@@ -766,6 +1161,204 @@
   "look": "Set the spacing to a whole divisor of 128, then to a value between. The second leaks and leaves traces.",
   "data": [
    "copernicus"
+  ],
+  "use": "SMD",
+  "per": "counted per pixel, not per second"
+ },
+ {
+  "id": "codec",
+  "name": "Photos and video",
+  "group": "Numbers and codes",
+  "lo": null,
+  "hi": null,
+  "use": "SD",
+  "q": "How does a photo fit into a message?",
+  "about": "Cut the picture into small blocks and write each as a sum of cosine patterns. Most weights are tiny and can be dropped. Video sends only what moved. New methods learn the patterns.",
+  "sensor": "Cameras",
+  "rate": "8 to 12 bits per colour",
+  "steps": [
+   "Split into blocks",
+   "Transform each block",
+   "Keep the large weights, round them",
+   "Code them with few bits"
+  ],
+  "methods": [
+   "dct",
+   "fft2",
+   "autoencoder"
+  ],
+  "trap": "Saving again and again adds loss each time. Keep the original.",
+  "look": "Keep 2 weights, then 10. The squares disappear long before all 64 are used.",
+  "data": [],
+  "per": "counted per pixel, not per second"
+ },
+ {
+  "id": "cyber",
+  "name": "Cyber security",
+  "group": "Numbers and codes",
+  "lo": 1e-05,
+  "hi": 10.0,
+  "use": "SMD",
+  "q": "Is something calling home from this computer?",
+  "about": "Traffic of people comes in bursts. Malware often reports at fixed intervals. A spectrum of the traffic finds the beat, and learned models find other odd behaviour.",
+  "sensor": "Counters in routers, log files",
+  "rate": "one value per second",
+  "steps": [
+   "Count packets for each computer",
+   "Remove the daily pattern",
+   "Look for beats and outliers",
+   "Check by hand"
+  ],
+  "methods": [
+   "fold",
+   "acf",
+   "forest",
+   "autoencoder"
+  ],
+  "trap": "Attacks are rare. Even a detector that is right 99 per cent of the time raises mostly false alarms.",
+  "look": "Raise the jitter. Attackers do this on purpose to hide the beat.",
+  "data": [
+   "ids2017"
   ]
+ },
+ {
+  "id": "digits",
+  "name": "Reading handwriting",
+  "group": "Learning machines",
+  "lo": null,
+  "hi": null,
+  "use": "MD",
+  "q": "Which digit is this?",
+  "about": "A picture is a list of numbers. The simplest learner keeps the average of each digit and picks the nearest. Networks learn strokes first, then shapes, and make far fewer errors.",
+  "sensor": "Scanners, cameras, touch screens",
+  "rate": "8 × 8 pixels and more",
+  "steps": [
+   "Collect labelled examples",
+   "Learn on one part",
+   "Test on writers never seen before",
+   "Look at the errors"
+  ],
+  "methods": [
+   "knn",
+   "svm",
+   "mlp",
+   "cnn"
+  ],
+  "trap": "If the same person writes training and test digits, the result is too good.",
+  "look": "Use 1 example per digit, then 50. Averages remove the noise and the errors fall.",
+  "data": [
+   "optdigits"
+  ],
+  "per": "counted per pixel, not per second"
+ },
+ {
+  "id": "language",
+  "name": "Language models",
+  "group": "Learning machines",
+  "lo": null,
+  "hi": null,
+  "use": "MD",
+  "q": "Which letter comes next?",
+  "about": "Text is a signal with letters as values. A model learns how likely each next letter is. With more text it comes close to the true limit, and with longer memory it writes whole pages.",
+  "sensor": "Books, web pages, speech",
+  "rate": "one value per letter or word piece",
+  "steps": [
+   "Split text into pieces",
+   "Learn to predict the next piece",
+   "Measure surprise in bits",
+   "Adjust to the task"
+  ],
+  "methods": [
+   "markov",
+   "transformer",
+   "lstm",
+   "hmm"
+  ],
+  "trap": "A fluent sentence is a likely one, which does not make it true.",
+  "look": "Train on 200 letters, then on 20,000. The surprise on new text falls to the limit of the language.",
+  "data": [],
+  "per": "counted per letter, not per second"
+ },
+ {
+  "id": "recsys",
+  "name": "Recommendations",
+  "group": "Learning machines",
+  "lo": null,
+  "hi": null,
+  "use": "MD",
+  "q": "What would this person like?",
+  "about": "A table of people and films has mostly empty places. A few hidden tastes explain the ratings that exist, and they fill the gaps.",
+  "sensor": "Clicks, ratings, time spent",
+  "rate": "one value per visit",
+  "steps": [
+   "Collect ratings",
+   "Hide some of them",
+   "Learn a few numbers per person and film",
+   "Test on the hidden ones"
+  ],
+  "methods": [
+   "factorisation",
+   "cluster",
+   "mlp"
+  ],
+  "trap": "People rate what was shown to them. The model learns its own past choices and narrows the view.",
+  "look": "Lower the share of known ratings. Below about 15 per cent the error grows quickly.",
+  "data": [
+   "movielens"
+  ],
+  "per": "counted per click, not per second"
+ },
+ {
+  "id": "robot",
+  "name": "Robots that learn",
+  "group": "Learning machines",
+  "lo": 0.1,
+  "hi": 1000.0,
+  "use": "SMD",
+  "q": "Which grip works best?",
+  "about": "A robot tries a grip, sees whether it holds, and repeats what worked. It must also test the others now and then. This is learning by reward, the same idea that learned to play board games.",
+  "sensor": "Joint angles, force, cameras",
+  "rate": "100 to 1000 Hz",
+  "steps": [
+   "Try an action",
+   "Receive a reward",
+   "Update the value of that action",
+   "Mostly use the best, sometimes explore"
+  ],
+  "methods": [
+   "reinforcement",
+   "kalman",
+   "mlp"
+  ],
+  "trap": "A robot finds every gap in the reward. If dropping the object quickly also scores, it will learn to drop it.",
+  "look": "Set curiosity to 0. The robot may stay with the first grip that worked once.",
+  "data": []
+ },
+ {
+  "id": "drive",
+  "name": "Self-driving cars",
+  "group": "Learning machines",
+  "lo": 10,
+  "hi": 1000000000000.0,
+  "use": "SMD",
+  "q": "Where is the lane, and what is ahead?",
+  "about": "Cameras, radar and lidar see the same road. Filters find edges and lines, deep networks name what they see, and a tracker joins it all over time.",
+  "sensor": "Cameras, radar, lidar, motion sensors",
+  "rate": "10 to 60 pictures per second",
+  "steps": [
+   "Detect lines and objects in each picture",
+   "Join the sensors",
+   "Track over time",
+   "Plan and steer"
+  ],
+  "methods": [
+   "cnn",
+   "kalman",
+   "transformer",
+   "cfar"
+  ],
+  "trap": "Rare events decide safety. Good average numbers say little about a child behind a parked car.",
+  "look": "Raise the noise. One pixel row is useless, yet all rows together still find the lane.",
+  "data": []
  }
 ]

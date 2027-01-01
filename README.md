@@ -4,7 +4,7 @@ Signal processing in every field that uses it, from tides to gamma rays.
 
 **Site:** https://21zubair.github.io/signalprocessing/
 
-![The start page: a wrist gadget with a dial, 29 objects in a half circle around it, and the chosen one above the watch](docs/home.jpg)
+![The start page: a wrist gadget, 49 objects on two rings around it, and the chosen one above the watch](docs/home.jpg)
 
 ![One field: the quantum computer in ink lines, with named parts](docs/field.jpg)
 
@@ -18,17 +18,18 @@ Signal processing in every field that uses it, from tides to gamma rays.
 
 | Part | What is in it | Where |
 |---|---|---|
-| Fields | 29 fields: heart, brain, speech, whales, machines, power grid, radar, MRI, X-rays, qubits, genes and more. Each has a simulated signal, the calculation of a specialist, the usual mistake and links to real data | `data/fields.json`, `assets/js/signals.js` |
-| Start page | An original wrist gadget with a dial. All 29 objects stand around it; the chosen one comes apart, flies over and locks together above the watch. Press the watch to step inside | `holo/watch.js` |
-| Objects | 29 models to turn and take apart, in five views: Manga (ink lines, dot shading, one accent colour), Concept (coloured materials in studio light), 3D design (the same with edges), Wireframe and Hologram. Ink lines are in `holo/manga.js`, colours and materials in `holo/colours.js`. The signal runs through the scene and can be seen as a landscape | `holo/` |
-| Looks | Stealth (the first look: dark, a torch follows the pointer), GitHub bright, GitHub dark, Blue sky | `assets/css/site.css` |
-| Sound | Off at first. Small effects for the buttons and quiet music, both calculated in the browser | `assets/js/sound.js`, `assets/js/music.js` |
+| Fields | 49 fields: heart, brain, speech, whales, machines, power grid, radar, MRI, X-rays, qubits, genes, satellite navigation, noise cancelling, wind turbines, self-driving, language models, protein structure and more. Each has a simulated signal, the calculation of a specialist, the usual mistake and links to real data | `data/fields.json`, `assets/js/signals.js`, `signals2.js` |
+| More uses | 156 further uses of signal processing, machine learning and deep learning, each with its signal and the closest field | `data/uses.json` |
+| Start page | An original wrist gadget with a dial. All 49 objects stand around it and turn through 360 degrees; the chosen one comes apart, flies over and locks together above the watch. Press the watch to step inside | `holo/watch.js` |
+| Objects | 49 models to turn and take apart, in five views: Manga (ink lines, dot shading, one accent colour), Concept (coloured materials in studio light), 3D design (the same with edges), Wireframe and Hologram. Ink lines are in `holo/manga.js`, colours and materials in `holo/colours.js`. The signal runs through the scene and can be seen as a landscape | `holo/` |
+| Look | One look, the game mode of Mission Fault Diagnostics: dark turquoise, cut corners, a torch that follows the pointer | `assets/css/site.css` |
+| Sound | A tiny tick for each object and part under the pointer; quiet music on request. All calculated in the browser | `assets/js/sound.js`, `assets/js/music.js` |
 | Hands, eyes, voice | Turn, open and change the holograms with hand signs, with your eyes or by voice; record your own signs and words. Camera and microphone open only after a click, and everything is computed on the device | `senses/` |
 | Course | 16 chapters from sampling to honest testing, each with a live lab, a worked example, a question and a Python program | `content/`, `data/course.json`, `assets/js/labs.js` |
-| Methods | 61 methods: what they do, where they fail, the Python call | `data/methods.json` |
+| Methods | 78 methods: what they do, where they fail, the Python call | `data/methods.json` |
 | Features | 29 features with formulas, calculated live | `assets/js/features.js` |
 | Your signal | Open a CSV or WAV file, filter it, look at it, export features. The file stays on your computer | `assets/js/app.js` |
-| Datasets | 20 public sources | `data/datasets.json` |
+| Datasets | 28 public sources | `data/datasets.json` |
 | Code | 16 short Python programs with their output | `code/` |
 
 Plain HTML, CSS and JavaScript. Nothing to build, no server, no tracking.

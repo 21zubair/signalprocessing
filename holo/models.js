@@ -2,12 +2,12 @@
 // userData.move(o, t) moves a shape with the time t in seconds.
 import { THREE, TAU, surf, lathe, cyl, pipe, ball, torus, disc, body, at, rot, arr, box, tube, rod, plate, wing, hull, wheel } from './kit.js';
 const { sin, cos, abs, max, min, PI, sqrt, hypot, exp } = Math;
-const mv = (o, f) => { const g = at(o); g.userData.move = f; return g; }, B = (r, k = 6) => ball(r, { n: k, seg: k * 2, lu: k / 2 | 0 || 1, lv: k / 2 | 0 || 1 });
-const sc = (o, x, y = x, z = x) => { const g = at(o); g.scale.set(x, y, z); return g; }, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+export const mv = (o, f) => { const g = at(o); g.userData.move = f; return g; }, B = (r, k = 6) => ball(r, { n: k, seg: k * 2, lu: k / 2 | 0 || 1, lv: k / 2 | 0 || 1 });
+export const sc = (o, x, y = x, z = x) => { const g = at(o); g.scale.set(x, y, z); return g; }, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* rings that run outward from a source along an axis */
-const waves = (a, n, r0, r1, x0, x1, w = .5) => arr(n, i => { const g = mv(torus(a, 1, .008, { n: 40, lu: 40 }), (o, t) => { const u = ((still ? 0 : t * w) + i / n) % 1, r = r0 + (r1 - r0) * u; o.scale.setScalar(r); o.position[a] = x0 + (x1 - x0) * u; o.visible = u < .94; }); return g; });
-const lattice = (h, w0, w1, n = 7) => { const P = (i, k) => { const u = i / n, w = w0 + (w1 - w0) * u, a = k * PI / 2 + PI / 4; return [w * cos(a), h * u, w * sin(a)]; }; return arr(n, i => arr(4, k => [rod(P(i, k), P(i + 1, k), .018), rod(P(i, k), P(i + 1, (k + 1) % 4), .01), rod(P(i + 1, k), P(i + 1, (k + 1) % 4), .01)])); };
-const seeded = s => () => { s = s * 16807 % 2147483647; return s / 2147483647; };
+export const waves = (a, n, r0, r1, x0, x1, w = .5) => arr(n, i => { const g = mv(torus(a, 1, .008, { n: 40, lu: 40 }), (o, t) => { const u = ((still ? 0 : t * w) + i / n) % 1, r = r0 + (r1 - r0) * u; o.scale.setScalar(r); o.position[a] = x0 + (x1 - x0) * u; o.visible = u < .94; }); return g; });
+export const lattice = (h, w0, w1, n = 7) => { const P = (i, k) => { const u = i / n, w = w0 + (w1 - w0) * u, a = k * PI / 2 + PI / 4; return [w * cos(a), h * u, w * sin(a)]; }; return arr(n, i => arr(4, k => [rod(P(i, k), P(i + 1, k), .018), rod(P(i, k), P(i + 1, (k + 1) % 4), .01), rod(P(i + 1, k), P(i + 1, (k + 1) % 4), .01)])); };
+export const seeded = s => () => { s = s * 16807 % 2147483647; return s / 2147483647; };
 const folds = (x, y, z) => .5 * sin(7 * x + 3 * sin(4 * y)) * cos(6 * z + 2 * sin(5 * x)) + .5 * sin(8 * y + 3 * sin(4 * z) + 1);
 
 export const models = {

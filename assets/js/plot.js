@@ -63,7 +63,7 @@ function draw(c) {
   }
 }
 /* Colour scale for spectrograms: paper to ink through the accent, readable in both looks. */
-const ramp = () => ['dark', 'stealth'].includes(document.documentElement.dataset.theme) ? [[13, 17, 23], [12, 45, 107], [31, 111, 235], [121, 192, 255], [255, 255, 255]] : [[246, 248, 250], [182, 227, 255], [84, 174, 255], [9, 105, 218], [3, 37, 99]];
+const ramp = () => [[5, 21, 26], [12, 60, 66], [28, 143, 139], [95, 230, 222], [240, 255, 253]];
 export const colour = (v, R) => { const q = Math.min(0.9999, Math.max(0, v)) * (R.length - 1), i = Math.floor(q), f = q - i; return [0, 1, 2].map(k => R[i][k] + f * (R[i + 1][k] - R[i][k])); };
 /* cols[time][frequency]; shown over `span` decibels below the maximum. */
 export function heat(cols, { x0, x1, y0 = 0, y1, span = 60, linear = false }) {

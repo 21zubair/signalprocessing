@@ -1,7 +1,7 @@
 // Manga: flat colours with dot shading, ink lines found in a hidden picture of normals and depth, and speed lines.
 import { THREE } from './kit.js';
 const { Color, Vector2, Vector3 } = THREE, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* shared by all toon materials: light in view space, size of a dot, torch of the stealth mode */
+/* shared by all toon materials: light in view space, size of a dot, torch */
 const all = { L: { value: new Vector3(-0.42, 0.62, 0.66).normalize() }, dotsize: { value: 5 }, night: { value: 0 }, dusk: { value: 0 }, torch: { value: new Vector2(0.5, 0.5) }, res: { value: new Vector2(1, 1) } };
 export function toon(kind) {
   return new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { ...all, c: { value: new Color() }, o: { value: 1 }, glow: { value: kind === 'e' ? 1 : 0 }, metal: { value: kind === 'm' ? 1 : 0 }, shine: { value: 'mpq'.includes(kind) ? 1 : 0 } },
@@ -32,7 +32,7 @@ export class Ink {
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.m); quad.frustumCulled = false; this.scene = new THREE.Scene(); this.scene.add(quad);
   }
   /* before the picture: hidden pass; after it: the lines */
-  before(scene, eye, time, P) { const { gl, rt, size } = this; gl.getDrawingBufferSize(size); if (rt.width !== size.x || rt.height !== size.y) rt.setSize(size.x, size.y); all.res.value.copy(size); all.dotsize.value = 4.6 * gl.getPixelRatio(); all.night.value = +P.night; all.dusk.value = +P.dark; this.m.uniforms.px.value.set(1 / size.x, 1 / size.y); this.m.uniforms.ink.value.set(P.dark ? '#e6edf3' : '#14151a'); this.m.uniforms.w.value = 1.15 * gl.getPixelRatio(); this.m.uniforms.away.value = eye.position.length(); this.m.uniforms.beat.value = still ? 0 : Math.floor(time * 7) % 64;
+  before(scene, eye, time, P) { const { gl, rt, size } = this; gl.getDrawingBufferSize(size); if (rt.width !== size.x || rt.height !== size.y) rt.setSize(size.x, size.y); all.res.value.copy(size); all.dotsize.value = 4.6 * gl.getPixelRatio(); all.night.value = 1; all.dusk.value = 1; this.m.uniforms.px.value.set(1 / size.x, 1 / size.y); this.m.uniforms.ink.value.set('#dff3f2'); this.m.uniforms.w.value = 1.15 * gl.getPixelRatio(); this.m.uniforms.away.value = eye.position.length(); this.m.uniforms.beat.value = still ? 0 : Math.floor(time * 7) % 64;
     const mask = eye.layers.mask, env = scene.environment; eye.layers.set(0); scene.overrideMaterial = this.probe; gl.getClearColor(this.keep); const a = gl.getClearAlpha(); gl.setClearColor(0, 0); gl.setRenderTarget(rt); gl.clear(); gl.render(scene, eye); gl.setRenderTarget(null); gl.setClearColor(this.keep, a); scene.overrideMaterial = null; scene.environment = env; eye.layers.mask = mask; }
   after() { this.gl.autoClear = false; this.gl.render(this.scene, this.cam); this.gl.autoClear = true; }
   lamp(x, y) { all.torch.value.set((x + 1) / 2, (y + 1) / 2); }
