@@ -11,7 +11,7 @@ export function ticks(a, b, n) {
 export const num = v => { const a = Math.abs(v); return !a ? '0' : a >= 1e7 || a < 1e-4 ? v.toExponential(1).replace('e+', 'e') : a >= 1000 ? Math.round(v).toLocaleString('en-US') : String(+v.toPrecision(3)); };
 function setup(c, o) {
   const w = c.clientWidth || 300, h = c.clientHeight || 200, d = Math.min(3, devicePixelRatio || 1); c.width = w * d; c.height = h * d;
-  const g = c.getContext('2d'); g.scale(d, d); g.clearRect(0, 0, w, h); g.font = '12px "Spline Sans Mono", monospace'; g.lineJoin = 'round';
+  const g = c.getContext('2d'); g.scale(d, d); g.clearRect(0, 0, w, h); g.font = '500 13px Barlow, sans-serif'; g.lineJoin = 'round';
   return { g, w, h };
 }
 export function plot(c, o) {
@@ -63,7 +63,7 @@ function draw(c) {
   }
 }
 /* Colour scale for spectrograms: paper to ink through the accent, readable in both looks. */
-const ramp = () => { const dark = matchMedia('(prefers-color-scheme:dark)').matches ? document.documentElement.dataset.theme !== 'light' : document.documentElement.dataset.theme === 'dark'; return dark ? [[17, 26, 40], [33, 64, 110], [38, 128, 150], [122, 199, 130], [250, 232, 130]] : [[246, 249, 252], [176, 210, 226], [70, 145, 180], [38, 76, 140], [38, 20, 80]]; };
+const ramp = () => document.documentElement.dataset.theme === 'night' ? [[8, 26, 67], [12, 62, 160], [26, 128, 255], [120, 214, 255], [255, 255, 255]] : [[237, 245, 255], [160, 205, 255], [47, 155, 255], [11, 80, 235], [8, 24, 92]];
 export const colour = (v, R) => { const q = Math.min(0.9999, Math.max(0, v)) * (R.length - 1), i = Math.floor(q), f = q - i; return [0, 1, 2].map(k => R[i][k] + f * (R[i + 1][k] - R[i][k])); };
 /* cols[time][frequency]; shown over `span` decibels below the maximum. */
 export function heat(cols, { x0, x1, y0 = 0, y1, span = 60, linear = false }) {

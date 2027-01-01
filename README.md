@@ -4,11 +4,17 @@ Signal processing in every field that uses it, from tides to gamma rays.
 
 **Site:** https://21zubair.github.io/signalprocessing/
 
-![The start page: 27 fields placed on one frequency axis](docs/home.jpg)
+![The start page: a ring of holograms on a blue sky, with a dial to tune through the fields](docs/home.jpg)
+
+![One field: the quantum computer as a hologram with named parts](docs/field.jpg)
+
+![A signal in 3D: time, frequency and strength as mountains](docs/terrain.jpg)
 
 | Part | What is in it | Where |
 |---|---|---|
 | Fields | 29 fields: heart, brain, speech, whales, machines, power grid, radar, MRI, X-rays, qubits, genes and more. Each has a simulated signal, the calculation of a specialist, the usual mistake and links to real data | `data/fields.json`, `assets/js/signals.js` |
+| Holograms | 29 models to turn, take apart and see as hologram, X-ray or solid. The signal runs through the scene and can be seen as a landscape | `holo/` |
+| Sound | Every signal can be heard, sped up or slowed down into the range of our ears; effects and quiet music are calculated in the browser | `assets/js/sound.js`, `assets/js/music.js` |
 | Course | 16 chapters from sampling to honest testing, each with a live lab, a worked example, a question and a Python program | `content/`, `data/course.json`, `assets/js/labs.js` |
 | Methods | 61 methods: what they do, where they fail, the Python call | `data/methods.json` |
 | Features | 29 features with formulas, calculated live | `assets/js/features.js` |
@@ -41,7 +47,8 @@ The tests check that each field finds the value that was put in, that filters, s
 
 1. Describe it in `data/fields.json`. `lo` and `hi` are the band in hertz and decide its place and colour on the map.
 2. Add a function with the same id in `assets/js/signals.js`. It returns the signal and an `answer` with the estimated and the true value.
-3. Add a case in `tests/signals.test.js` and run the tests.
+3. Build its hologram in `holo/models.js` from the shapes in `holo/kit.js`: `m.s(name, …)` for the body, `m.p(name, …)` for the parts that sense or carry the signal.
+4. Add a case in `tests/signals.test.js` and run the tests.
 
 ## Change a chapter
 

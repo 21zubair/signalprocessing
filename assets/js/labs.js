@@ -3,6 +3,9 @@ import * as D from './dsp.js';
 import { plot, heat, image, num } from './plot.js';
 import { SIG, defaults } from './signals.js';
 import { FEATURES } from './features.js';
+import { play, fx } from './sound.js';
+/* how many samples of each signal make a good picture */
+export const SHOW = { gw: 4096, speech: 1200, music: 2000, machine: 4000, spike: 9000, eeg: 1024, bridge: 1600, comms: 480, grid: 512 };
 const { TAU, range, rng } = D;
 export const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) k.startsWith('on') ? e.addEventListener(k.slice(2), v) : k === 'html' ? e.innerHTML = v : v === true ? e.setAttribute(k, '') : v != null && v !== false && e.setAttribute(k, v); e.append(...kids.flat(9).filter(x => x != null)); return e; };
 let uid = 0;
@@ -147,19 +150,20 @@ export const LABS = {
 };
 
 /* The lab of one field: signal, spectrum or spectrogram, and the specialist's answer. */
-export function fieldLab(host, f) {
-  const d = SIG[f.id], s = defaults(f.id); let view = 'line', cur, ctx, src;
+export function fieldLab(host, f, on) {
+  const d = SIG[f.id], s = defaults(f.id); let view = 'line', cur;
   const c0 = cv('low'), c1 = cv('low'), c2 = cv(), ims = el('div', { class: 'imgs' }), ttl = el('h3'), say = el('p', { class: 'est', 'aria-live': 'polite' });
   const draw = () => {
-    cur = d.make(s); const n = cur.x.length, t = range(n, i => i / cur.fs), show = ({ gw: n, speech: 1200, music: 2000, machine: 4000, spike: 9000, eeg: 1024, bridge: 1600, comms: 480, grid: 512 })[f.id] || n;
+    cur = d.make(s); const n = cur.x.length, t = range(n, i => i / cur.fs), show = Math.min(n, SHOW[f.id] || n);
     plot(c0, { series: [{ x: t.slice(0, show), y: cur.x.slice(0, show) }], kind: cur.dots ? 'dots' : 'line', xl: cur.xl || 'Time (s)', yl: cur.yl });
     if (!cur.nospec) { if (view === 'heat') { const q = D.stft(cur.x, cur.fs, D.pow2(Math.max(32, n / 40)), 260); plot(c1, { heat: heat(q.cols, { x0: q.t0, x1: q.t1, y1: q.fmax, span: 50 }), xl: cur.xl || 'Time (s)', yl: `Frequency (${cur.fu || 'Hz'})` }); } else { const q = D.spectrum(cur.x, cur.fs), m = Math.max(...q.a.slice(1)); plot(c1, { series: [{ x: q.f.slice(1), y: q.a.slice(1).map(v => Math.max(-90, 20 * Math.log10(v / m + 1e-9))) }], xl: `Frequency (${cur.fu || 'Hz'})`, yl: 'Spectrum (dB below the highest)' }); } }
     const a = cur.answer, e = a.est; ttl.textContent = a.title;
     if (a.kind === 'image') { ims.replaceChildren(...a.images.map(q => { const k = el('canvas'); image(k, q); return el('figure', {}, k, el('figcaption', {}, q.label)); })); } else plot(c2, a);
-    say.replaceChildren(el('span', {}, e.label), el('b', {}, e.value.toLocaleString('en-US', { minimumFractionDigits: e.digits, maximumFractionDigits: e.digits }) + (e.unit ? ' ' + e.unit : '')), el('span', {}, e.note || (e.truth !== undefined ? `put in: ${e.truth.toLocaleString('en-US', { maximumFractionDigits: 3 })}${e.unit ? ' ' + e.unit : ''}` : '')));
+    say.replaceChildren(el('span', {}, e.label), el('b', {}, e.value.toLocaleString('en-US', { minimumFractionDigits: e.digits, maximumFractionDigits: e.digits }) + (e.unit ? ' ' + e.unit : '')), el('span', {}, e.note || (e.truth !== undefined ? `put in: ${e.truth.toLocaleString('en-US', { maximumFractionDigits: 3 })}${e.unit ? ' ' + e.unit : ''}` : ''))); on?.(cur);
   };
   const seg = cur => el('div', { class: 'seg', role: 'group', 'aria-label': 'View' }, [['line', 'Spectrum'], ['heat', 'Over time']].map(([v, t]) => el('button', { type: 'button', 'aria-pressed': String(v === view), onclick: e => { view = v; for (const b of e.target.parentNode.children) b.setAttribute('aria-pressed', String(b === e.target)); draw(); } }, t)));
-  const play = d.audio ? el('button', { type: 'button', class: 'btn', onclick: () => { ctx ||= new AudioContext(); if (src) { try { src.stop(); } catch { /* already ended */ } } const m = Math.max(...cur.x.map(Math.abs)) || 1, k = ctx.createBuffer(1, cur.x.length, cur.fs); k.copyToChannel(Float32Array.from(cur.x, v => 0.5 * v / m), 0); src = ctx.createBufferSource(); src.buffer = k; src.connect(ctx.destination); src.start(); } }, 'Listen') : null;
-  host.append(controls(d.params, s, draw), el('div', { class: 'fl' }, el('div', {}, el('div', { class: 'bar' }, el('h3', {}, 'The signal'), play), c0, ...(f.id === 'ct' ? [] : [el('div', { class: 'bar' }, el('h3', {}, 'Its frequencies'), seg()), c1])), el('div', { class: 'ans' }, ttl, d.make(s).answer.kind === 'image' ? ims : c2, say)));
+  const hear = el('button', { type: 'button', class: 'btn', onclick: () => play(f.id, cur) }, 'Hear it');
+  host.append(controls(d.params, s, draw), el('div', { class: 'fl' }, el('div', {}, el('div', { class: 'bar' }, el('h3', {}, 'The signal'), hear), c0, ...(f.id === 'ct' ? [] : [el('div', { class: 'bar' }, el('h3', {}, 'Its frequencies'), seg()), c1])), el('div', { class: 'ans' }, ttl, d.make(s).answer.kind === 'image' ? ims : c2, say)));
+  host.addEventListener('change', e => { if (e.target.type === 'range') fx.found(); });
   draw();
 }
