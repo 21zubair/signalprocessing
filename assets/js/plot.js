@@ -11,7 +11,7 @@ export function ticks(a, b, n) {
 export const num = v => { const a = Math.abs(v); return !a ? '0' : a >= 1e7 || a < 1e-4 ? v.toExponential(1).replace('e+', 'e') : a >= 1000 ? Math.round(v).toLocaleString('en-US') : String(+v.toPrecision(3)); };
 function setup(c, o) {
   const w = c.clientWidth || 300, h = c.clientHeight || 200, d = Math.min(3, devicePixelRatio || 1); c.width = w * d; c.height = h * d;
-  const g = c.getContext('2d'); g.scale(d, d); g.clearRect(0, 0, w, h); g.font = '500 13px Barlow, sans-serif'; g.lineJoin = 'round';
+  const g = c.getContext('2d'); g.scale(d, d); g.clearRect(0, 0, w, h); g.font = '12.5px ' + getComputedStyle(c).fontFamily; g.lineJoin = 'round';
   return { g, w, h };
 }
 export function plot(c, o) {
@@ -63,7 +63,7 @@ function draw(c) {
   }
 }
 /* Colour scale for spectrograms: paper to ink through the accent, readable in both looks. */
-const ramp = () => document.documentElement.dataset.theme === 'night' ? [[8, 26, 67], [12, 62, 160], [26, 128, 255], [120, 214, 255], [255, 255, 255]] : [[237, 245, 255], [160, 205, 255], [47, 155, 255], [11, 80, 235], [8, 24, 92]];
+const ramp = () => document.documentElement.dataset.theme === 'dark' ? [[13, 17, 23], [12, 45, 107], [31, 111, 235], [121, 192, 255], [255, 255, 255]] : [[246, 248, 250], [182, 227, 255], [84, 174, 255], [9, 105, 218], [3, 37, 99]];
 export const colour = (v, R) => { const q = Math.min(0.9999, Math.max(0, v)) * (R.length - 1), i = Math.floor(q), f = q - i; return [0, 1, 2].map(k => R[i][k] + f * (R[i + 1][k] - R[i][k])); };
 /* cols[time][frequency]; shown over `span` decibels below the maximum. */
 export function heat(cols, { x0, x1, y0 = 0, y1, span = 60, linear = false }) {

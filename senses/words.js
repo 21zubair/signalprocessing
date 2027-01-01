@@ -1,7 +1,7 @@
 // What can be said, and what it does. Also the small sound tools: finding a word in the microphone signal, and comparing it with words that you taught it.
 export const SAY = {
   open: ['open', 'open it', 'take apart'], close: ['close', 'close it', 'put together'], hear: ['play', 'play it', 'listen'], stop: ['stop'],
-  land: ['mountains', 'show the signal'], object: ['show the object'], holo: ['hologram'], xray: ['x ray'], solid: ['solid'], spin: ['turn around'], nearer: ['zoom in', 'closer'], farther: ['zoom out', 'go back'],
+  land: ['mountains', 'show the signal'], object: ['show the object'], holo: ['hologram'], concept: ['concept'], design: ['solid'], wire: ['wire frame', 'x ray'], spin: ['turn around'], nearer: ['zoom in', 'closer'], farther: ['zoom out', 'go back'],
   next: ['next field'], last: ['last field'], loud: ['sound on'], quiet: ['sound off'], names: ['show the names'], nonames: ['hide the names'], reset: ['reset'], enter: ['step inside'], home: ['go home'] };
 export const TALK = 'the a and is it to of in i we you he she they that this what how are was not on for with have at be your my please after time now will would can could about there here very good well nice today again book call brother hello weather table three yes no okay so then see look one two people thing know think because when where from by her him his our if but all some more day going come say said make has had work months evening morning fails bearing engine'.split(' ');
 const flat = Object.entries(SAY).flatMap(([a, l]) => l.map(w => [w, a]));

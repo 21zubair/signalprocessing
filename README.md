@@ -4,9 +4,13 @@ Signal processing in every field that uses it, from tides to gamma rays.
 
 **Site:** https://21zubair.github.io/signalprocessing/
 
-![The start page: a ring of holograms on a blue sky, with a dial to tune through the fields](docs/home.jpg)
+![The start page: a ring of 3D objects on white, with a dial to tune through the fields](docs/home.jpg)
 
-![One field: the quantum computer as a hologram with named parts](docs/field.jpg)
+![One field: the quantum computer as a coloured concept model with named parts](docs/field.jpg)
+
+![A ball bearing as 3D design, with its edges](docs/design.jpg)
+
+![Ship, sound beam and whale as a wireframe](docs/wireframe.jpg)
 
 ![A hand in front of the camera becomes a hologram and points at an electrode](docs/hands.jpg)
 
@@ -15,7 +19,7 @@ Signal processing in every field that uses it, from tides to gamma rays.
 | Part | What is in it | Where |
 |---|---|---|
 | Fields | 29 fields: heart, brain, speech, whales, machines, power grid, radar, MRI, X-rays, qubits, genes and more. Each has a simulated signal, the calculation of a specialist, the usual mistake and links to real data | `data/fields.json`, `assets/js/signals.js` |
-| Holograms | 29 models to turn, take apart and see as hologram, X-ray or solid. The signal runs through the scene and can be seen as a landscape | `holo/` |
+| Holograms | 29 models to turn and take apart, in four views: Concept (coloured materials in studio light), 3D design (the same with edges), Wireframe and Hologram. Colours and materials are in `holo/colours.js`. The signal runs through the scene and can be seen as a landscape | `holo/` |
 | Sound | Every signal can be heard, sped up or slowed down into the range of our ears; effects and quiet music are calculated in the browser | `assets/js/sound.js`, `assets/js/music.js` |
 | Hands, eyes, voice | Turn, open and change the holograms with hand signs, with your eyes or by voice; record your own signs and words. Camera and microphone open only after a click, and everything is computed on the device | `senses/` |
 | Course | 16 chapters from sampling to honest testing, each with a live lab, a worked example, a question and a Python program | `content/`, `data/course.json`, `assets/js/labs.js` |
@@ -50,7 +54,7 @@ The tests check that each field finds the value that was put in, that filters, s
 
 1. Describe it in `data/fields.json`. `lo` and `hi` are the band in hertz and decide its place and colour on the map.
 2. Add a function with the same id in `assets/js/signals.js`. It returns the signal and an `answer` with the estimated and the true value.
-3. Build its hologram in `holo/models.js` from the shapes in `holo/kit.js`: `m.s(name, …)` for the body, `m.p(name, …)` for the parts that sense or carry the signal.
+3. Build its hologram in `holo/models.js` from the shapes in `holo/kit.js`: `m.s(name, …)` for the body, `m.p(name, …)` for the parts that sense or carry the signal. Give each part a colour and a material in `holo/colours.js`.
 4. Add a case in `tests/signals.test.js` and run the tests.
 
 ## Change a chapter
