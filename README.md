@@ -4,9 +4,9 @@ Signal processing in every field that uses it, from tides to gamma rays.
 
 **Site:** https://21zubair.github.io/signalprocessing/
 
-![The start page: a ring of 3D objects on white, with a dial to tune through the fields](docs/home.jpg)
+![The start page: a wrist gadget with a dial, 29 objects in a half circle around it, and the chosen one above the watch](docs/home.jpg)
 
-![One field: the quantum computer as a coloured concept model with named parts](docs/field.jpg)
+![One field: the quantum computer in ink lines, with named parts](docs/field.jpg)
 
 ![A ball bearing as 3D design, with its edges](docs/design.jpg)
 
@@ -19,7 +19,9 @@ Signal processing in every field that uses it, from tides to gamma rays.
 | Part | What is in it | Where |
 |---|---|---|
 | Fields | 29 fields: heart, brain, speech, whales, machines, power grid, radar, MRI, X-rays, qubits, genes and more. Each has a simulated signal, the calculation of a specialist, the usual mistake and links to real data | `data/fields.json`, `assets/js/signals.js` |
-| Holograms | 29 models to turn and take apart, in four views: Concept (coloured materials in studio light), 3D design (the same with edges), Wireframe and Hologram. Colours and materials are in `holo/colours.js`. The signal runs through the scene and can be seen as a landscape | `holo/` |
+| Start page | An original wrist gadget with a dial. All 29 objects stand around it; the chosen one comes apart, flies over and locks together above the watch. Press the watch to step inside | `holo/watch.js` |
+| Objects | 29 models to turn and take apart, in five views: Manga (ink lines, dot shading, one accent colour), Concept (coloured materials in studio light), 3D design (the same with edges), Wireframe and Hologram. Ink lines are in `holo/manga.js`, colours and materials in `holo/colours.js`. The signal runs through the scene and can be seen as a landscape | `holo/` |
+| Looks | Stealth (the first look: dark, a torch follows the pointer), GitHub bright, GitHub dark, Blue sky | `assets/css/site.css` |
 | Sound | Off at first. Small effects for the buttons and quiet music, both calculated in the browser | `assets/js/sound.js`, `assets/js/music.js` |
 | Hands, eyes, voice | Turn, open and change the holograms with hand signs, with your eyes or by voice; record your own signs and words. Camera and microphone open only after a click, and everything is computed on the device | `senses/` |
 | Course | 16 chapters from sampling to honest testing, each with a live lab, a worked example, a question and a Python program | `content/`, `data/course.json`, `assets/js/labs.js` |

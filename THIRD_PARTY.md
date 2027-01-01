@@ -6,6 +6,7 @@
 | marked | `assets/vendor/marked.esm.js` | MIT |
 | three.js | `assets/vendor/three/` | MIT |
 | Barlow | `assets/fonts/` | SIL Open Font License 1.1 |
+| Bungee (The Bungee Project Authors) | `assets/fonts/` | SIL Open Font License 1.1 |
 | Spline Sans Mono | `assets/fonts/` | SIL Open Font License 1.1 |
 
 ## Hand, eye and voice recognition
