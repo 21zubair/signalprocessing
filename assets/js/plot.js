@@ -32,7 +32,7 @@ function draw(c) {
   }
   if (x1 === x0) x1 = x0 + 1; if (y1 === y0) y1 = y0 + 1;
   const ty = o.noy ? [] : ticks(y0, y1, h < 150 ? 3 : 5), ly = Math.max(0, ...ty.map(v => g.measureText(num(v)).width)) + 10, L = o.bare ? 0 : ly, T = o.bare ? 2 : 22, B = h - (o.bare ? 2 : 38), R = w - (o.bare ? 0 : 10);
-  const X = v => L + (v - x0) / (x1 - x0) * (R - L), Y = v => B - (v - y0) / (y1 - y0) * (B - T);
+  c._at = p => x0 + (Math.min(R, Math.max(L, p)) - L) / (R - L) * (x1 - x0); const X = v => L + (v - x0) / (x1 - x0) * (R - L), Y = v => B - (v - y0) / (y1 - y0) * (B - T);
   if (!o.bare) {
     g.lineWidth = 1; g.strokeStyle = line; g.fillStyle = mut; g.textBaseline = 'middle'; g.textAlign = 'right';
     for (const v of ty) { const y = Math.round(Y(v)) + 0.5; g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); g.fillText(num(v), L - 6, y); }
