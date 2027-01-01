@@ -250,5 +250,527 @@
   "rate": "ratings",
   "access": "Free with terms, no redistribution",
   "field": "recsys"
+ },
+ {
+  "id": "d-crops-plantvillage",
+  "name": "PlantVillage",
+  "url": "https://github.com/spMohanty/PlantVillage-Dataset",
+  "what": "54,000 photos of healthy and diseased leaves, 14 crops",
+  "rate": "256 x 256 pixels",
+  "access": "Open",
+  "field": "crops"
+ },
+ {
+  "id": "d-crops-agriculturevis",
+  "name": "Agriculture-Vision",
+  "url": "https://www.agriculture-vision.com/",
+  "what": "Aerial pictures of fields with outlines of weeds, water and damage",
+  "rate": "10 cm per pixel",
+  "access": "On request",
+  "field": "crops"
+ },
+ {
+  "id": "d-quiet-esc50",
+  "name": "ESC-50",
+  "url": "https://github.com/karolpiczak/ESC-50",
+  "what": "2000 environmental sounds in 50 classes",
+  "rate": "44.1 kHz",
+  "access": "CC BY-NC",
+  "field": "quiet"
+ },
+ {
+  "id": "d-quiet-demandnoiseinm",
+  "name": "DEMAND: noise in many places",
+  "url": "https://zenodo.org/records/1227121",
+  "what": "Background noise of homes, streets, offices and vehicles with 16 channels",
+  "rate": "48 kHz",
+  "access": "Open",
+  "field": "quiet"
+ },
+ {
+  "id": "d-quiet-dnschallenge",
+  "name": "DNS Challenge",
+  "url": "https://github.com/microsoft/DNS-Challenge",
+  "what": "Clean speech, noise and room responses for speech enhancement",
+  "rate": "16 and 48 kHz",
+  "access": "Open",
+  "field": "quiet"
+ },
+ {
+  "id": "d-bridge-z24bridgebench",
+  "name": "Z24 bridge benchmark",
+  "url": "https://bwk.kuleuven.be/bwm/z24",
+  "what": "A Swiss bridge, recorded for a year and then damaged step by step",
+  "rate": "100 Hz",
+  "access": "On request",
+  "field": "bridge"
+ },
+ {
+  "id": "d-bridge-sdnet2018crack",
+  "name": "SDNET2018 cracks",
+  "url": "https://digitalcommons.usu.edu/all_datasets/48/",
+  "what": "56,000 pictures of cracked and sound concrete",
+  "rate": "256 x 256 pixels",
+  "access": "CC BY",
+  "field": "bridge"
+ },
+ {
+  "id": "d-grid-ukdale",
+  "name": "UK-DALE",
+  "url": "https://jack-kelly.com/data/",
+  "what": "Power of whole houses and single devices, up to several years",
+  "rate": "16 kHz and 1/6 Hz",
+  "access": "Open",
+  "field": "grid"
+ },
+ {
+  "id": "d-grid-plaid",
+  "name": "PLAID",
+  "url": "https://figshare.com/articles/dataset/PLAID_2014/11605074",
+  "what": "Voltage and current of household devices at switch-on",
+  "rate": "30 kHz",
+  "access": "Open",
+  "field": "grid"
+ },
+ {
+  "id": "d-motor-brokenrotorbar",
+  "name": "Broken rotor bars",
+  "url": "https://ieee-dataport.org/open-access/experimental-database-detecting-and-diagnosing-rotor-broken-bar-three-phase-induction",
+  "what": "Currents, voltages and vibration of a motor with 0 to 4 broken bars",
+  "rate": "50 kHz and 7.6 kHz",
+  "access": "Open",
+  "field": "motor"
+ },
+ {
+  "id": "d-motor-paderbornbeari",
+  "name": "Paderborn bearing data",
+  "url": "https://mb.uni-paderborn.de/kat/forschung/kat-datacenter/bearing-datacenter",
+  "what": "Motor current and vibration for real and artificial bearing damage",
+  "rate": "64 kHz",
+  "access": "CC BY-NC",
+  "field": "motor"
+ },
+ {
+  "id": "d-machine-mfptbearingdat",
+  "name": "MFPT bearing data",
+  "url": "https://www.mfpt.org/fault-data-sets/",
+  "what": "Bearings with outer and inner ring faults at several loads",
+  "rate": "48.8 and 97.7 kHz",
+  "access": "Open",
+  "field": "machine"
+ },
+ {
+  "id": "d-machine-nasaprognostic",
+  "name": "NASA prognostics repository",
+  "url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/",
+  "what": "Engines (C-MAPSS), bearings run to failure, milling and more",
+  "rate": "various",
+  "access": "Open",
+  "field": "machine"
+ },
+ {
+  "id": "d-machine-mimiisoundsofm",
+  "name": "MIMII: sounds of machines",
+  "url": "https://zenodo.org/records/3384388",
+  "what": "Valves, pumps, fans and slide rails, healthy and faulty, in factory noise",
+  "rate": "16 kHz, 8 channels",
+  "access": "CC BY-SA",
+  "field": "machine"
+ },
+ {
+  "id": "d-wind-kelmarshwindfa",
+  "name": "Kelmarsh wind farm",
+  "url": "https://zenodo.org/records/5841834",
+  "what": "Control system data and events of six turbines",
+  "rate": "10 minutes",
+  "access": "CC BY",
+  "field": "wind"
+ },
+ {
+  "id": "d-wind-lahautebornewi",
+  "name": "La Haute Borne wind farm",
+  "url": "https://opendata-renewables.engie.com/",
+  "what": "Control system data of turbines in France",
+  "rate": "10 minutes",
+  "access": "Open",
+  "field": "wind"
+ },
+ {
+  "id": "d-battery-seversonbatter",
+  "name": "Severson battery cycling",
+  "url": "https://data.matr.io/1/",
+  "what": "124 fast charged cells, cycled to the end of life",
+  "rate": "every few seconds",
+  "access": "CC BY",
+  "field": "battery"
+ },
+ {
+  "id": "d-battery-calcebatteryda",
+  "name": "CALCE battery data",
+  "url": "https://calce.umd.edu/battery-data",
+  "what": "Cells with different chemistry, temperature and load",
+  "rate": "various",
+  "access": "Open",
+  "field": "battery"
+ },
+ {
+  "id": "d-pipe-leakdb",
+  "name": "LeakDB",
+  "url": "https://zenodo.org/records/13985057",
+  "what": "Simulated leaks in water networks",
+  "rate": "30 minutes",
+  "access": "Open",
+  "field": "pipe"
+ },
+ {
+  "id": "d-pipe-battledim2020",
+  "name": "BattLeDIM 2020",
+  "url": "https://zenodo.org/records/4017659",
+  "what": "Pressure and flow of a town network with real-life leaks to find",
+  "rate": "5 minutes",
+  "access": "Open",
+  "field": "pipe"
+ },
+ {
+  "id": "d-radar-radial",
+  "name": "RADIal",
+  "url": "https://github.com/valeoai/RADIal",
+  "what": "Raw automotive radar together with camera and lidar",
+  "rate": "77 GHz",
+  "access": "Research",
+  "field": "radar"
+ },
+ {
+  "id": "d-radar-nuscenes",
+  "name": "nuScenes",
+  "url": "https://www.nuscenes.org/",
+  "what": "1000 scenes with 5 radars, 6 cameras and a lidar",
+  "rate": "13 to 20 Hz",
+  "access": "CC BY-NC-SA",
+  "field": "radar"
+ },
+ {
+  "id": "d-lidar-kitti",
+  "name": "KITTI",
+  "url": "https://www.cvlibs.net/datasets/kitti/",
+  "what": "Lidar, cameras and position on German roads",
+  "rate": "10 Hz",
+  "access": "CC BY-NC-SA",
+  "field": "lidar"
+ },
+ {
+  "id": "d-lidar-usgs3dep",
+  "name": "USGS 3DEP",
+  "url": "https://www.usgs.gov/3d-elevation-program",
+  "what": "Airborne lidar of most of the United States",
+  "rate": "1 to 8 points per m²",
+  "access": "Public domain",
+  "field": "lidar"
+ },
+ {
+  "id": "d-ultra-camus",
+  "name": "CAMUS",
+  "url": "https://www.creatis.insa-lyon.fr/Challenge/camus/",
+  "what": "Heart ultrasound of 500 patients with outlines",
+  "rate": "video",
+  "access": "On registration",
+  "field": "ultra"
+ },
+ {
+  "id": "d-ultra-picmus",
+  "name": "PICMUS",
+  "url": "https://www.creatis.insa-lyon.fr/Challenge/IEEE_IUS_2016/",
+  "what": "Raw plane wave ultrasound to compare beamformers",
+  "rate": "5 MHz probe",
+  "access": "Open",
+  "field": "ultra"
+ },
+ {
+  "id": "d-gnss-cddisarchive",
+  "name": "CDDIS archive",
+  "url": "https://cddis.nasa.gov/",
+  "what": "GNSS observations, orbits and clocks of a world network",
+  "rate": "30 s and 1 Hz",
+  "access": "Free account",
+  "field": "gnss"
+ },
+ {
+  "id": "d-gnss-texbat",
+  "name": "TEXBAT",
+  "url": "https://radionavlab.ae.utexas.edu/texbat/",
+  "what": "Recorded GPS signals with spoofing attacks",
+  "rate": "25 MHz",
+  "access": "Open",
+  "field": "gnss"
+ },
+ {
+  "id": "d-nuclear-iaeanucleardat",
+  "name": "IAEA nuclear data",
+  "url": "https://www-nds.iaea.org/",
+  "what": "Gamma lines, cross sections and spectra",
+  "rate": "tables",
+  "access": "Open",
+  "field": "nuclear"
+ },
+ {
+  "id": "d-chrom-massbank",
+  "name": "MassBank",
+  "url": "https://massbank.eu/MassBank/",
+  "what": "Mass spectra of thousands of substances",
+  "rate": "spectra",
+  "access": "Open",
+  "field": "chrom"
+ },
+ {
+  "id": "d-chrom-metabolights",
+  "name": "MetaboLights",
+  "url": "https://www.ebi.ac.uk/metabolights/",
+  "what": "Raw chromatography and NMR data of published studies",
+  "rate": "various",
+  "access": "Open",
+  "field": "chrom"
+ },
+ {
+  "id": "d-qubit-surfacecodedat",
+  "name": "Surface code data of Google",
+  "url": "https://zenodo.org/records/13273331",
+  "what": "Measured errors of a quantum memory below the threshold",
+  "rate": "per cycle",
+  "access": "CC BY",
+  "field": "qubit"
+ },
+ {
+  "id": "d-finance-fred",
+  "name": "FRED",
+  "url": "https://fred.stlouisfed.org/",
+  "what": "Hundreds of thousands of economic series",
+  "rate": "daily to yearly",
+  "access": "Open",
+  "field": "finance"
+ },
+ {
+  "id": "d-finance-fi2010orderboo",
+  "name": "FI-2010 order book",
+  "url": "https://etsin.fairdata.fi/dataset/73eb48d7-4dbc-4a10-a52a-da745b47a649",
+  "what": "Limit order book of five Finnish shares for ten days",
+  "rate": "event by event",
+  "access": "CC BY",
+  "field": "finance"
+ },
+ {
+  "id": "d-codec-kodakimages",
+  "name": "Kodak images",
+  "url": "https://r0k.us/graphics/kodak/",
+  "what": "24 uncompressed photos, the classic test of codecs",
+  "rate": "768 x 512 pixels",
+  "access": "Free use",
+  "field": "codec"
+ },
+ {
+  "id": "d-codec-xiphorgtestmed",
+  "name": "Xiph.org test media",
+  "url": "https://media.xiph.org/video/derf/",
+  "what": "Uncompressed video clips",
+  "rate": "up to 60 Hz",
+  "access": "mostly open",
+  "field": "codec"
+ },
+ {
+  "id": "d-language-thepileandcomm",
+  "name": "The Pile and Common Crawl",
+  "url": "https://commoncrawl.org/",
+  "what": "Text of billions of web pages",
+  "rate": "monthly",
+  "access": "Terms of use",
+  "field": "language"
+ },
+ {
+  "id": "d-language-squad",
+  "name": "SQuAD",
+  "url": "https://rajpurkar.github.io/SQuAD-explorer/",
+  "what": "100,000 questions with answers in Wikipedia articles",
+  "rate": "text",
+  "access": "CC BY-SA",
+  "field": "language"
+ },
+ {
+  "id": "d-robot-openxembodimen",
+  "name": "Open X-Embodiment",
+  "url": "https://robotics-transformer-x.github.io/",
+  "what": "A million robot trajectories from 22 kinds of robots",
+  "rate": "3 to 50 Hz",
+  "access": "Open",
+  "field": "robot"
+ },
+ {
+  "id": "d-robot-d4rl",
+  "name": "D4RL",
+  "url": "https://github.com/Farama-Foundation/D4RL",
+  "what": "Recorded experience for offline reinforcement learning",
+  "rate": "steps",
+  "access": "Open",
+  "field": "robot"
+ },
+ {
+  "id": "d-drive-waymoopendatas",
+  "name": "Waymo Open Dataset",
+  "url": "https://waymo.com/open/",
+  "what": "Lidar, cameras and labelled objects of thousands of drives",
+  "rate": "10 Hz",
+  "access": "Research",
+  "field": "drive"
+ },
+ {
+  "id": "d-drive-bdd100k",
+  "name": "BDD100K",
+  "url": "https://bdd-data.berkeley.edu/",
+  "what": "100,000 videos of driving with lanes and objects",
+  "rate": "30 Hz",
+  "access": "Research",
+  "field": "drive"
+ },
+ {
+  "id": "d-eeg-tuheegcorpus",
+  "name": "TUH EEG Corpus",
+  "url": "https://isip.piconepress.com/projects/nedc/html/tuh_eeg/",
+  "what": "The largest open collection of clinical EEG, with seizures",
+  "rate": "250 Hz and more",
+  "access": "Free account",
+  "field": "eeg"
+ },
+ {
+  "id": "d-eeg-bncihorizon202",
+  "name": "BNCI Horizon 2020",
+  "url": "https://bnci-horizon-2020.eu/database/data-sets",
+  "what": "Classic brain-computer interface contests",
+  "rate": "250 Hz and more",
+  "access": "Open",
+  "field": "eeg"
+ },
+ {
+  "id": "d-ecg-ptbxl",
+  "name": "PTB-XL",
+  "url": "https://physionet.org/content/ptb-xl/",
+  "what": "21,800 clinical ECGs with 12 leads and diagnoses",
+  "rate": "500 Hz",
+  "access": "CC BY",
+  "field": "ecg"
+ },
+ {
+  "id": "d-emg-grabmyo",
+  "name": "GRABMyo",
+  "url": "https://physionet.org/content/grabmyo/",
+  "what": "Forearm and wrist EMG of 43 people, 17 gestures, three days",
+  "rate": "2048 Hz",
+  "access": "CC BY",
+  "field": "emg"
+ },
+ {
+  "id": "d-ppg-wesad",
+  "name": "WESAD",
+  "url": "https://archive.ics.uci.edu/dataset/465/wesad+wearable+stress+and+affect+detection",
+  "what": "Chest and wrist sensors during calm, stress and fun",
+  "rate": "4 to 700 Hz",
+  "access": "CC BY",
+  "field": "ppg"
+ },
+ {
+  "id": "d-speech-commonvoice",
+  "name": "Common Voice",
+  "url": "https://commonvoice.mozilla.org/datasets",
+  "what": "Spoken sentences in more than 100 languages",
+  "rate": "48 kHz",
+  "access": "CC0",
+  "field": "speech"
+ },
+ {
+  "id": "d-speech-icbhilungsound",
+  "name": "ICBHI lung sounds",
+  "url": "https://bhichallenge.med.auth.gr/",
+  "what": "920 recordings of 126 patients with crackles and wheezes",
+  "rate": "4 to 44.1 kHz",
+  "access": "Open",
+  "field": "speech"
+ },
+ {
+  "id": "d-spike-allenbrainobse",
+  "name": "Allen Brain Observatory",
+  "url": "https://portal.brain-map.org/",
+  "what": "Neuropixels and imaging of the visual system of mice",
+  "rate": "30 kHz",
+  "access": "Terms of use",
+  "field": "spike"
+ },
+ {
+  "id": "d-seis-earthscopedata",
+  "name": "EarthScope data",
+  "url": "https://www.earthscope.org/data/",
+  "what": "Seismic and geodetic records of the world",
+  "rate": "up to 200 Hz",
+  "access": "Open",
+  "field": "seis"
+ },
+ {
+  "id": "d-image-eurosat",
+  "name": "EuroSAT",
+  "url": "https://github.com/phelber/EuroSAT",
+  "what": "27,000 satellite pictures in ten land classes",
+  "rate": "10 m, 13 bands",
+  "access": "MIT",
+  "field": "image"
+ },
+ {
+  "id": "d-mri-openneuro",
+  "name": "OpenNeuro",
+  "url": "https://openneuro.org/",
+  "what": "MRI, EEG and MEG of more than a thousand studies",
+  "rate": "various",
+  "access": "CC0",
+  "field": "mri"
+ },
+ {
+  "id": "d-ct-thecancerimagi",
+  "name": "The Cancer Imaging Archive",
+  "url": "https://www.cancerimagingarchive.net/",
+  "what": "CT, MRI and PET of cancer patients",
+  "rate": "images",
+  "access": "mostly open",
+  "field": "ct"
+ },
+ {
+  "id": "d-music-musdb18",
+  "name": "MUSDB18",
+  "url": "https://sigsep.github.io/datasets/musdb.html",
+  "what": "150 songs with separate voice, drums, bass and the rest",
+  "rate": "44.1 kHz",
+  "access": "Research",
+  "field": "music"
+ },
+ {
+  "id": "d-cyber-unswnb15",
+  "name": "UNSW-NB15",
+  "url": "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+  "what": "Normal traffic and nine kinds of attacks",
+  "rate": "flows",
+  "access": "Research",
+  "field": "cyber"
+ },
+ {
+  "id": "d-digits-mnistintheemni",
+  "name": "MNIST in the EMNIST collection",
+  "url": "https://www.nist.gov/itl/products-and-services/emnist-dataset",
+  "what": "Handwritten digits and letters",
+  "rate": "28 x 28 pixels",
+  "access": "Public domain",
+  "field": "digits"
+ },
+ {
+  "id": "d-imu-wisdm",
+  "name": "WISDM",
+  "url": "https://archive.ics.uci.edu/dataset/507/wisdm+smartphone+and+smartwatch+activity+and+biometrics+dataset",
+  "what": "18 activities of 51 people with phone and watch",
+  "rate": "20 Hz",
+  "access": "CC BY",
+  "field": "imu"
  }
 ]

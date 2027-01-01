@@ -24,3 +24,7 @@ The controls in `senses/`, the 3D kit (`holo/kit.js`), the hologram material (`h
 ## Anatomy
 
 The shapes in `holo/anatomy/*.bin` are made from BodyParts3D, © The Database Center for Life Science, licensed under [CC Attribution-Share Alike 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en). They were read from the copy at https://github.com/Kevin-Mattheus-Moerman/BodyParts3D. Changes: fewer triangles, parts joined into groups, vessels near the heart cut, packed with `tools/anatomy/pack.py`. These files are shared under the same licence, not under the licence of the rest of this site. Paper: N. Mitsuhashi et al., BodyParts3D: 3D structure database for anatomical concepts, Nucleic Acids Research 37, 2009.
+
+## News
+
+The lists in `data/live/` hold titles, authors, dates and links, not the works themselves. Sources: arXiv, Crossref, Europe PMC, Zenodo, Hugging Face, GitHub, and the competition list of [ML Contests](https://mlcontests.com/). Works belong to their authors. Thank you to arXiv for use of its open access interoperability.

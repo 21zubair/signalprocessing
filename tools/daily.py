@@ -258,6 +258,19 @@ def classics():
     print("Classics:", sum(len(v) for v in doc["top"].values()), "most cited,", sum(bool(v) for v in doc["links"].values()), "of", len(doc["links"]), "history papers found. Not found:", [t for t, v in doc["links"].items() if not v])
 
 
+def links():
+    """Do the addresses in our own lists still answer? Prints those that do not."""
+    L = [(d["name"], d["url"]) for d in json.loads((ROOT / "data/datasets.json").read_text("utf-8"))]; c = json.loads((ROOT / "data/competitions.json").read_text("utf-8")); L += [(x["n"], x["u"]) for x in c["items"] + c["places"]]
+    def one(x):
+        try:
+            get(x[1], 2, 3, Accept="text/html"); return None
+        except Exception as e:
+            return f"{x[0]}: {x[1]} ({str(e)[:60]})"
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        bad = [b for b in pool.map(one, L) if b]
+    print(f"Links: {len(L) - len(bad)} of {len(L)} answer. Without an answer (some sites only refuse robots):", *bad, sep="\n  ")
+
+
 def feeds():
     """News feeds that any feed reader can follow."""
     FEEDS.mkdir(exist_ok=True); L = load("papers.json", {"papers": []})["papers"]; E = html.escape
@@ -270,9 +283,9 @@ def feeds():
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--days", type=int, default=10); a.add_argument("--only", default=""); o = a.parse_args()
-    jobs = {"papers": lambda: papers(o.days), "datasets": lambda: datasets(o.days), "code": code, "contests": contests, "classics": classics}
+    jobs = {"papers": lambda: papers(o.days), "datasets": lambda: datasets(o.days), "code": code, "contests": contests, "classics": classics, "links": links}
     for n, job in jobs.items():
-        if o.only and n not in o.only.split(",") or not o.only and n in ("classics", "code") and TODAY.weekday() != 6 and (LIVE / f"{n}.json").exists():
+        if o.only and n not in o.only.split(",") or not o.only and n in ("classics", "code", "links") and TODAY.weekday() != 6 and (n == "links" or (LIVE / f"{n}.json").exists()):
             continue                # programs and classics change slowly: on Sundays
         try:
             job()

@@ -1,0 +1,890 @@
+{
+"signal": [
+[
+"Which of these is a signal?",
+"Room temperature written down every minute",
+"The colour of a wall",
+"The name of a sensor",
+"A signal is a quantity that changes and can be recorded."
+],
+[
+"A sine has a period of 0.02 s. Its frequency is…",
+"50 Hz",
+"20 Hz",
+"0.02 Hz",
+"Frequency is one divided by the period."
+],
+[
+"What does the amplitude describe?",
+"How far the value swings",
+"How often it repeats",
+"When it began",
+"Amplitude is size, frequency is how often, phase is where in the cycle."
+],
+[
+"A hand clap has a spectrum that is…",
+"wide",
+"a single line",
+"empty",
+"Short events need many frequencies."
+],
+[
+"Two recordings of the same noise are…",
+"different in detail but alike in their statistics",
+"equal sample by sample",
+"without any power",
+"Noise is described by averages, not by single values."
+]
+],
+"sampling": [
+[
+"You want to record up to 400 Hz. The sampling rate must be…",
+"above 800 Hz",
+"above 400 Hz",
+"exactly 400 Hz",
+"More than twice the highest frequency."
+],
+[
+"A 70 Hz tone is sampled at 100 Hz. It appears at…",
+"30 Hz",
+"70 Hz",
+"50 Hz",
+"100 minus 70 is 30."
+],
+[
+"What prevents aliasing?",
+"A low-pass filter before the converter",
+"A longer record",
+"More bits",
+"After sampling the false tone cannot be told from a real one."
+],
+[
+"Aliasing can be repaired later by…",
+"nothing",
+"a digital filter",
+"a longer FFT",
+"The information is lost when the sample is taken."
+],
+[
+"A wheel in a film turns backwards because of…",
+"too few pictures per second",
+"a slow shutter only",
+"the colour of the wheel",
+"It is aliasing in time."
+]
+],
+"quantization": [
+[
+"One more bit improves the signal to noise ratio by about…",
+"6 dB",
+"1 dB",
+"20 dB",
+"Each bit halves the step."
+],
+[
+"An ideal 12-bit converter reaches about…",
+"74 dB",
+"24 dB",
+"120 dB",
+"6.02 times 12 plus 1.76."
+],
+[
+"What happens when the signal exceeds the range?",
+"It is clipped and harmonics appear",
+"It is scaled automatically",
+"Nothing",
+"Use the range well, but leave a margin."
+],
+[
+"Dither is…",
+"a little noise added before rounding",
+"a kind of window",
+"a sampling error",
+"It turns distortion into harmless noise."
+],
+[
+"A tiny signal in a large range suffers because…",
+"it uses only a few steps",
+"its frequency changes",
+"it is sampled too fast",
+"Amplify before converting."
+]
+],
+"systems": [
+[
+"What describes a linear, time-invariant system completely?",
+"Its impulse response",
+"Its price",
+"Its largest output",
+"Every input is a sum of shifted clicks."
+],
+[
+"Convolution in time is, in frequency,…",
+"multiplication",
+"addition",
+"division",
+"That is why filters are easy to understand in frequency."
+],
+[
+"A tone goes into such a system. The output is…",
+"a tone of the same frequency",
+"a tone of double frequency",
+"noise",
+"Only size and phase change."
+],
+[
+"A system is causal when…",
+"the output does not depend on the future",
+"it has no noise",
+"it is fast",
+"Real-time systems must be causal."
+],
+[
+"Two systems in a row have an impulse response that is…",
+"the convolution of both",
+"the sum of both",
+"the larger one",
+"And their frequency responses multiply."
+]
+],
+"fourier": [
+[
+"A record lasts 2 s. The spacing of the FFT lines is…",
+"0.5 Hz",
+"2 Hz",
+"depends only on the sampling rate",
+"One divided by the length."
+],
+[
+"The FFT is a fast way to compute the…",
+"discrete Fourier transform",
+"Laplace transform",
+"wavelet transform",
+"Same result, fewer steps."
+],
+[
+"Zero padding gives…",
+"a smoother curve but no finer resolution",
+"finer resolution",
+"less noise",
+"Only a longer record separates close tones."
+],
+[
+"What does a spectrum of magnitudes hide?",
+"When things happened",
+"How strong a tone is",
+"Which tones exist",
+"The time information sits in the phase."
+],
+[
+"For real signals the negative frequencies are…",
+"a mirror image",
+"always zero",
+"noise",
+"The spectrum is symmetric in size."
+]
+],
+"windows": [
+[
+"Leakage appears because…",
+"the record does not hold whole periods",
+"the sampling rate is too high",
+"the signal is too strong",
+"The cut ends do not fit together."
+],
+[
+"The Hann window makes the main peak…",
+"wider and the side lobes lower",
+"narrower",
+"disappear",
+"This is the price of every window."
+],
+[
+"To find a weak tone beside a strong one you take…",
+"a window with low side lobes",
+"no window",
+"a shorter record",
+"Otherwise the skirts of the strong one hide it."
+],
+[
+"To read the height of a peak exactly you take…",
+"a flat top window",
+"a rectangular window",
+"a random window",
+"Its top is broad and flat."
+],
+[
+"After windowing the amplitude must be…",
+"corrected by the mean of the window",
+"left alone",
+"squared",
+"The window has removed part of the signal."
+]
+],
+"filters": [
+[
+"Which filter removes slow drift?",
+"High-pass",
+"Low-pass",
+"Band-pass above the signal",
+"It keeps what changes fast."
+],
+[
+"An FIR filter with symmetric coefficients has…",
+"the same delay for all frequencies",
+"no delay",
+"feedback",
+"This is called linear phase."
+],
+[
+"An IIR filter compared with FIR usually needs…",
+"fewer coefficients",
+"more coefficients",
+"no design",
+"Feedback makes it efficient, and possibly unstable."
+],
+[
+"Filtering forwards and backwards gives…",
+"no phase shift",
+"half the noise only",
+"a causal filter",
+"It needs the whole record, so it does not work live."
+],
+[
+"A very narrow filter…",
+"rings for a long time",
+"reacts at once",
+"has no delay",
+"Narrow in frequency means long in time."
+]
+],
+"noise": [
+[
+"You average 100 repeats. The noise falls by a factor of…",
+"10",
+"100",
+"2",
+"The square root of the number of repeats."
+],
+[
+"The matched filter is the best detector for…",
+"a known shape in white noise",
+"an unknown shape",
+"coloured noise without change",
+"It is a correlation with the shape."
+],
+[
+"Cross-correlation of two microphones gives…",
+"the delay between them",
+"the temperature",
+"the sampling rate",
+"Its peak sits at the delay."
+],
+[
+"Averaging helps only if the noise is…",
+"independent from repeat to repeat",
+"louder than the signal",
+"periodic with the trigger",
+"Hum that is locked to the trigger stays."
+],
+[
+"Autocorrelation of a periodic signal has…",
+"peaks at multiples of the period",
+"one peak only",
+"no peaks",
+"That is how hidden rhythms are found."
+]
+],
+"psd": [
+[
+"Why average several spectra?",
+"One spectrum of noise scatters by 100 %",
+"To make it faster",
+"To remove the mean",
+"More averages, steadier curve."
+],
+[
+"Welch’s method cuts the record into…",
+"overlapping windowed pieces",
+"random samples",
+"two halves",
+"Then the squared spectra are averaged."
+],
+[
+"More and shorter pieces give…",
+"less scatter and poorer resolution",
+"less scatter and better resolution",
+"more scatter",
+"You trade one for the other."
+],
+[
+"The unit of a power spectral density of a voltage is…",
+"V²/Hz",
+"V",
+"Hz",
+"Power per hertz of bandwidth."
+],
+[
+"The area under the density equals…",
+"the variance",
+"the peak value",
+"the length",
+"This is Parseval’s theorem."
+]
+],
+"timefreq": [
+[
+"A spectrogram shows…",
+"frequency against time",
+"amplitude against frequency only",
+"phase against time",
+"It is a row of short spectra."
+],
+[
+"A longer window gives…",
+"finer frequency, coarser time",
+"finer time",
+"both finer",
+"The uncertainty relation."
+],
+[
+"For a short click you choose…",
+"a short window",
+"a long window",
+"no window",
+"It must be located in time."
+],
+[
+"A chirp in a spectrogram is…",
+"a slanted line",
+"a horizontal line",
+"a dot",
+"Its frequency changes with time."
+],
+[
+"The product of both resolutions…",
+"has a lower limit",
+"can be made zero",
+"depends on the computer",
+"No method escapes it, it only distributes it."
+]
+],
+"wavelets": [
+[
+"At high frequencies wavelets use…",
+"short windows",
+"long windows",
+"no windows",
+"Good timing where things are quick."
+],
+[
+"The scale of a wavelet is related to…",
+"one over frequency",
+"amplitude",
+"noise",
+"Large scale, low frequency."
+],
+[
+"Wavelet denoising sets to zero…",
+"small coefficients",
+"large coefficients",
+"every second sample",
+"Noise spreads over many small ones."
+],
+[
+"The discrete wavelet transform is computed with…",
+"a tree of filters",
+"a matrix inverse",
+"random numbers",
+"Low-pass, high-pass, keep every second sample."
+],
+[
+"Near the ends of the record the result is…",
+"unreliable",
+"best",
+"always zero",
+"The cone of influence marks this region."
+]
+],
+"envelope": [
+[
+"An envelope shows…",
+"how the strength of a fast wave changes",
+"the carrier frequency",
+"the sampling rate",
+"It is the slow curve around the fast one."
+],
+[
+"It is often computed with…",
+"the Hilbert transform",
+"a histogram",
+"a threshold",
+"Size of the analytic signal."
+],
+[
+"Why does a bearing fault show in the envelope spectrum?",
+"Clicks repeat and excite a resonance",
+"The shaft stops",
+"The noise is periodic",
+"The rate of the clicks is the message."
+],
+[
+"Before the envelope you should…",
+"filter the band that carries it",
+"remove the peaks",
+"lower the sampling rate to the shaft speed",
+"Otherwise other tones disturb."
+],
+[
+"AM radio sends the sound in…",
+"the amplitude",
+"the phase only",
+"the sampling rate",
+"The receiver follows the envelope."
+]
+],
+"kalman": [
+[
+"The Kalman filter repeats two steps:",
+"predict and correct",
+"cut and paste",
+"sort and count",
+"Model first, then measurement."
+],
+[
+"A very noisy sensor gives a gain that is…",
+"small",
+"large",
+"negative",
+"The filter trusts the model more."
+],
+[
+"The surprises of a good filter look like…",
+"white noise",
+"a sine",
+"a straight line",
+"Any pattern means the model misses something."
+],
+[
+"Process noise Q set too small makes the filter…",
+"slow to follow changes",
+"nervous",
+"unstable in every case",
+"It believes its model too much."
+],
+[
+"For curved motion laws people use…",
+"the extended or unscented filter",
+"a histogram",
+"a Hann window",
+"Or a particle filter."
+]
+],
+"images": [
+[
+"High spatial frequencies in an image are…",
+"edges and fine detail",
+"large even areas",
+"dark places",
+"Smooth areas are low frequency."
+],
+[
+"A median filter is good against…",
+"single wrong pixels",
+"blur",
+"low light in general",
+"It ignores extreme neighbours."
+],
+[
+"Subsampling a picture without a filter gives…",
+"moiré patterns",
+"a sharper picture",
+"more colours",
+"Aliasing in two dimensions."
+],
+[
+"Convolution with a 2D bell…",
+"blurs",
+"sharpens",
+"rotates",
+"It is a low-pass."
+],
+[
+"Tomography builds a slice from…",
+"many projections",
+"one photograph",
+"a histogram",
+"Radon’s idea of 1917."
+]
+],
+"features": [
+[
+"Kurtosis is high for…",
+"signals with rare spikes",
+"a sine",
+"a constant",
+"A sine has 1.5, a bell curve 3."
+],
+[
+"Which feature does not change with gain?",
+"Crest factor",
+"RMS",
+"Peak",
+"It is a ratio."
+],
+[
+"Scaling numbers must come from…",
+"the training data only",
+"all data",
+"the test data",
+"Otherwise the test leaks."
+],
+[
+"Too many features for few samples lead to…",
+"overfitting",
+"faster sensors",
+"lower cost",
+"Select or regularise."
+],
+[
+"Mutual information measures…",
+"any kind of dependence",
+"only straight lines",
+"the sampling rate",
+"Correlation sees only linear ties."
+]
+],
+"decision": [
+[
+"Windows of one recording in training and test…",
+"make the score too good",
+"are required",
+"do not matter",
+"The model recognises the recording."
+],
+[
+"With 99 % healthy cases, accuracy is…",
+"misleading",
+"the best measure",
+"always low",
+"“Always healthy” scores 99 %."
+],
+[
+"Split by…",
+"whatever will be new in use",
+"file size",
+"time of day only",
+"Patients, machines, places."
+],
+[
+"Recall answers the question:",
+"How many of the real events were found?",
+"How many alarms were true?",
+"How fast is it?",
+"Precision answers the second one."
+],
+[
+"Tuning on the test set is…",
+"a mistake",
+"good practice",
+"needed for small data",
+"Use a validation set."
+]
+],
+"random": [
+[
+"The spectrum of a stationary process is the Fourier transform of its…",
+"autocorrelation",
+"mean",
+"histogram",
+"Theorem of Wiener and Khinchin."
+],
+[
+"Independent samples: 4 times as many give an error of the mean that is…",
+"half as large",
+"4 times smaller",
+"equal",
+"The square root again."
+],
+[
+"If neighbours are alike, the effective number of samples is…",
+"smaller",
+"larger",
+"the same",
+"They repeat each other."
+],
+[
+"The Cramér-Rao bound is…",
+"a floor for the variance",
+"a kind of filter",
+"a window",
+"No unbiased estimator gets below it."
+],
+[
+"White noise has an autocorrelation that is…",
+"zero except at lag 0",
+"constant",
+"a sine",
+"No value knows the next one."
+]
+],
+"adaptive": [
+[
+"LMS changes its coefficients in the direction that…",
+"lowers the squared error",
+"raises the output",
+"keeps them equal",
+"Gradient descent, sample by sample."
+],
+[
+"Too large a step makes the filter…",
+"unstable",
+"slow",
+"linear",
+"There is an upper limit that depends on the input power."
+],
+[
+"Noise cancelling needs a reference that…",
+"contains the noise and not the speech",
+"contains only speech",
+"is silent",
+"Otherwise the speech is removed too."
+],
+[
+"NLMS divides the step by…",
+"the input power",
+"the number of bits",
+"the error",
+"So it does not depend on loudness."
+],
+[
+"Headphones use filtered-x LMS because…",
+"the loudspeaker path lies in between",
+"it has no delay",
+"music is periodic",
+"The filter must know that path."
+]
+],
+"arrays": [
+[
+"Sensors must be closer than…",
+"half a wavelength",
+"two wavelengths",
+"one metre",
+"Otherwise directions are confused."
+],
+[
+"8 sensors improve the ratio against independent noise by…",
+"9 dB",
+"3 dB",
+"64 dB",
+"10 log10 of 8."
+],
+[
+"Delay-and-sum works by…",
+"undoing the delays and adding",
+"multiplying all signals",
+"taking the maximum",
+"The wanted wave adds in step."
+],
+[
+"More sensors over a longer row give…",
+"a narrower beam",
+"a wider beam",
+"no change",
+"Resolution grows with the size."
+],
+[
+"MVDR keeps the wanted direction and…",
+"minimises everything else",
+"maximises noise",
+"ignores the data",
+"It needs the covariance matrix."
+]
+],
+"sparse": [
+[
+"A sparse signal has…",
+"few values that are not zero",
+"few samples",
+"no noise",
+"In a suitable basis."
+],
+[
+"Which norm pulls values to exactly zero?",
+"The sum of absolute values",
+"The sum of squares",
+"The maximum",
+"This is the lasso."
+],
+[
+"Compressed sensing needs measurements that are…",
+"mixed, for example random",
+"all at the start",
+"equal to each other",
+"Each one must see a bit of everything."
+],
+[
+"ISTA is a gradient step followed by…",
+"a soft threshold",
+"an FFT",
+"a sort",
+"Small values are cut."
+],
+[
+"If the signal is not sparse, the result is…",
+"misleading",
+"perfect",
+"faster",
+"Test the assumption first."
+]
+],
+"nets": [
+[
+"Without a bend, a deep network is…",
+"one linear layer",
+"more powerful",
+"a random generator",
+"Products of matrices are a matrix."
+],
+[
+"Backpropagation is…",
+"the chain rule",
+"a random search",
+"a kind of window",
+"Applied from the output backwards."
+],
+[
+"Training error falls, validation error rises:",
+"overfitting",
+"underfitting",
+"a good sign",
+"Stop or simplify."
+],
+[
+"For cross-entropy with a sigmoid the slope at the output is…",
+"prediction minus truth",
+"the truth alone",
+"always one",
+"That makes the code short."
+],
+[
+"The step size is too large when…",
+"the error jumps or grows",
+"the error falls slowly",
+"the network is small",
+"Lower it."
+]
+],
+"deep": [
+[
+"A convolutional layer is…",
+"a bank of learned filters",
+"a sorted list",
+"a fixed FFT",
+"The same operation as in chapter 4."
+],
+[
+"Dilation makes…",
+"the receptive field larger at no cost in weights",
+"training data larger",
+"the filter shorter",
+"It skips samples."
+],
+[
+"Attention costs time that grows with…",
+"the square of the length",
+"the logarithm",
+"nothing",
+"Every piece looks at every piece."
+],
+[
+"State space models like Mamba cost time…",
+"in proportion to the length",
+"with the cube of the length",
+"only once",
+"They carry a fixed memory."
+],
+[
+"With 300 labelled examples a good start is…",
+"features and a simple classifier",
+"a huge transformer from zero",
+"no test set",
+"Or a pre-trained model."
+]
+],
+"frontier": [
+[
+"Self-supervised learning takes its target from…",
+"the signal itself",
+"paid experts",
+"the test set",
+"For example a hidden part."
+],
+[
+"Domain shift means…",
+"training and use have different data",
+"the sampling rate is too low",
+"the labels are in another language",
+"Other machine, speed or clinic."
+],
+[
+"A risk of diffusion models in medicine is…",
+"invented detail",
+"too little colour",
+"aliasing",
+"It looks real and is not."
+],
+[
+"The value in the Bellman equation is…",
+"reward now plus discounted value later",
+"reward now only",
+"the loss of a network",
+"The future counts a little less."
+],
+[
+"An agent should compute numbers by…",
+"running code",
+"guessing",
+"copying from memory",
+"And keep a record of each step."
+]
+],
+"honest": [
+[
+"Choose the metric…",
+"before the experiment, from the use",
+"after the results",
+"by its name",
+"Otherwise one picks what looks best."
+],
+[
+"For rare events look at…",
+"precision and recall",
+"accuracy only",
+"the number of weights",
+"Accuracy hides them."
+],
+[
+"400 windows from 8 machines give about…",
+"8 independent cases",
+"400 independent cases",
+"3200 cases",
+"Windows of one machine are alike."
+],
+[
+"The best of 20 settings on the test set is…",
+"partly luck",
+"a fair estimate",
+"always worse",
+"Use a validation set."
+],
+[
+"An ablation shows…",
+"what happens without each part",
+"the speed",
+"the licence",
+"It tells which part does the work."
+]
+]
+}

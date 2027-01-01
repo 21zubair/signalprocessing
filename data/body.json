@@ -252,12 +252,20 @@
    "topic": "spike",
    "past": [
     [
+     1957,
+     "Scoville and Milner describe a patient who lost new memories together with both hippocampi."
+    ],
+    [
      1971,
      "O’Keefe and Dostrovsky describe place cells in the hippocampus."
     ],
     [
      1987,
      "Benabid’s team treats tremor with high-frequency stimulation of the thalamus."
+    ],
+    [
+     1997,
+     "Deep brain stimulation against tremor is approved in the United States."
     ],
     [
      2017,
@@ -286,6 +294,14 @@
    "lab": "eeg",
    "topic": "b-ear",
    "past": [
+    [
+     1967,
+     "Eccles, Ito and Szentágothai publish the circuit of the cerebellum."
+    ],
+    [
+     1969,
+     "David Marr proposes that this circuit learns movements."
+    ],
     [
      1971,
      "Jewett and Williston describe the brainstem response of humans."
@@ -373,12 +389,24 @@
    "topic": "b-eye",
    "past": [
     [
+     1851,
+     "Hermann von Helmholtz presents the ophthalmoscope."
+    ],
+    [
      1865,
      "Frithiof Holmgren records the response of the eye to light."
     ],
     [
      1941,
      "Lorrin Riggs introduces the contact lens electrode."
+    ],
+    [
+     1991,
+     "Huang and colleagues publish optical coherence tomography."
+    ],
+    [
+     2016,
+     "A deep network finds diabetic retinopathy in photographs of the retina."
     ]
    ]
   },
@@ -465,8 +493,16 @@
      "Robert Bárány receives the Nobel Prize for work on the balance organ."
     ],
     [
+     1963,
+     "David Robinson measures eye movements with a coil in a magnetic field."
+    ],
+    [
      1988,
      "Halmagyi and Curthoys describe the head impulse test."
+    ],
+    [
+     1994,
+     "Colebatch, Halmagyi and Skuse describe neck muscle responses to clicks."
     ]
    ]
   },
@@ -563,12 +599,20 @@
      "René Laennec invents the stethoscope."
     ],
     [
+     1842,
+     "Christian Doppler describes the frequency shift of moving sources."
+    ],
+    [
      1954,
      "Edler and Hertz record the first echocardiogram."
     ],
     [
      1976,
      "Holen and Hatle begin to estimate pressure from Doppler speed."
+    ],
+    [
+     2016,
+     "The PhysioNet challenge collects heart sounds for automatic reading."
     ]
    ]
   },
@@ -673,6 +717,10 @@
     [
      1977,
      "Raymond Murphy’s group shows lung sounds on a stretched time axis."
+    ],
+    [
+     2017,
+     "The ICBHI database offers 920 labelled recordings of lung sounds."
     ]
    ]
   },
@@ -717,6 +765,10 @@
     [
      1981,
      "Sullivan treats sleep apnoea with air pressure through a mask."
+    ],
+    [
+     1991,
+     "Smith and colleagues find the small cell group that sets the rhythm of breathing."
     ]
    ]
   },
@@ -765,6 +817,10 @@
     [
      1971,
      "Atal and Hanauer describe speech by linear prediction."
+    ],
+    [
+     2019,
+     "Anumanchipalli, Chartier and Chang turn brain signals into spoken sentences."
     ]
    ]
   },
@@ -812,6 +868,10 @@
     [
      2007,
      "Holobar and Zazula separate motor units with convolution kernel compensation."
+    ],
+    [
+     2014,
+     "The Ninapro database offers muscle signals of many hand movements."
     ]
    ]
   },
@@ -838,8 +898,16 @@
    "topic": "emg",
    "past": [
     [
+     1955,
+     "Floyd and Silver show that the back muscles fall silent in full bending."
+    ],
+    [
      1981,
      "Stulen and De Luca describe the median frequency as a measure of fatigue."
+    ],
+    [
+     2000,
+     "The SENIAM project publishes European rules for surface electrodes."
     ]
    ]
   },
@@ -873,6 +941,14 @@
     [
      1987,
      "David Winter publishes reference patterns of human gait."
+    ],
+    [
+     1995,
+     "Hausdorff and colleagues find long-range order in the time between steps."
+    ],
+    [
+     2013,
+     "A motorised leg prosthesis is steered by muscle signals."
     ]
    ]
   },
@@ -910,6 +986,10 @@
     [
      1978,
      "Ekman and Friesen publish the Facial Action Coding System."
+    ],
+    [
+     2000,
+     "The Cohn-Kanade database of facial expressions appears."
     ]
    ]
   },
@@ -951,6 +1031,10 @@
     [
      1895,
      "Wilhelm Röntgen takes the first X-ray picture of a hand."
+    ],
+    [
+     1971,
+     "The first patient is scanned with computed tomography."
     ],
     [
      1987,
@@ -1002,6 +1086,10 @@
     [
      1990,
      "Kadaba and colleagues publish the marker set of clinical gait analysis."
+    ],
+    [
+     2017,
+     "OpenPose finds the joints of several people in ordinary video."
     ]
    ]
   },
@@ -1035,6 +1123,14 @@
     [
      1817,
      "James Parkinson describes the shaking palsy."
+    ],
+    [
+     2008,
+     "The renewed rating scale for Parkinson’s disease, MDS-UPDRS, is published."
+    ],
+    [
+     2016,
+     "The mPower study collects movement data with telephones."
     ]
    ]
   },
@@ -1078,6 +1174,10 @@
     [
      2000,
      "The camera capsule for the bowel is published."
+    ],
+    [
+     2018,
+     "Gharibans and colleagues record stomach waves during daily life by removing artefacts."
     ]
    ]
   },
@@ -1118,6 +1218,14 @@
     [
      1905,
      "Walter Cannon describes the sounds of the bowel."
+    ],
+    [
+     2000,
+     "The camera capsule is published."
+    ],
+    [
+     2018,
+     "A capsule that measures gases is tested in people."
     ]
    ]
   },
@@ -1153,6 +1261,10 @@
     [
      1991,
      "Jonathan Ophir introduces elastography."
+    ],
+    [
+     1995,
+     "Magnetic resonance elastography is published."
     ],
     [
      2003,
@@ -1199,6 +1311,10 @@
      "Willem Kolff builds the first artificial kidney."
     ],
     [
+     1960,
+     "Belding Scribner’s shunt makes long-term dialysis possible."
+    ],
+    [
      1990,
      "Oscillation and chaos are described in the pressure of kidney tubules."
     ]
@@ -1238,8 +1354,16 @@
    "topic": "b-nerve",
    "past": [
     [
+     1882,
+     "Mosso and Pellacani measure the pressure in the bladder."
+    ],
+    [
      1948,
      "Willard Drake describes the uroflowmeter."
+    ],
+    [
+     1997,
+     "Stimulation of the sacral nerve is approved in the United States."
     ]
    ]
   },
@@ -1372,12 +1496,20 @@
    "topic": "dna",
    "past": [
     [
+     1674,
+     "Antoni van Leeuwenhoek describes red blood cells."
+    ],
+    [
      1953,
      "Wallace Coulter patents the cell counter."
     ],
     [
      1965,
      "Mack Fulwyler builds the first cell sorter."
+    ],
+    [
+     2009,
+     "Bandura and colleagues publish mass cytometry."
     ]
    ]
   },
@@ -1449,6 +1581,10 @@
    "lab": "image",
    "topic": "ppg",
    "past": [
+    [
+     1800,
+     "William Herschel discovers infrared radiation."
+    ],
     [
      1975,
      "Michael Stern measures skin blood flow with laser Doppler."

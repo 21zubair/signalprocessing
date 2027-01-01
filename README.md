@@ -6,7 +6,7 @@ Signal processing in every field that uses it, from tides to gamma rays.
 
 ![The start page: a wrist gadget, 49 objects on two rings around it, and the chosen one above the watch](docs/home.jpg)
 
-![One field: the quantum computer in ink lines, with named parts](docs/field.jpg)
+![One field: the quantum computer with named parts](docs/field.jpg)
 
 ![A ball bearing as 3D design, with its edges](docs/design.jpg)
 
@@ -23,16 +23,22 @@ Signal processing in every field that uses it, from tides to gamma rays.
 | Start page | An original wrist gadget with a dial. All 49 objects stand around it and turn through 360 degrees; the chosen one comes apart, flies over and locks together above the watch. Press the watch to step inside | `holo/watch.js` |
 | Missions | 24 levels in six worlds, from the first wave to a neural network. Each has a briefing, a task on a live signal, a job to plan and three questions. Every level is tested: it can be solved, and it is not solved at the start | `assets/js/levels.js`, `assets/js/game.js` |
 | Accounts | Optional. One user name per account, each name only once, sign-up with email and password. Rules are kept by the database; the key in the code is a public one | `account/`, `assets/js/api.js`, database migration `signal_encyclopedia_game` |
-| Objects | 49 models to turn and take apart, in five views: Manga (ink lines, dot shading, one accent colour), Concept (coloured materials in studio light), 3D design (the same with edges), Wireframe and Hologram. Ink lines are in `holo/manga.js`, colours and materials in `holo/colours.js`. The signal runs through the scene and can be seen as a landscape | `holo/` |
-| Look | One look, the game mode of Mission Fault Diagnostics: dark turquoise, cut corners, a torch that follows the pointer | `assets/css/site.css` |
+| Objects | 49 models to turn in every direction and take apart, in four views: Concept (coloured materials in studio light), 3D design (the same with edges), Wireframe and Hologram. Brain, heart, arm and body are real anatomy. Colours and materials are in `holo/colours.js` | `holo/` |
+| Look | Nine themes, among them Stealth, GitHub bright and GitHub dark, or the setting of your system | `assets/js/theme.js`, `assets/css/site.css` |
 | Sound | A tiny tick for each object and part under the pointer; quiet music on request. All calculated in the browser | `assets/js/sound.js`, `assets/js/music.js` |
 | Hands, eyes, voice | Turn, open and change the holograms with hand signs, with your eyes or by voice; record your own signs and words. Camera and microphone open only after a click, and everything is computed on the device | `senses/` |
-| Course | 16 chapters from sampling to honest testing, each with a live lab, a worked example, a question and a Python program | `content/`, `data/course.json`, `assets/js/labs.js` |
+| Course | 24 chapters from sampling to honest testing, each with a live lab, a worked example, a Python program and a quiz. A final exam of 40 questions leads to a certificate with a number that anybody can check | `content/`, `data/course.json`, `data/quiz.json`, `assets/js/labs.js`, `assets/js/pages.js` |
+| Human body | 11 systems and 34 parts in real anatomy: signals, band, size, sensor, history, newest papers | `data/body.json`, `holo/anatomy.js` |
+| Engineering | 13 branches, 33 categories, 95 subfields: signals, question, parts, where used | `data/engineering.json` |
+| Machine learning | 163 methods in 17 groups, from the mathematics to agents, with origin, formula, use and limit | `data/learning.json` |
+| Metrics | 60 metrics in 14 groups with their traps, and the usual choice for each field | `data/metrics.json` |
+| History and parts | 280 milestones of the 49 fields; 318 parts of the models with their task and other uses | `data/history.json`, `data/parts.json` |
+| News | New papers, datasets, programs and competitions every day, bookmarks, followed topics, a bell, RSS feeds | `tools/daily.py`, `.github/workflows/daily.yml`, `data/live/`, `feeds/`, `assets/js/keep.js` |
 | Methods | 78 methods: what they do, where they fail, the Python call | `data/methods.json` |
 | Features | 29 features with formulas, calculated live | `assets/js/features.js` |
 | Your signal | Open a CSV or WAV file, filter it, look at it, export features. The file stays on your computer | `assets/js/app.js` |
-| Datasets | 28 public sources | `data/datasets.json` |
-| Code | 16 short Python programs with their output | `code/` |
+| Datasets | 86 public sources, sorted by field of study, and new ones every day | `data/datasets.json` |
+| Code | 24 short Python programs with their output | `code/` |
 
 Plain HTML, CSS and JavaScript. Nothing to build, no server, no tracking.
 
@@ -54,6 +60,10 @@ pip install numpy scipy && python -m unittest discover tests
 ```
 
 The tests check that each field finds the value that was put in, that filters, spectra and entropies agree with SciPy and NumPy, that simulated hand and eye signs are told apart, and that each Python program prints what the site shows.
+
+## Keep it fresh
+
+The robot runs every day at 22:17 UTC and saves what it finds. To follow another topic, add a line to `data/topics.json`. To run it yourself: `python tools/daily.py`. `python tools/daily.py --only links` looks for dead links in the datasets.
 
 ## Add a field
 

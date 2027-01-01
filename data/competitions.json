@@ -1,0 +1,276 @@
+{
+ "read": "2027-01-02",
+ "items": [
+  {
+   "n": "IEEE Signal Processing Cup 2027: FaceVitals",
+   "by": "IEEE Signal Processing Society",
+   "t": "Heart rate, oxygen and blood pressure from ordinary video of a face. For student teams.",
+   "u": "https://2027.ieeeicassp.org/sp-cup/",
+   "where": "Toronto, Canada",
+   "who": "Students",
+   "k": [
+    "ppg",
+    "image"
+   ],
+   "dates": [
+    [
+     "2026-10-25",
+     "registration closed"
+    ],
+    [
+     "2027-01-16",
+     "phase 2 work due"
+    ],
+    [
+     "2027-02-09",
+     "finalists announced"
+    ],
+    [
+     "2027-05-16",
+     "final at ICASSP begins"
+    ]
+   ],
+   "end": "2027-05-21"
+  },
+  {
+   "n": "CONVERGE Challenge 2027",
+   "by": "ICASSP 2027 grand challenge",
+   "t": "Predict blocked links and the best beam from pictures and radio data, for 6G.",
+   "u": "https://converge-challenge.github.io/",
+   "where": "Online, Toronto",
+   "who": "Everybody",
+   "k": [
+    "comms",
+    "radar"
+   ],
+   "dates": [
+    [
+     "2027-01-10",
+     "registration closes"
+    ],
+    [
+     "2027-01-14",
+     "results due"
+    ],
+    [
+     "2027-01-18",
+     "ranking"
+    ]
+   ],
+   "end": "2027-05-21"
+  },
+  {
+   "n": "Blizzard Challenge 2027",
+   "by": "ISCA Speech Synthesis Workshop",
+   "t": "Speech synthesis for Brazilian and European Portuguese. The organisers moved some dates, so check the page.",
+   "u": "https://nilc-nlp.github.io/ssw-2027/",
+   "where": "Maceió, Brazil",
+   "who": "Everybody",
+   "k": [
+    "speech"
+   ],
+   "dates": [
+    [
+     "2027-02-12",
+     "registration closes (was 12 January)"
+    ],
+    [
+     "2027-03-01",
+     "test data"
+    ],
+    [
+     "2027-04-12",
+     "results due"
+    ]
+   ],
+   "end": "2027-09-09"
+  },
+  {
+   "n": "DCASE Challenge 2027",
+   "by": "DCASE community",
+   "t": "Sound scenes and sound events: what happens around the microphone?",
+   "u": "https://dcase.community/",
+   "where": "Online",
+   "who": "Everybody",
+   "k": [
+    "quiet",
+    "speech",
+    "machine"
+   ],
+   "dates": [
+    [
+     "2027-04-01",
+     "data and baselines"
+    ],
+    [
+     "2027-06-01",
+     "evaluation data"
+    ],
+    [
+     "2027-06-15",
+     "results due"
+    ]
+   ],
+   "end": "2027-06-15"
+  },
+  {
+   "n": "George B. Moody PhysioNet Challenge 2027",
+   "by": "PhysioNet and Computing in Cardiology",
+   "t": "Every year an open question on signals of the heart, sleep or brain. It usually opens early in the year.",
+   "u": "https://moody-challenge.physionet.org/",
+   "where": "Auckland, New Zealand",
+   "who": "Everybody",
+   "k": [
+    "ecg",
+    "ppg",
+    "b-sleep"
+   ],
+   "dates": [
+    [
+     "2027-04-15",
+     "abstracts for the conference due"
+    ],
+    [
+     "2027-09-19",
+     "conference begins"
+    ]
+   ],
+   "end": "2027-09-22"
+  },
+  {
+   "n": "DCLDE 2027 challenges",
+   "by": "DCLDE workshop",
+   "t": "Find, classify and locate whales and dolphins in long underwater recordings.",
+   "u": "https://www.dclde.org/challenges-and-data-sets",
+   "where": "Workshop and online",
+   "who": "Everybody",
+   "k": [
+    "sonar"
+   ],
+   "dates": [
+    [
+     "2027-02-14",
+     "abstracts due"
+    ],
+    [
+     "2027-08-01",
+     "workshop begins"
+    ]
+   ],
+   "end": "2027-08-06"
+  },
+  {
+   "n": "NeuroHack 2027",
+   "by": "Czech Technical University",
+   "t": "Three challenges on open brain recordings, on site and online. No EEG experience needed.",
+   "u": "https://github.com/Folasewa/NeuroHack2027",
+   "where": "Prague, Czechia, and online",
+   "who": "Everybody",
+   "k": [
+    "eeg"
+   ],
+   "dates": [
+    [
+     "2027-03-01",
+     "March, exact days to be announced"
+    ]
+   ],
+   "end": "2027-03-31"
+  },
+  {
+   "n": "PHM Society Data Challenge 2027",
+   "by": "PHM Society",
+   "t": "Find a fault or the remaining life from real sensor data.",
+   "u": "https://phm2027.phmsociety.org/phm2027/",
+   "where": "Long Beach, California, and online",
+   "who": "Students and engineers",
+   "k": [
+    "machine",
+    "battery",
+    "wind"
+   ],
+   "dates": [
+    [
+     "2027-09-27",
+     "conference begins"
+    ]
+   ],
+   "end": "2027-09-29"
+  },
+  {
+   "n": "Interspeech 2027 challenges",
+   "by": "ISCA",
+   "t": "Several challenges on speech. The final list is promised by 8 June.",
+   "u": "https://interspeech2027.org/calls/call_for_challenges/",
+   "where": "São Paulo, Brazil",
+   "who": "Everybody",
+   "k": [
+    "speech",
+    "b-voice"
+   ],
+   "dates": [
+    [
+     "2027-06-08",
+     "final list of challenges"
+    ]
+   ],
+   "end": "2027-09-05"
+  },
+  {
+   "n": "ICASSP 2027 grand challenges",
+   "by": "IEEE Signal Processing Society",
+   "t": "Lunar radio maps, audio editing, deepfakes, EEG attention, low-rate codecs, spatial audio and more. Most are closed for entries; data and results stay useful.",
+   "u": "https://2027.ieeeicassp.org/sp-grand-challenges/",
+   "where": "Toronto, Canada",
+   "who": "Everybody",
+   "k": [
+    "speech",
+    "eeg",
+    "comms"
+   ],
+   "dates": [
+    [
+     "2027-01-28",
+     "final papers due"
+    ],
+    [
+     "2027-05-16",
+     "sessions begin"
+    ]
+   ],
+   "end": "2027-05-21"
+  }
+ ],
+ "places": [
+  {
+   "n": "Kaggle",
+   "u": "https://www.kaggle.com/competitions",
+   "t": "The largest place for data contests."
+  },
+  {
+   "n": "Codabench",
+   "u": "https://www.codabench.org/competitions/public/",
+   "t": "Research contests, many of them for conferences."
+  },
+  {
+   "n": "Grand Challenge",
+   "u": "https://grand-challenge.org/challenges/",
+   "t": "Medical images."
+  },
+  {
+   "n": "DrivenData",
+   "u": "https://www.drivendata.org/competitions/",
+   "t": "Contests for the common good."
+  },
+  {
+   "n": "Zindi",
+   "u": "https://zindi.africa/competitions",
+   "t": "Contests with data from Africa."
+  },
+  {
+   "n": "IEEE DataPort",
+   "u": "https://ieee-dataport.org/competitions",
+   "t": "Contests with open engineering data."
+  }
+ ]
+}
