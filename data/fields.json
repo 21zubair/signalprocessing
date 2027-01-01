@@ -292,7 +292,7 @@
    "acf"
   ],
   "trap": "Autocorrelation also peaks at twice and three times the period. Octave errors are the most common pitch mistake.",
-  "look": "Switch the vowel and listen: the pitch stays, the spectrogram changes. Then do the opposite.",
+  "look": "Switch the vowel: the pitch stays, the spectrogram changes. Then do the opposite.",
   "data": [
    "librispeech"
   ]
@@ -346,7 +346,7 @@
    "stft"
   ],
   "trap": "The speed of sound changes with temperature, salt and depth, from about 1,450 to 1,550 m/s. A fixed 1,500 gives errors of some per cent.",
-  "look": "Raise the sea noise until the echo cannot be seen or heard. The match still finds the floor.",
+  "look": "Raise the sea noise until the echo can no longer be seen. The match still finds the floor.",
   "data": [
    "watkins"
   ]

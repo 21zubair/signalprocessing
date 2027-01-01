@@ -3,7 +3,7 @@ import * as D from './dsp.js';
 import { plot, heat, image, num } from './plot.js';
 import { SIG, defaults } from './signals.js';
 import { FEATURES } from './features.js';
-import { play, fx } from './sound.js';
+import { fx } from './sound.js';
 /* how many samples of each signal make a good picture */
 export const SHOW = { gw: 4096, speech: 1200, music: 2000, machine: 4000, spike: 9000, eeg: 1024, bridge: 1600, comms: 480, grid: 512 };
 const { TAU, range, rng } = D;
@@ -162,8 +162,7 @@ export function fieldLab(host, f, on) {
     say.replaceChildren(el('span', {}, e.label), el('b', {}, e.value.toLocaleString('en-US', { minimumFractionDigits: e.digits, maximumFractionDigits: e.digits }) + (e.unit ? ' ' + e.unit : '')), el('span', {}, e.note || (e.truth !== undefined ? `put in: ${e.truth.toLocaleString('en-US', { maximumFractionDigits: 3 })}${e.unit ? ' ' + e.unit : ''}` : ''))); on?.(cur);
   };
   const seg = cur => el('div', { class: 'seg', role: 'group', 'aria-label': 'View' }, [['line', 'Spectrum'], ['heat', 'Over time']].map(([v, t]) => el('button', { type: 'button', 'aria-pressed': String(v === view), onclick: e => { view = v; for (const b of e.target.parentNode.children) b.setAttribute('aria-pressed', String(b === e.target)); draw(); } }, t)));
-  const hear = el('button', { type: 'button', class: 'btn', onclick: () => play(f.id, cur) }, 'Hear it');
-  host.append(controls(d.params, s, draw), el('div', { class: 'fl' }, el('div', {}, el('div', { class: 'bar' }, el('h3', {}, 'The signal'), hear), c0, ...(f.id === 'ct' ? [] : [el('div', { class: 'bar' }, el('h3', {}, 'Its frequencies'), seg()), c1])), el('div', { class: 'ans' }, ttl, d.make(s).answer.kind === 'image' ? ims : c2, say)));
+  host.append(controls(d.params, s, draw), el('div', { class: 'fl' }, el('div', {}, el('div', { class: 'bar' }, el('h3', {}, 'The signal')), c0, ...(f.id === 'ct' ? [] : [el('div', { class: 'bar' }, el('h3', {}, 'Its frequencies'), seg()), c1])), el('div', { class: 'ans' }, ttl, d.make(s).answer.kind === 'image' ? ims : c2, say)));
   host.addEventListener('change', e => { if (e.target.type === 'range') fx.found(); });
   draw();
 }

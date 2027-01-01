@@ -19,7 +19,7 @@ export const unlike = (a, b) => { let d = 0; for (let i = 0; i < 63; i += 3) d +
 export const match = (v, own, limit = .2) => { let best = null, m = limit; for (const o of own) { const d = unlike(v, o.v); if (d < m) { m = d; best = o; } } return best; };
 
 export const SIGNS = { open: 'Open hand, held', fist: 'Fist, held', two: 'Two fingers up, held', three: 'Three fingers up, held', thumb: 'Thumb up, held', left: 'Open hand waves left', right: 'Open hand waves right' };
-export const HANDS = { open: 'open', fist: 'close', two: 'hear', three: 'land', thumb: 'draw', left: 'last', right: 'next' };
+export const HANDS = { open: 'open', fist: 'close', two: 'spin', three: 'land', thumb: 'draw', left: 'last', right: 'next' };
 export const EYES = { shut: 'split', winkL: 'none', winkR: 'none', look: 'turn' };
 
 /* on: rotate(dx,dy), zoom(f), roll(a), aim(x,y)|aim(null), act(name, sign), mode(text), far(metres|null), hold(0…1) */
