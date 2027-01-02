@@ -20,7 +20,7 @@ A single answer to a tone is 5 µV high and drowns in 50 µV of other activity. 
 
 ## Where is what?
 
-The atlas shows 46 parts in their true place, with the work of each. Start with the [cortex](#atlas-brain) and press a part.
+The atlas shows 48 parts in their true place, with the work of each. Start with the [cortex](#atlas-brain) and press a part.
 
 ## At the bedside
 
