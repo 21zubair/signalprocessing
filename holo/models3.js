@@ -4,7 +4,7 @@ import { organ, has, parts, need } from './anatomy.js';
 import { models, mv } from './models.js';
 import { colours } from './colours.js';
 const { exp, sin, cos, max, PI, hypot } = Math, old = { ecg: models.ecg, eeg: models.eeg, emg: models.emg };
-const PACK = { ecg: 'heart', eeg: 'brain', emg: 'arm', body: 'body', 'ecg~': 'miniheart', 'eeg~': 'minibrain', 'emg~': 'miniarm' };
+export const PACK = { ecg: 'heart', eeg: 'brain', emg: 'arm', body: 'body', 'ecg~': 'miniheart', 'eeg~': 'minibrain', 'emg~': 'miniarm' };
 /* load what a model needs; without it the simple model is drawn */
 export const prepare = id => PACK[id] ? need(PACK[id]).catch(e => { console.warn(e.message); }) : Promise.resolve();
 export const lite = id => models[id + '~'] && has(PACK[id + '~']) ? id + '~' : id;

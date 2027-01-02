@@ -23,7 +23,11 @@ The controls in `senses/`, the 3D kit (`holo/kit.js`), the hologram material (`h
 
 ## Anatomy
 
-The shapes in `holo/anatomy/*.bin` are made from BodyParts3D, © The Database Center for Life Science, licensed under [CC Attribution-Share Alike 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en). They were read from the copy at https://github.com/Kevin-Mattheus-Moerman/BodyParts3D. Changes: fewer triangles, parts joined into groups, vessels near the heart cut, packed with `tools/anatomy/pack.py`. These files are shared under the same licence, not under the licence of the rest of this site. Paper: N. Mitsuhashi et al., BodyParts3D: 3D structure database for anatomical concepts, Nucleic Acids Research 37, 2009.
+The shapes in `holo/anatomy/*.bin` are made from BodyParts3D, © The Database Center for Life Science, licensed under [CC Attribution-Share Alike 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en). They were read from the copy at https://github.com/Kevin-Mattheus-Moerman/BodyParts3D. Changes: fewer triangles, parts joined into groups, vessels near the heart cut, packed with `tools/anatomy/pack.py` and `tools/anatomy/atlas.py`. These files are shared under the same licence, not under the licence of the rest of this site. Paper: N. Mitsuhashi et al., BodyParts3D: 3D structure database for anatomical concepts, Nucleic Acids Research 37, 2009.
+
+## Medical drawings and lessons
+
+The schematic drawings, the simulated signals and the body course were written for this site. They copy no drawing, text or video of a textbook or a teaching channel. The course recommends the lectures of [Ninja Nerd](https://www.ninjanerd.org/) with links to a search. This site has no connection with Ninja Nerd.
 
 ## News
 

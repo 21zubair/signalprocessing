@@ -1,11 +1,13 @@
 /* The encyclopedia: map of topics, articles, research library, laboratory, and the search over everything. */
+import { SCHEMES } from './schemes.js';
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 import { el, LABS } from './labs.js';
 import { TOOLS } from './labs2.js';
 import { FEATURES } from './features.js';
 import { data, star } from './pages.js';
 import * as keep from './keep.js';
 const put = (h, ...k) => h.append(...el('div', {}, ...k).childNodes), swap = (h, ...k) => h.replaceChildren(...el('div', {}, ...k).childNodes);
-const KIND = { topic: 'Article', course: 'Chapter', methods: 'Method', learn: 'Learning methods', lab: 'Tool', field: 'Field', fields: 'Fields', e: 'Engineering', eng: 'Engineering', body: 'Body', features: 'Features', datasets: 'Datasets', library: 'Research', workbench: 'Tool' }, kind = h => KIND[h.slice(1).split('-')[0]] || 'Page';
+const KIND = { topic: 'Article', course: 'Chapter', methods: 'Method', learn: 'Learning methods', lab: 'Tool', field: 'Field', fields: 'Fields', e: 'Engineering', eng: 'Engineering', body: 'Body', atlas: '3D atlas', signal: 'Body signal', scheme: 'Drawing', med: 'Body course', features: 'Features', datasets: 'Datasets', library: 'Research', workbench: 'Tool' }, kind = h => KIND[h.slice(1).split('-')[0]] || 'Page';
 const tabs = now => el('nav', { class: 'tabs2', 'aria-label': 'Topics' }, [['topics', 'Map'], ['topics-az', 'A to Z'], ['topics-paths', 'Learning paths'], ['library', 'Research library'], ['search', 'Search']].map(([h, t]) => el('a', { href: '#' + h, 'aria-current': h === now ? 'page' : null }, t)));
 /* a page that loads slowly must not appear after the visitor has gone on */
 const stay = kit => { const was = kit.here(); return () => kit.here() === was; };
@@ -16,10 +18,10 @@ const cite = r => { const u = r.doi ? 'https://doi.org/' + r.doi : r.url; return
 
 /* everything that can be found, with one title, one kind, one address and some text each */
 let all = null; const index = kit => all ||= (async () => {
-  const [A, M, L, X, B, E] = await Promise.all(['articles', 'map', 'learning', 'metrics', 'body', 'engineering'].map(data)), I = [], add = (t, k, h, x = '') => I.push({ t, k, h, x });
+  const [A, M, L, X, B, E, AT, BS, MD] = await Promise.all(['articles', 'map', 'learning', 'metrics', 'body', 'engineering', 'atlas', 'bodysignals', 'med'].map(data)), I = [], add = (t, k, h, x = '') => I.push({ t, k, h, x });
   A.forEach(a => add(a.name, 'Article', '#topic-' + a.id, a.short)); kit.course.forEach(c => add(c.title, 'Chapter', '#course-' + c.id, c.lead)); TOOLS.forEach(t => add(t[1], 'Tool', '#lab-' + t[0], t[2]));
   kit.methods.forEach(m => add(m.name, 'Method', '#methods-' + m.id, m.does)); L.forEach(g => { add(g.name, 'Learning methods', '#learn-' + g.id, g.lead); g.list.forEach(x => add(x.n, 'Learning method', '#learn-' + g.id, x.does)); });
-  kit.fields.forEach(f => add(f.name, 'Field', '#field-' + f.id, `${f.q} ${f.about}`)); B.parts.forEach(p => add(p.name, 'Body', '#body-' + p.id, p.what)); E.forEach(b => { add(b.name, 'Engineering', '#' + b.id); b.groups.forEach(g => g.list.forEach(x => add(x.n, 'Engineering', '#' + b.id, `${x.sig}. ${x.ask}`))); });
+  kit.fields.forEach(f => add(f.name, 'Field', '#field-' + f.id, `${f.q} ${f.about}`)); B.parts.forEach(p => add(p.name, 'Body', '#body-' + p.id, p.what)); AT.forEach(a => a.parts.forEach(p => add(p.n, '3D atlas', `#atlas-${a.id}-${slug(p.n)}`, `${a.name}. ${p.w} ${p.j}`))); BS.forEach(x => add(x.name, 'Body signal', '#signal-' + x.id, `${x.origin} ${x.states.map(q => q[1]).join(', ')}`)); SCHEMES.forEach(x => add(x.name, 'Drawing', '#scheme-' + x.id, `${x.lead} ${x.nodes.map(n => n.n).join(', ')}`)); MD.forEach(x => add(x.title, 'Body course', '#med-' + x.id, x.lead)); E.forEach(b => { add(b.name, 'Engineering', '#' + b.id); b.groups.forEach(g => g.list.forEach(x => add(x.n, 'Engineering', '#' + b.id, `${x.sig}. ${x.ask}`))); });
   X.groups.forEach(g => g.list.forEach(m => add(m.n, 'Metric', '#metrics', m.says))); FEATURES.forEach(g => g.list.forEach(f => add(f.name, 'Feature', '#features', f.note || ''))); kit.datasets.forEach(d => add(d.name, 'Dataset', '#datasets-' + d.field, d.what));
   M.categories.forEach(c => c.topics.forEach(t => { if (t.h && !I.some(i => i.t.toLowerCase() === t.n.toLowerCase())) add(t.n, kind(t.h), t.h, c.name); })); return I;
 })().catch(e => { all = null; throw e; });

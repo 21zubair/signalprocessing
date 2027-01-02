@@ -37,11 +37,13 @@ function draw(c) {
     g.lineWidth = 1; g.strokeStyle = line; g.fillStyle = mut; g.textBaseline = 'middle'; g.textAlign = 'right';
     for (const v of ty) { const y = Math.round(Y(v)) + 0.5; g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); g.fillText(num(v), L - 6, y); }
     g.textBaseline = 'top'; g.textAlign = 'center'; let last = -1e9;
-    for (const v of ticks(x0, x1, Math.max(2, Math.floor((R - L) / 90)))) { const s = num(v), k = g.measureText(s).width / 2, x = Math.min(R - k, Math.max(L + k, X(v))); if (x - k < last) continue; g.fillText(s, x, B + 6); last = x + k + 8; }
+    for (const v of o.nox ? [] : ticks(x0, x1, Math.max(2, Math.floor((R - L) / 90)))) { const s = num(v), k = g.measureText(s).width / 2, x = Math.min(R - k, Math.max(L + k, X(v))); if (x - k < last) continue; g.fillText(s, x, B + 6); last = x + k + 8; }
     g.textAlign = 'right'; g.fillText(o.xl || 'Time (s)', R, B + 21); g.textAlign = 'left'; g.fillText(o.yl || '', 0, 3);
   }
   g.save(); g.beginPath(); g.rect(L, T - 2, R - L, B - T + 4); g.clip();
   if (o.heat) { const q = o.heat; c._img ||= document.createElement('canvas'); const I = q.img(c._img); g.imageSmoothingEnabled = false; g.drawImage(I, X(x0), Y(y1), X(x1) - X(x0), Y(y0) - Y(y1)); }
+  if (o.grid) { g.strokeStyle = line; g.lineWidth = 0.5; g.beginPath(); for (let v = Math.ceil(x0 / o.grid[0]) * o.grid[0]; v <= x1; v += o.grid[0]) { g.moveTo(X(v), T); g.lineTo(X(v), B); } for (let v = Math.ceil(y0 / o.grid[1]) * o.grid[1]; v <= y1; v += o.grid[1]) { g.moveTo(L, Y(v)); g.lineTo(R, Y(v)); } g.stroke(); }
+  for (const v of o.lines || []) { g.strokeStyle = mut; g.globalAlpha = 0.5; g.lineWidth = 1; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(R, Y(v)); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
   S.forEach((s, j) => {
     const col = css(s.color || SER[j % 3]); g.strokeStyle = g.fillStyle = col; g.lineWidth = s.width || (o.bare ? 1.6 : 1.5); const k = s.kind || o.kind, n = s.x.length;
     if (k === 'dots') { g.globalAlpha = n > 400 ? 0.45 : 0.75; for (let i = 0; i < n; i++) { g.beginPath(); g.arc(X(s.x[i]), Y(s.y[i]), s.r || (n > 2000 ? 1.1 : 2.4), 0, 7); g.fill(); } g.globalAlpha = 1; }
@@ -54,6 +56,7 @@ function draw(c) {
       g.stroke();
     }
   });
+  for (const q of o.tags || []) { const k = g.measureText(q.t).width; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = css('--bg'); g.globalAlpha = 0.75; g.fillRect(X(q.x) + 2, Y(q.y) - 8, k + 6, 16); g.globalAlpha = 1; g.fillStyle = ink; g.fillText(q.t, X(q.x) + 5, Y(q.y)); }
   for (const m of o.marks || []) { const x = X(m.x); g.strokeStyle = ink; g.lineWidth = 1; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(x, T); g.lineTo(x, B); g.stroke(); g.setLineDash([]); if (m.label) { const k = g.measureText(m.label).width; const q = x + 5 + k > R ? x - k - 5 : x + 5, y = T + (m.row || 0) * 15; g.fillStyle = css('--bg'); g.globalAlpha = 0.85; g.fillRect(q - 2, y, k + 4, 15); g.globalAlpha = 1; g.fillStyle = ink; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(m.label, q, y + 1); } }
   g.restore();
   const names = S.filter(s => s.name); if (names.length) { g.textBaseline = 'top'; g.textAlign = 'right'; let x = R; for (const s of [...names].reverse()) { const j = S.indexOf(s); g.fillStyle = css(s.color || SER[j % 3]); g.fillText(s.name, x, 3); x -= g.measureText(s.name).width + 14; } }

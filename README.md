@@ -33,6 +33,10 @@ Signal processing in every field that uses it, from tides to gamma rays.
 | Search | One search over everything, also inside the texts. Press `/` | `assets/js/topics.js` |
 | Course | 24 chapters from sampling to honest testing, each with a live lab, a worked example, a Python program and a quiz. A final exam of 40 questions leads to a certificate with a number that anybody can check | `content/`, `data/course.json`, `data/quiz.json`, `assets/js/labs.js`, `assets/js/pages.js` |
 | Human body | 11 systems and 34 parts in real anatomy: signals, band, size, sensor, history, newest papers | `data/body.json`, `holo/anatomy.js` |
+| 3D atlas | Brain, neuron, synapse, eye, retina, ear, heart and muscle: 162 parts, each with what it is, its work, its signal and what happens when it fails. Brain, heart and outer ear are real anatomy, the others are drawn after measured sizes | `data/atlas.json`, `holo/models4.js`, `tools/anatomy/atlas.py` |
+| Signals of the body | 49 signals (ECG, EEG, EMG, fMRI, ERG, OCT, brainstem response, spirometry, glucose and more) in 181 healthy and diseased forms, all calculated live, with sensor, band, processing, artefacts, limits and history | `data/bodysignals.json`, `assets/js/bodysim.js` |
+| Schematics | 20 original drawings with 164 steps to press: action potential, synapse, path of sight, basal ganglia, heartbeat, nephron, hormones and more | `assets/js/schemes.js` |
+| Body course | 13 lessons for students of medicine and engineers, with drawings, live signals and 54 questions | `content/med/`, `data/med.json`, `assets/js/medical.js` |
 | Engineering | 13 branches, 33 categories, 95 subfields: signals, question, parts, where used | `data/engineering.json` |
 | Machine learning | 163 methods in 17 groups, from the mathematics to agents, with origin, formula, use and limit | `data/learning.json` |
 | Metrics | 60 metrics in 14 groups with their traps, and the usual choice for each field | `data/metrics.json` |
