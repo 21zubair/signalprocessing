@@ -1,0 +1,6 @@
+period of cos(0.2 pi n): 10
+period of cos(n):        0
+first  5 s: energy of decay 0.251, of sine 2.500
+first 10 s: energy of decay 0.251, of sine 5.000
+first 20 s: energy of decay 0.251, of sine 10.000
+energy 3630.62 = even 2815.81 + odd 814.81

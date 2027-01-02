@@ -1,0 +1,9 @@
+n         -3  -2  -1   0   1   2   3   4   5   6
+impulse    0   0   0   1   0   0   0   0   0   0
+step       0   0   0   1   1   1   1   1   1   1
+ramp       0   0   0   0   1   2   3   4   5   6
+running sum of the impulse is the step: True
+running sum of the step is the next ramp value: True
+sum of shifted clicks gives the signal back: True
+Euler: |exp(jw) - (cos w + j sin w)| = 0.0
+capacitor after one time constant: 1.839 V

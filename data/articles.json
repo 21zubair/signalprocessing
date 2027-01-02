@@ -1,0 +1,191 @@
+[
+ {
+  "id": "signal",
+  "name": "What is a signal?",
+  "cat": "intro",
+  "level": 1,
+  "short": "A signal is a quantity that changes along an axis, most often time, and that tells you something about its cause.",
+  "refs": [
+   "shannon48",
+   "nyquist28",
+   "oppenheim97",
+   "smith97"
+  ],
+  "related": [
+   "#topic-types",
+   "#topic-properties",
+   "#topic-processing",
+   "#course-signal"
+  ]
+ },
+ {
+  "id": "processing",
+  "name": "What is signal processing?",
+  "cat": "intro",
+  "level": 1,
+  "short": "Signal processing turns a measured signal into something useful: a cleaner signal, another view of it, a few numbers, or a decision.",
+  "refs": [
+   "cooley65",
+   "monga21",
+   "oppenheim97",
+   "smith97"
+  ],
+  "related": [
+   "#topic-filters",
+   "#topic-signal",
+   "#course-systems",
+   "#course-decision"
+  ]
+ },
+ {
+  "id": "types",
+  "name": "Types of signals",
+  "cat": "types",
+  "level": 1,
+  "short": "Signals are sorted by their axis, their repetition, their randomness, their energy and their number of channels. The class decides the method.",
+  "refs": [
+   "antoni09",
+   "welch67",
+   "oppenheim97"
+  ],
+  "related": [
+   "#topic-signal",
+   "#topic-domains",
+   "#course-timefreq",
+   "#course-random"
+  ]
+ },
+ {
+  "id": "properties",
+  "name": "Basic signal properties",
+  "cat": "intro",
+  "level": 1,
+  "short": "Amplitude, frequency and phase describe a sine fully. RMS value, power, energy and level describe the strength of any signal.",
+  "refs": [
+   "oppenheim97",
+   "kay93",
+   "smith97"
+  ],
+  "related": [
+   "#topic-elementary",
+   "#topic-domains",
+   "#features",
+   "#lab-snr"
+  ]
+ },
+ {
+  "id": "elementary",
+  "name": "Elementary signals",
+  "cat": "intro",
+  "level": 1,
+  "short": "Impulse, step, ramp, exponential and sinusoid are the test signals and the building blocks of all others.",
+  "refs": [
+   "oppenheim97",
+   "oppenheim10",
+   "bracewell00"
+  ],
+  "related": [
+   "#course-systems",
+   "#topic-properties",
+   "#topic-fourier",
+   "#topic-filters"
+  ]
+ },
+ {
+  "id": "domains",
+  "name": "Time domain and frequency domain",
+  "cat": "transforms",
+  "level": 1,
+  "short": "Two complete descriptions of the same signal: one shows when, the other shows how often.",
+  "refs": [
+   "bracewell00",
+   "oppenheim97",
+   "harris78"
+  ],
+  "related": [
+   "#topic-fourier",
+   "#topic-dft",
+   "#course-timefreq",
+   "#course-windows"
+  ]
+ },
+ {
+  "id": "sampling",
+  "name": "Sampling theorem and aliasing",
+  "cat": "sampling",
+  "level": 1,
+  "short": "A signal without frequencies above B is fixed completely by samples taken faster than 2B a second. What is faster appears as a false slow signal.",
+  "refs": [
+   "shannon49",
+   "nyquist28",
+   "whittaker15",
+   "unser00",
+   "oppenheim10"
+  ],
+  "related": [
+   "#course-sampling",
+   "#course-quantization",
+   "#course-sparse",
+   "#topic-dft"
+  ]
+ },
+ {
+  "id": "fourier",
+  "name": "Fourier series and Fourier transform",
+  "cat": "transforms",
+  "level": 1,
+  "short": "A periodic signal is a sum of sines with frequencies in whole-number ratios. A signal that does not repeat needs all frequencies.",
+  "refs": [
+   "hewitt79",
+   "bracewell00",
+   "oppenheim97"
+  ],
+  "related": [
+   "#topic-domains",
+   "#topic-dft",
+   "#course-fourier",
+   "#course-wavelets"
+  ]
+ },
+ {
+  "id": "dft",
+  "name": "Discrete Fourier transform and FFT",
+  "cat": "transforms",
+  "level": 2,
+  "short": "The DFT finds the frequencies in N samples. The FFT calculates the same result with about N log N steps instead of N².",
+  "refs": [
+   "cooley65",
+   "heideman84",
+   "frigo05",
+   "hassanieh12",
+   "harris78",
+   "oppenheim10"
+  ],
+  "related": [
+   "#topic-fourier",
+   "#course-windows",
+   "#course-psd",
+   "#methods-goertzel"
+  ]
+ },
+ {
+  "id": "filters",
+  "name": "Digital filtering fundamentals",
+  "cat": "filters",
+  "level": 1,
+  "short": "A digital filter lets some frequencies through and weakens others, by adding up weighted past inputs and, if wanted, past outputs.",
+  "refs": [
+   "butterworth30",
+   "parks72",
+   "gustafsson96",
+   "oppenheim10",
+   "smith97"
+  ],
+  "related": [
+   "#course-filters",
+   "#course-envelope",
+   "#course-adaptive",
+   "#methods-savgol"
+  ]
+ }
+]

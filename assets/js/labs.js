@@ -20,12 +20,12 @@ export function controls(list, state, run) {
   return box;
 }
 export const cv = (cls = '') => el('canvas', { class: 'plot ' + cls });
-const R = (id, name, min, max, step, value, unit, show) => ({ id, name, min, max, step, value, unit, show });
-function lab(host, title, params, nplots, draw, cls = []) {
+export const R = (id, name, min, max, step, value, unit, show) => ({ id, name, min, max, step, value, unit, show });
+export function lab(host, title, params, nplots, draw, cls = []) {
   const s = {}, c = range(nplots).length ? Array.from({ length: nplots }, (_, i) => cv(cls[i])) : [], say = el('p', { class: 'say', 'aria-live': 'polite' }), run = () => { const t = draw(s, c); if (t) say.textContent = t; };
   host.append(el('h3', {}, title), controls(params, s, run), el('div', { class: 'plots' }, c), say); run(); return { s, run };
 }
-const T = (n, fs) => range(n, i => i / fs);
+export const T = (n, fs) => range(n, i => i / fs);
 
 export const LABS = {
   average(h) {

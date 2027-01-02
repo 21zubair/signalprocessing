@@ -1,0 +1,1284 @@
+{
+ "categories": [
+  {
+   "id": "intro",
+   "name": "Introduction",
+   "lead": "What signals are, what one does with them, and the words everybody uses.",
+   "topics": [
+    {
+     "n": "What is a signal?",
+     "l": 1,
+     "h": "#topic-signal"
+    },
+    {
+     "n": "What is signal processing?",
+     "l": 1,
+     "h": "#topic-processing"
+    },
+    {
+     "n": "Basic signal properties",
+     "l": 1,
+     "h": "#topic-properties"
+    },
+    {
+     "n": "Elementary signals",
+     "l": 1,
+     "h": "#topic-elementary"
+    },
+    {
+     "n": "Systems and convolution",
+     "l": 1,
+     "h": "#course-systems"
+    },
+    {
+     "n": "Where signals are used",
+     "l": 1,
+     "h": "#fields"
+    }
+   ],
+   "settled": [
+    "Linear time-invariant systems are described completely by their impulse response.",
+    "Information can be measured in bits, and a noisy channel has a highest rate."
+   ],
+   "emerging": [
+    "Processing and learning merge: a network can hold a classical filter as its first layer."
+   ],
+   "open": [
+    "How much of a learned processing chain can be given guarantees like those of linear systems?",
+    "How should data, sensors and processing be designed together instead of one after the other?"
+   ],
+   "refs": [
+    "shannon48",
+    "monga21"
+   ]
+  },
+  {
+   "id": "maths",
+   "name": "Mathematical foundations",
+   "lead": "The tools behind every formula on this site.",
+   "topics": [
+    {
+     "n": "Complex numbers and phasors",
+     "l": 1,
+     "h": ""
+    },
+    {
+     "n": "Trigonometric identities",
+     "l": 1,
+     "h": ""
+    },
+    {
+     "n": "Calculus for signals",
+     "l": 1,
+     "h": ""
+    },
+    {
+     "n": "Differential and difference equations",
+     "l": 1,
+     "h": ""
+    },
+    {
+     "n": "Linear algebra and the SVD",
+     "l": 2,
+     "h": "#learn-math"
+    },
+    {
+     "n": "Least squares",
+     "l": 2,
+     "h": "#methods-lsq"
+    },
+    {
+     "n": "Probability and Bayes’ theorem",
+     "l": 2,
+     "h": "#learn-math"
+    },
+    {
+     "n": "Random processes",
+     "l": 2,
+     "h": "#course-random"
+    },
+    {
+     "n": "Maximum likelihood and the Cramér-Rao bound",
+     "l": 3,
+     "h": "#learn-math"
+    },
+    {
+     "n": "Convex optimisation",
+     "l": 3,
+     "h": "#learn-math"
+    },
+    {
+     "n": "Information theory",
+     "l": 3,
+     "h": "#learn-math"
+    }
+   ],
+   "settled": [
+    "The Cramér-Rao bound gives the smallest variance of any unbiased estimator.",
+    "Convex problems can be solved to the best solution with known effort."
+   ],
+   "emerging": [
+    "Random matrix theory explains covariance estimates with few samples.",
+    "Optimal transport compares spectra and distributions by the work needed to move one into the other."
+   ],
+   "open": [
+    "Why do large networks generalise although classical theory says that they should not?",
+    "Tight error bounds for non-convex problems in signal recovery."
+   ],
+   "refs": [
+    "shannon48",
+    "kay93"
+   ]
+  },
+  {
+   "id": "types",
+   "name": "Signal classification and properties",
+   "lead": "Sort a signal first, and half of the methods are already chosen.",
+   "topics": [
+    {
+     "n": "Types of signals",
+     "l": 1,
+     "h": "#topic-types"
+    },
+    {
+     "n": "Periodic and aperiodic signals",
+     "l": 1,
+     "h": "#topic-types"
+    },
+    {
+     "n": "Energy and power signals",
+     "l": 1,
+     "h": "#topic-types"
+    },
+    {
+     "n": "Even and odd signals",
+     "l": 1,
+     "h": "#topic-types"
+    },
+    {
+     "n": "Stationary and non-stationary signals",
+     "l": 2,
+     "h": "#topic-types"
+    },
+    {
+     "n": "Cyclostationary signals",
+     "l": 2,
+     "h": "#course-envelope"
+    },
+    {
+     "n": "Multichannel signals",
+     "l": 2,
+     "h": "#lab-multi"
+    },
+    {
+     "n": "Chaotic signals",
+     "l": 3,
+     "h": "#lab-entropy"
+    }
+   ],
+   "settled": [
+    "Stationary random signals are described by their correlation or, equally, by their power spectrum.",
+    "Signals of rotating machines are often cyclostationary: random, with statistics that repeat."
+   ],
+   "emerging": [
+    "Tests for stationarity that look at the time-frequency plane.",
+    "Signals on graphs, surfaces and point clouds instead of a time axis."
+   ],
+   "open": [
+    "A reliable test of stationarity for short records.",
+    "A common theory for signals that are random, periodic and transient at the same time."
+   ],
+   "refs": [
+    "antoni09",
+    "oppenheim97"
+   ]
+  },
+  {
+   "id": "sampling",
+   "name": "Sampling and quantization",
+   "lead": "From the continuous world to numbers, and what is lost on the way.",
+   "topics": [
+    {
+     "n": "Sampling theorem and aliasing",
+     "l": 1,
+     "h": "#topic-sampling"
+    },
+    {
+     "n": "Quantization",
+     "l": 1,
+     "h": "#course-quantization"
+    },
+    {
+     "n": "ADC and DAC",
+     "l": 2,
+     "h": "#course-quantization"
+    },
+    {
+     "n": "Noise shaping and sigma-delta",
+     "l": 2,
+     "h": "#methods-shaping"
+    },
+    {
+     "n": "Interpolation and decimation",
+     "l": 2,
+     "h": ""
+    },
+    {
+     "n": "Sampling rate conversion",
+     "l": 2,
+     "h": ""
+    },
+    {
+     "n": "Non-uniform sampling",
+     "l": 3,
+     "h": ""
+    },
+    {
+     "n": "Sub-Nyquist sampling",
+     "l": 3,
+     "h": "#course-sparse"
+    }
+   ],
+   "settled": [
+    "A band-limited signal is determined by samples taken faster than twice its highest frequency.",
+    "Each bit of an ideal converter adds about 6 dB."
+   ],
+   "emerging": [
+    "Sampling of signals with few degrees of freedom below the classical rate.",
+    "Event-based sampling, where a sensor reports only changes.",
+    "One-bit converters with many antennas."
+   ],
+   "open": [
+    "Sampling theorems that are practical for signals known only through examples.",
+    "Hardware for sub-Nyquist sampling that survives real noise and interference."
+   ],
+   "refs": [
+    "shannon49",
+    "nyquist28",
+    "whittaker15",
+    "unser00"
+   ]
+  },
+  {
+   "id": "filters",
+   "name": "Digital filters",
+   "lead": "Keep one part of a signal and remove another.",
+   "topics": [
+    {
+     "n": "Digital filtering fundamentals",
+     "l": 1,
+     "h": "#topic-filters"
+    },
+    {
+     "n": "FIR filters",
+     "l": 1,
+     "h": "#topic-filters"
+    },
+    {
+     "n": "IIR filters",
+     "l": 1,
+     "h": "#topic-filters"
+    },
+    {
+     "n": "Low-pass, high-pass, band-pass and band-stop",
+     "l": 1,
+     "h": "#course-filters"
+    },
+    {
+     "n": "Butterworth filters",
+     "l": 2,
+     "h": "#methods-filter"
+    },
+    {
+     "n": "Chebyshev filters",
+     "l": 2,
+     "h": ""
+    },
+    {
+     "n": "Elliptic filters",
+     "l": 2,
+     "h": ""
+    },
+    {
+     "n": "Savitzky-Golay smoothing",
+     "l": 2,
+     "h": "#methods-savgol"
+    },
+    {
+     "n": "Forward-backward filtering",
+     "l": 2,
+     "h": "#course-filters"
+    },
+    {
+     "n": "Equiripple design",
+     "l": 3,
+     "h": ""
+    },
+    {
+     "n": "Multirate filter banks",
+     "l": 3,
+     "h": ""
+    }
+   ],
+   "settled": [
+    "Linear-phase FIR filters can be designed with the smallest largest error.",
+    "Forward-backward filtering removes the delay when the whole record is known."
+   ],
+   "emerging": [
+    "Filters whose coefficients are trained together with a network."
+   ],
+   "open": [
+    "Design of filters with guaranteed behaviour in very short word lengths.",
+    "Graph and irregular-grid filters with the same strict design rules as in time."
+   ],
+   "refs": [
+    "butterworth30",
+    "parks72",
+    "savgol64",
+    "gustafsson96",
+    "oppenheim10"
+   ]
+  },
+  {
+   "id": "transforms",
+   "name": "Fourier and related transforms",
+   "lead": "The same signal, written with other building blocks.",
+   "topics": [
+    {
+     "n": "Time domain and frequency domain",
+     "l": 1,
+     "h": "#topic-domains"
+    },
+    {
+     "n": "Fourier series and Fourier transform",
+     "l": 1,
+     "h": "#topic-fourier"
+    },
+    {
+     "n": "Discrete Fourier transform and FFT",
+     "l": 1,
+     "h": "#topic-dft"
+    },
+    {
+     "n": "Leakage and windows",
+     "l": 1,
+     "h": "#course-windows"
+    },
+    {
+     "n": "Goertzel algorithm",
+     "l": 2,
+     "h": "#methods-goertzel"
+    },
+    {
+     "n": "Hilbert transform and envelope",
+     "l": 2,
+     "h": "#course-envelope"
+    },
+    {
+     "n": "Discrete cosine transform",
+     "l": 2,
+     "h": "#methods-dct"
+    },
+    {
+     "n": "Cepstrum",
+     "l": 2,
+     "h": "#methods-cepstrum"
+    },
+    {
+     "n": "Laplace transform",
+     "l": 2,
+     "h": ""
+    },
+    {
+     "n": "Z-transform",
+     "l": 2,
+     "h": ""
+    },
+    {
+     "n": "Fractional Fourier transform",
+     "l": 3,
+     "h": ""
+    },
+    {
+     "n": "Radon transform",
+     "l": 3,
+     "h": "#methods-radon"
+    }
+   ],
+   "settled": [
+    "The FFT computes the discrete Fourier transform with about N log N operations.",
+    "Windows trade the width of a line against its side lobes."
+   ],
+   "emerging": [
+    "Sparse Fourier transforms, faster than the FFT when few frequencies matter.",
+    "Learned transforms in place of a fixed one."
+   ],
+   "open": [
+    "Is there a general algorithm for the DFT that needs fewer than order N log N operations? Nobody knows.",
+    "Exact sparse transforms that are also robust to noise."
+   ],
+   "refs": [
+    "cooley65",
+    "heideman84",
+    "harris78",
+    "frigo05",
+    "hassanieh12",
+    "hewitt79"
+   ]
+  },
+  {
+   "id": "tf",
+   "name": "Time-frequency analysis",
+   "lead": "When the frequencies change while you listen.",
+   "topics": [
+    {
+     "n": "Spectrogram and STFT",
+     "l": 1,
+     "h": "#course-timefreq"
+    },
+    {
+     "n": "Wavelet transform",
+     "l": 2,
+     "h": "#course-wavelets"
+    },
+    {
+     "n": "Continuous wavelet transform",
+     "l": 2,
+     "h": "#methods-wavelet"
+    },
+    {
+     "n": "Discrete wavelet transform and packets",
+     "l": 2,
+     "h": "#course-wavelets"
+    },
+    {
+     "n": "Constant-Q transform",
+     "l": 2,
+     "h": "#methods-cqt"
+    },
+    {
+     "n": "Empirical mode decomposition",
+     "l": 2,
+     "h": "#methods-emd"
+    },
+    {
+     "n": "Hilbert-Huang transform",
+     "l": 2,
+     "h": "#methods-emd"
+    },
+    {
+     "n": "Variational mode decomposition",
+     "l": 2,
+     "h": "#methods-vmd"
+    },
+    {
+     "n": "Order tracking",
+     "l": 2,
+     "h": "#methods-order"
+    },
+    {
+     "n": "Spectral kurtosis and the kurtogram",
+     "l": 3,
+     "h": "#methods-kurtogram"
+    },
+    {
+     "n": "Synchrosqueezing",
+     "l": 3,
+     "h": "#methods-sst"
+    },
+    {
+     "n": "Wigner-Ville distribution",
+     "l": 3,
+     "h": ""
+    }
+   ],
+   "settled": [
+    "No method shows time and frequency both as sharply as one likes: the product of both widths has a lower limit.",
+    "Orthogonal wavelets give a fast transform that can be undone exactly."
+   ],
+   "emerging": [
+    "Reassignment and synchrosqueezing sharpen lines after the transform.",
+    "Mode decompositions with a clear optimisation problem behind them."
+   ],
+   "open": [
+    "A full theory of empirical mode decomposition.",
+    "Choosing the number of modes without looking at the answer.",
+    "Separating modes that cross."
+   ],
+   "refs": [
+    "mallat89",
+    "daubechies88",
+    "torrence98",
+    "huang98",
+    "dragomiretskiy14"
+   ]
+  },
+  {
+   "id": "stat",
+   "name": "Statistical signal processing",
+   "lead": "Best guesses from noisy data, and how good they are.",
+   "topics": [
+    {
+     "n": "Autocorrelation",
+     "l": 1,
+     "h": "#methods-acf"
+    },
+    {
+     "n": "Cross-correlation",
+     "l": 1,
+     "h": "#lab-corr"
+    },
+    {
+     "n": "Signal-to-noise ratio",
+     "l": 1,
+     "h": "#lab-snr"
+    },
+    {
+     "n": "Power spectral density",
+     "l": 1,
+     "h": "#course-psd"
+    },
+    {
+     "n": "Coherence",
+     "l": 2,
+     "h": "#methods-coherence"
+    },
+    {
+     "n": "Matched filter",
+     "l": 2,
+     "h": "#methods-matched"
+    },
+    {
+     "n": "AR, MA and ARMA models",
+     "l": 2,
+     "h": ""
+    },
+    {
+     "n": "Wiener filter",
+     "l": 2,
+     "h": ""
+    },
+    {
+     "n": "Kalman filter",
+     "l": 2,
+     "h": "#course-kalman"
+    },
+    {
+     "n": "Bayesian estimation",
+     "l": 2,
+     "h": "#course-random"
+    },
+    {
+     "n": "Hidden Markov models",
+     "l": 3,
+     "h": "#methods-hmm"
+    },
+    {
+     "n": "Detection theory and CFAR",
+     "l": 3,
+     "h": "#methods-cfar"
+    }
+   ],
+   "settled": [
+    "The matched filter gives the highest signal-to-noise ratio for a known shape in white noise.",
+    "The Kalman filter is the best estimator for linear models with Gaussian noise."
+   ],
+   "emerging": [
+    "Kalman filters in which a network learns the unknown part of the model.",
+    "Conformal prediction: error bars without assumptions on the distribution."
+   ],
+   "open": [
+    "Filtering with a wrong model and a known, honest error bar.",
+    "Good estimates when there are more variables than samples."
+   ],
+   "refs": [
+    "kalman60",
+    "welch67",
+    "kay93"
+   ]
+  },
+  {
+   "id": "multi",
+   "name": "Multichannel and multivariate processing",
+   "lead": "Several sensors know more than one, if their relations are used.",
+   "topics": [
+    {
+     "n": "Multichannel signals",
+     "l": 1,
+     "h": "#lab-multi"
+    },
+    {
+     "n": "Covariance and correlation",
+     "l": 1,
+     "h": "#lab-multi"
+    },
+    {
+     "n": "Arrays and beamforming",
+     "l": 2,
+     "h": "#course-arrays"
+    },
+    {
+     "n": "Sensor fusion",
+     "l": 2,
+     "h": "#methods-complementary"
+    },
+    {
+     "n": "Principal component analysis",
+     "l": 2,
+     "h": "#methods-pca"
+    },
+    {
+     "n": "Independent component analysis",
+     "l": 2,
+     "h": "#methods-ica"
+    },
+    {
+     "n": "Blind source separation",
+     "l": 2,
+     "h": "#methods-ica"
+    },
+    {
+     "n": "Common spatial patterns",
+     "l": 2,
+     "h": "#methods-csp"
+    },
+    {
+     "n": "Canonical correlation analysis",
+     "l": 2,
+     "h": ""
+    },
+    {
+     "n": "Super-resolution: MUSIC",
+     "l": 3,
+     "h": "#course-arrays"
+    },
+    {
+     "n": "Tensor decompositions",
+     "l": 3,
+     "h": ""
+    }
+   ],
+   "settled": [
+    "Independent sources can be separated without knowing the mixture, up to order and scale, if at most one is Gaussian.",
+    "Subspace methods resolve directions closer than the beam of the array."
+   ],
+   "emerging": [
+    "Learned separation of speech and music.",
+    "Riemannian geometry of covariance matrices in brain-computer interfaces."
+   ],
+   "open": [
+    "More sources than sensors in real rooms.",
+    "Fusion when sensors disagree, drift or fail."
+   ],
+   "refs": [
+    "comon94",
+    "capon69",
+    "schmidt86",
+    "hotelling36"
+   ]
+  },
+  {
+   "id": "features",
+   "name": "Feature extraction and engineering",
+   "lead": "Few numbers that hold what matters.",
+   "topics": [
+    {
+     "n": "Feature engineering",
+     "l": 1,
+     "h": "#course-features"
+    },
+    {
+     "n": "Time-domain features",
+     "l": 1,
+     "h": "#features"
+    },
+    {
+     "n": "Frequency-domain features",
+     "l": 1,
+     "h": "#features"
+    },
+    {
+     "n": "Spectral ratios",
+     "l": 2,
+     "h": "#methods-ratio"
+    },
+    {
+     "n": "Mel-frequency cepstral coefficients",
+     "l": 2,
+     "h": "#methods-mfcc"
+    },
+    {
+     "n": "Envelope features of bearings",
+     "l": 2,
+     "h": "#course-envelope"
+    },
+    {
+     "n": "Feature selection",
+     "l": 2,
+     "h": "#learn-sel"
+    },
+    {
+     "n": "Dimension reduction",
+     "l": 2,
+     "h": "#learn-unsup"
+    },
+    {
+     "n": "Scattering features",
+     "l": 3,
+     "h": "#learn-feat"
+    },
+    {
+     "n": "Learned features",
+     "l": 3,
+     "h": "#learn-deep"
+    }
+   ],
+   "settled": [
+    "Simple features with a simple classifier are a strong baseline that every new method should be compared with.",
+    "Selection must happen inside each training fold, otherwise the score is too high."
+   ],
+   "emerging": [
+    "Random convolution kernels: thousands of untrained features, then a linear classifier.",
+    "Embeddings of large pretrained models as features."
+   ],
+   "open": [
+    "Features that keep their meaning when speed, load or sensor change.",
+    "A fair, shared benchmark across kinds of signals."
+   ],
+   "refs": [
+    "randall11",
+    "guyon03"
+   ]
+  },
+  {
+   "id": "entropy",
+   "name": "Entropy and complexity",
+   "lead": "How irregular is a signal, in one number?",
+   "topics": [
+    {
+     "n": "Shannon and spectral entropy",
+     "l": 1,
+     "h": "#lab-entropy"
+    },
+    {
+     "n": "Sample entropy",
+     "l": 2,
+     "h": "#lab-entropy"
+    },
+    {
+     "n": "Permutation entropy",
+     "l": 2,
+     "h": "#methods-permen"
+    },
+    {
+     "n": "Dispersion entropy",
+     "l": 2,
+     "h": "#methods-dispen"
+    },
+    {
+     "n": "Entropy features",
+     "l": 2,
+     "h": "#learn-feat"
+    },
+    {
+     "n": "Fuzzy entropy",
+     "l": 3,
+     "h": ""
+    },
+    {
+     "n": "Multiscale entropy",
+     "l": 3,
+     "h": ""
+    },
+    {
+     "n": "Hierarchical entropy",
+     "l": 3,
+     "h": ""
+    },
+    {
+     "n": "Multivariate entropy",
+     "l": 3,
+     "h": ""
+    },
+    {
+     "n": "Lempel-Ziv complexity",
+     "l": 3,
+     "h": ""
+    }
+   ],
+   "settled": [
+    "Permutation entropy looks only at the order of values, so slow drift and scaling do not change it.",
+    "Dispersion entropy also uses the size of values and is fast to compute."
+   ],
+   "emerging": [
+    "Multivariate and hierarchical versions for several channels and frequency bands.",
+    "Entropy features beside learned features."
+   ],
+   "open": [
+    "How to choose the embedding dimension and the number of classes for a short record.",
+    "Statistical tests that tell a real change of entropy from estimation error.",
+    "Which entropies carry different information, and which repeat each other."
+   ],
+   "refs": [
+    "shannon48",
+    "bandt02",
+    "richman00",
+    "rostaghi16",
+    "costa02"
+   ]
+  },
+  {
+   "id": "nonlinear",
+   "name": "Nonlinear signal processing",
+   "lead": "Systems in which twice the cause is not twice the effect.",
+   "topics": [
+    {
+     "n": "Higher-order spectra",
+     "l": 2,
+     "h": "#learn-feat"
+    },
+    {
+     "n": "Phase space reconstruction",
+     "l": 3,
+     "h": ""
+    },
+    {
+     "n": "Lyapunov exponents",
+     "l": 3,
+     "h": ""
+    },
+    {
+     "n": "Recurrence plots",
+     "l": 3,
+     "h": ""
+    },
+    {
+     "n": "Fractal dimension",
+     "l": 3,
+     "h": ""
+    },
+    {
+     "n": "Surrogate data tests",
+     "l": 3,
+     "h": ""
+    },
+    {
+     "n": "Equation discovery",
+     "l": 3,
+     "h": "#learn-phys"
+    }
+   ],
+   "settled": [
+    "One measured variable is enough to rebuild the geometry of an attractor, under mild conditions.",
+    "Nonlinearity should be tested against surrogate data before it is claimed."
+   ],
+   "emerging": [
+    "Sparse regression finds the equations of a system in its data.",
+    "Dynamic mode decomposition and Koopman operators: linear tools for nonlinear systems."
+   ],
+   "open": [
+    "Reliable exponents and dimensions from short and noisy records.",
+    "Telling chaos from coloured noise in practice."
+   ],
+   "refs": [
+    "takens81",
+    "wolf85",
+    "marwan07"
+   ]
+  },
+  {
+   "id": "adaptive",
+   "name": "Adaptive signal processing",
+   "lead": "Filters that change while they work.",
+   "topics": [
+    {
+     "n": "LMS and NLMS",
+     "l": 2,
+     "h": "#course-adaptive"
+    },
+    {
+     "n": "Adaptive noise cancelling",
+     "l": 2,
+     "h": "#methods-adaptive"
+    },
+    {
+     "n": "Phase-locked loop",
+     "l": 2,
+     "h": "#methods-pll"
+    },
+    {
+     "n": "Recursive least squares",
+     "l": 3,
+     "h": ""
+    },
+    {
+     "n": "Echo cancellation",
+     "l": 2,
+     "h": "#field-quiet"
+    },
+    {
+     "n": "Active noise control",
+     "l": 3,
+     "h": "#field-quiet"
+    },
+    {
+     "n": "Adaptive beamforming",
+     "l": 3,
+     "h": "#course-arrays"
+    }
+   ],
+   "settled": [
+    "LMS converges for small steps; the step trades speed against remaining error.",
+    "A reference signal lets one remove noise without knowing its spectrum."
+   ],
+   "emerging": [
+    "Networks that set the step or the whole update.",
+    "Distributed adaptation in sensor networks."
+   ],
+   "open": [
+    "Fast tracking and small steady error at once.",
+    "Stability proofs for adaptive filters that contain a network."
+   ],
+   "refs": [
+    "widrow75",
+    "capon69"
+   ]
+  },
+  {
+   "id": "graph",
+   "name": "Graph signal processing",
+   "lead": "Signals that live on networks instead of a line.",
+   "topics": [
+    {
+     "n": "Graph Fourier transform",
+     "l": 3,
+     "h": "#learn-graph"
+    },
+    {
+     "n": "Graph filters",
+     "l": 3,
+     "h": "#learn-graph"
+    },
+    {
+     "n": "Graph convolution and attention",
+     "l": 3,
+     "h": "#learn-graph"
+    },
+    {
+     "n": "Spatio-temporal graph networks",
+     "l": 3,
+     "h": "#learn-graph"
+    },
+    {
+     "n": "Learning a graph from data",
+     "l": 3,
+     "h": ""
+    }
+   ],
+   "settled": [
+    "The eigenvectors of the graph Laplacian play the part of sines."
+   ],
+   "emerging": [
+    "Graph networks for sensor fields, molecules and power grids.",
+    "Learning the graph from the signals themselves."
+   ],
+   "open": [
+    "Which graph is the right one for a given set of sensors?",
+    "Transforms for directed and changing graphs that are as useful as the Fourier transform."
+   ],
+   "refs": [
+    "shuman13",
+    "ortega18"
+   ]
+  },
+  {
+   "id": "sparse",
+   "name": "Sparsity and compressed sensing",
+   "lead": "Few building blocks, few measurements.",
+   "topics": [
+    {
+     "n": "Sparse representation",
+     "l": 2,
+     "h": "#course-sparse"
+    },
+    {
+     "n": "Compressed sensing",
+     "l": 3,
+     "h": "#methods-compressed"
+    },
+    {
+     "n": "Matching pursuit",
+     "l": 3,
+     "h": ""
+    },
+    {
+     "n": "Dictionary learning",
+     "l": 3,
+     "h": ""
+    },
+    {
+     "n": "Low-rank and sparse decomposition",
+     "l": 3,
+     "h": ""
+    },
+    {
+     "n": "Deep unfolding",
+     "l": 3,
+     "h": "#learn-phys"
+    }
+   ],
+   "settled": [
+    "A sparse signal can be recovered from few random measurements by a convex problem.",
+    "Magnetic resonance scanners use the idea every day."
+   ],
+   "emerging": [
+    "Algorithms unrolled into the layers of a network.",
+    "Generative models in place of sparsity."
+   ],
+   "open": [
+    "Measurement matrices that are both provably good and easy to build.",
+    "Trust in reconstructions made by a network: what was measured, and what was invented?"
+   ],
+   "refs": [
+    "donoho06",
+    "candes08",
+    "monga21"
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "Intelligent signal processing",
+   "lead": "Learning from examples, with the knowledge of signals inside.",
+   "topics": [
+    {
+     "n": "Machine learning",
+     "l": 2,
+     "h": "#learn"
+    },
+    {
+     "n": "Neural networks",
+     "l": 2,
+     "h": "#course-nets"
+    },
+    {
+     "n": "Deep learning for signals",
+     "l": 2,
+     "h": "#course-deep"
+    },
+    {
+     "n": "Transfer and few labels",
+     "l": 3,
+     "h": "#learn-transfer"
+    },
+    {
+     "n": "Self-supervision and foundation models",
+     "l": 3,
+     "h": "#learn-ssl"
+    },
+    {
+     "n": "Physics inside the model",
+     "l": 3,
+     "h": "#learn-phys"
+    },
+    {
+     "n": "Federated learning",
+     "l": 3,
+     "h": "#learn-trust"
+    },
+    {
+     "n": "Reinforcement learning",
+     "l": 3,
+     "h": "#learn-rl"
+    },
+    {
+     "n": "Agents",
+     "l": 3,
+     "h": "#learn-agent"
+    },
+    {
+     "n": "Honest comparison",
+     "l": 2,
+     "h": "#course-honest"
+    }
+   ],
+   "settled": [
+    "With enough labelled data from the same conditions, deep networks are the best for speech and images.",
+    "Windows of one recording must not stand in both training and test set."
+   ],
+   "emerging": [
+    "Foundation models for time series, audio and biosignals.",
+    "Physics-informed networks and operators.",
+    "Agents that plan and run an analysis."
+   ],
+   "open": [
+    "Working under conditions that were never seen in training.",
+    "Knowing when the model does not know.",
+    "Results that can be repeated: many published gains come from leakage in the test."
+   ],
+   "refs": [
+    "lecun15",
+    "raissi19",
+    "monga21"
+   ]
+  },
+  {
+   "id": "uses",
+   "name": "Engineering applications",
+   "lead": "Where the methods earn their living.",
+   "topics": [
+    {
+     "n": "Rotating machinery",
+     "l": 1,
+     "h": "#field-machine"
+    },
+    {
+     "n": "Bearings and gearboxes",
+     "l": 2,
+     "h": "#course-envelope"
+    },
+    {
+     "n": "Wind turbines",
+     "l": 2,
+     "h": "#field-wind"
+    },
+    {
+     "n": "Mechanical engineering",
+     "l": 1,
+     "h": "#eng"
+    },
+    {
+     "n": "Aerospace systems",
+     "l": 2,
+     "h": "#e-aerospace"
+    },
+    {
+     "n": "Biomedical signals",
+     "l": 1,
+     "h": "#body"
+    },
+    {
+     "n": "Structural health monitoring",
+     "l": 2,
+     "h": "#field-bridge"
+    },
+    {
+     "n": "Communication systems",
+     "l": 2,
+     "h": "#field-comms"
+    },
+    {
+     "n": "Radar and sonar",
+     "l": 2,
+     "h": "#field-radar"
+    },
+    {
+     "n": "Audio",
+     "l": 1,
+     "h": "#field-speech"
+    },
+    {
+     "n": "Images",
+     "l": 1,
+     "h": "#course-images"
+    },
+    {
+     "n": "All 49 fields",
+     "l": 1,
+     "h": "#fields"
+    }
+   ],
+   "settled": [
+    "Envelope analysis finds bearing damage before it can be heard.",
+    "Most fields use the same few steps: clean, transform, measure, decide."
+   ],
+   "emerging": [
+    "Digital twins that follow one machine through its life.",
+    "Monitoring without contact: cameras, radar, sound."
+   ],
+   "open": [
+    "Estimating the remaining life of a part with an honest uncertainty.",
+    "Diagnosis that moves from the laboratory to the field, and from one machine to another.",
+    "Compound faults and faults without any example."
+   ],
+   "refs": [
+    "randall11",
+    "antoni09"
+   ]
+  }
+ ],
+ "levels": [
+  "Fundamentals",
+  "Advanced",
+  "Research"
+ ],
+ "paths": [
+  {
+   "id": "start",
+   "name": "From zero to the first spectrum",
+   "lead": "School mathematics is enough.",
+   "steps": [
+    "#topic-signal",
+    "#topic-processing",
+    "#topic-types",
+    "#topic-properties",
+    "#topic-elementary",
+    "#topic-domains",
+    "#topic-sampling",
+    "#topic-fourier",
+    "#topic-dft",
+    "#topic-filters"
+   ]
+  },
+  {
+   "id": "work",
+   "name": "For engineers: from the sensor to a decision",
+   "lead": "You have a recording and need an answer.",
+   "steps": [
+    "#course-noise",
+    "#course-windows",
+    "#course-psd",
+    "#course-filters",
+    "#course-timefreq",
+    "#course-wavelets",
+    "#course-envelope",
+    "#course-features",
+    "#course-decision",
+    "#workbench"
+   ]
+  },
+  {
+   "id": "research",
+   "name": "For research: methods, models and honest tests",
+   "lead": "For a thesis or a paper.",
+   "steps": [
+    "#course-random",
+    "#course-adaptive",
+    "#course-arrays",
+    "#course-sparse",
+    "#lab-entropy",
+    "#course-nets",
+    "#course-deep",
+    "#course-frontier",
+    "#course-honest",
+    "#library"
+   ]
+  },
+  {
+   "id": "machines",
+   "name": "Condition monitoring of machines",
+   "lead": "Bearings, gears and turbines.",
+   "steps": [
+    "#topic-domains",
+    "#topic-sampling",
+    "#course-envelope",
+    "#methods-kurtogram",
+    "#methods-order",
+    "#lab-entropy",
+    "#course-features",
+    "#field-machine",
+    "#field-wind",
+    "#datasets-machine"
+   ]
+  }
+ ]
+}

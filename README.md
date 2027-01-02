@@ -27,6 +27,10 @@ Signal processing in every field that uses it, from tides to gamma rays.
 | Look | Nine themes, among them Stealth, GitHub bright and GitHub dark, or the setting of your system | `assets/js/theme.js`, `assets/css/site.css` |
 | Sound | A tiny tick for each object and part under the pointer; quiet music on request. All calculated in the browser | `assets/js/sound.js`, `assets/js/music.js` |
 | Hands, eyes, voice | Turn, open and change the holograms with hand signs, with your eyes or by voice; record your own signs and words. Camera and microphone open only after a click, and everything is computed on the device | `senses/` |
+| Topics | A map of 158 topics in 17 areas with three levels, A to Z, learning paths, and ten full articles on one fixed plan: background, idea, mathematics, steps, live tool, Python and MATLAB, example, errors, limits, exercises, research, references | `data/map.json`, `data/articles.json`, `content/articles/`, `code/articles/`, `assets/js/topics.js` |
+| Research library | Settled, moving and open questions of each area; 49 works, DOIs compared with Crossref on every push | `data/map.json`, `data/refs.json`, `tools/refs.mjs` |
+| Laboratory | 31 live tools | `assets/js/labs.js`, `assets/js/labs2.js` |
+| Search | One search over everything, also inside the texts. Press `/` | `assets/js/topics.js` |
 | Course | 24 chapters from sampling to honest testing, each with a live lab, a worked example, a Python program and a quiz. A final exam of 40 questions leads to a certificate with a number that anybody can check | `content/`, `data/course.json`, `data/quiz.json`, `assets/js/labs.js`, `assets/js/pages.js` |
 | Human body | 11 systems and 34 parts in real anatomy: signals, band, size, sensor, history, newest papers | `data/body.json`, `holo/anatomy.js` |
 | Engineering | 13 branches, 33 categories, 95 subfields: signals, question, parts, where used | `data/engineering.json` |
@@ -64,6 +68,13 @@ The tests check that each field finds the value that was put in, that filters, s
 ## Keep it fresh
 
 The robot runs every day at 22:17 UTC and saves what it finds. To follow another topic, add a line to `data/topics.json`. To run it yourself: `python tools/daily.py`. `python tools/daily.py --only links` looks for dead links in the datasets.
+
+## Add an article
+
+1. Write `content/articles/<id>.md` with the same 13 headings as the others.
+2. Add `code/articles/topic_<id>.py` and `.m`. Both must print the same text. Save it as `code/articles/output/topic_<id>.txt`.
+3. Add a line to `data/articles.json`, new references to `data/refs.json`, and the address `#topic-<id>` to the topic in `data/map.json`.
+4. Run the tests. They check sections, links, formulas, programs and references.
 
 ## Add a field
 

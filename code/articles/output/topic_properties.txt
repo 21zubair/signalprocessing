@@ -1,0 +1,5 @@
+frequency 7 Hz, period 142.9 ms
+amplitude 1.800, phase 0.600 rad, mean 0.500
+RMS 1.2728, amplitude / sqrt(2) 1.2728
+crest factor 1.414
+level against an RMS value of 1: 2.10 dB

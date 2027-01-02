@@ -1,0 +1,4 @@
+samples 1000, largest value 2.000
+mean 0.0010, RMS 0.5784
+energy from the samples  0.335
+energy from the integral 0.333

@@ -1,0 +1,8 @@
+ 10 Hz: FIR    -0.0 dB, IIR   -0.2 dB
+ 50 Hz: FIR    -6.1 dB, IIR   -3.0 dB
+ 70 Hz: FIR   -51.8 dB, IIR   -4.6 dB
+100 Hz: FIR   -62.6 dB, IIR   -6.8 dB
+200 Hz: FIR   -72.6 dB, IIR  -11.7 dB
+delay of the FIR filter: 50 ms
+error after settling: FIR 0.0034, IIR against the input wave 0.3424
+products per sample: FIR 101, IIR 2

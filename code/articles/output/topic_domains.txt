@@ -1,0 +1,5 @@
+line at 24.0 Hz, height 2.000
+line at 50.0 Hz, height 0.500
+energy in time 2125.000, in frequency 2125.000
+height at 24 Hz after the delay 2.000
+phase turned by -2.1112 rad, rule says -2.1112 rad

@@ -1,0 +1,340 @@
+{
+ "shannon48": {
+  "a": "Shannon, C. E.",
+  "y": 1948,
+  "t": "A Mathematical Theory of Communication",
+  "v": "Bell System Technical Journal",
+  "doi": "10.1002/j.1538-7305.1948.tb01338.x"
+ },
+ "shannon49": {
+  "a": "Shannon, C. E.",
+  "y": 1949,
+  "t": "Communication in the Presence of Noise",
+  "v": "Proceedings of the IRE",
+  "doi": "10.1109/JRPROC.1949.232969"
+ },
+ "nyquist28": {
+  "a": "Nyquist, H.",
+  "y": 1928,
+  "t": "Certain Topics in Telegraph Transmission Theory",
+  "v": "Transactions of the American Institute of Electrical Engineers",
+  "doi": "10.1109/T-AIEE.1928.5055024"
+ },
+ "whittaker15": {
+  "a": "Whittaker, E. T.",
+  "y": 1915,
+  "t": "On the Functions which are represented by the Expansions of the Interpolation-Theory",
+  "v": "Proceedings of the Royal Society of Edinburgh",
+  "doi": "10.1017/S0370164600017806"
+ },
+ "unser00": {
+  "a": "Unser, M.",
+  "y": 2000,
+  "t": "Sampling-50 years after Shannon",
+  "v": "Proceedings of the IEEE",
+  "doi": "10.1109/5.843002"
+ },
+ "cooley65": {
+  "a": "Cooley, J. W.; Tukey, J. W.",
+  "y": 1965,
+  "t": "An algorithm for the machine calculation of complex Fourier series",
+  "v": "Mathematics of Computation",
+  "doi": "10.1090/S0025-5718-1965-0178586-1"
+ },
+ "heideman84": {
+  "a": "Heideman, M.; Johnson, D.; Burrus, C.",
+  "y": 1984,
+  "t": "Gauss and the history of the fast Fourier transform",
+  "v": "IEEE ASSP Magazine",
+  "doi": "10.1109/MASSP.1984.1162257"
+ },
+ "harris78": {
+  "a": "Harris, F. J.",
+  "y": 1978,
+  "t": "On the use of windows for harmonic analysis with the discrete Fourier transform",
+  "v": "Proceedings of the IEEE",
+  "doi": "10.1109/PROC.1978.10837"
+ },
+ "welch67": {
+  "a": "Welch, P.",
+  "y": 1967,
+  "t": "The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms",
+  "v": "IEEE Transactions on Audio and Electroacoustics",
+  "doi": "10.1109/TAU.1967.1161901"
+ },
+ "frigo05": {
+  "a": "Frigo, M.; Johnson, S. G.",
+  "y": 2005,
+  "t": "The Design and Implementation of FFTW3",
+  "v": "Proceedings of the IEEE",
+  "doi": "10.1109/JPROC.2004.840301"
+ },
+ "hassanieh12": {
+  "a": "Hassanieh, H.; Indyk, P.; Katabi, D.; Price, E.",
+  "y": 2012,
+  "t": "Nearly optimal sparse fourier transform",
+  "v": "ACM Symposium on Theory of Computing",
+  "doi": "10.1145/2213977.2214029"
+ },
+ "hewitt79": {
+  "a": "Hewitt, E.; Hewitt, R. E.",
+  "y": 1979,
+  "t": "The Gibbs-Wilbraham phenomenon: An episode in fourier analysis",
+  "v": "Archive for History of Exact Sciences",
+  "doi": "10.1007/BF00330404"
+ },
+ "parks72": {
+  "a": "Parks, T.; McClellan, J.",
+  "y": 1972,
+  "t": "Chebyshev Approximation for Nonrecursive Digital Filters with Linear Phase",
+  "v": "IEEE Transactions on Circuit Theory",
+  "doi": "10.1109/TCT.1972.1083419"
+ },
+ "gustafsson96": {
+  "a": "Gustafsson, F.",
+  "y": 1996,
+  "t": "Determining the initial states in forward-backward filtering",
+  "v": "IEEE Transactions on Signal Processing",
+  "doi": "10.1109/78.492552"
+ },
+ "savgol64": {
+  "a": "Savitzky, A.; Golay, M. J. E.",
+  "y": 1964,
+  "t": "Smoothing and Differentiation of Data by Simplified Least Squares Procedures",
+  "v": "Analytical Chemistry",
+  "doi": "10.1021/ac60214a047"
+ },
+ "antoni09": {
+  "a": "Antoni, J.",
+  "y": 2009,
+  "t": "Cyclostationarity by examples",
+  "v": "Mechanical Systems and Signal Processing",
+  "doi": "10.1016/j.ymssp.2008.10.010"
+ },
+ "randall11": {
+  "a": "Randall, R. B.; Antoni, J.",
+  "y": 2011,
+  "t": "Rolling element bearing diagnostics-A tutorial",
+  "v": "Mechanical Systems and Signal Processing",
+  "doi": "10.1016/j.ymssp.2010.07.017"
+ },
+ "donoho06": {
+  "a": "Donoho, D. L.",
+  "y": 2006,
+  "t": "Compressed sensing",
+  "v": "IEEE Transactions on Information Theory",
+  "doi": "10.1109/TIT.2006.871582"
+ },
+ "candes08": {
+  "a": "Candès, E. J.; Wakin, M. B.",
+  "y": 2008,
+  "t": "An Introduction To Compressive Sampling",
+  "v": "IEEE Signal Processing Magazine",
+  "doi": "10.1109/MSP.2007.914731"
+ },
+ "kalman60": {
+  "a": "Kalman, R. E.",
+  "y": 1960,
+  "t": "A New Approach to Linear Filtering and Prediction Problems",
+  "v": "Journal of Basic Engineering",
+  "doi": "10.1115/1.3662552"
+ },
+ "huang98": {
+  "a": "Huang, N. E. et al.",
+  "y": 1998,
+  "t": "The empirical mode decomposition and the Hilbert spectrum for nonlinear and non-stationary time series analysis",
+  "v": "Proceedings of the Royal Society A",
+  "doi": "10.1098/rspa.1998.0193"
+ },
+ "dragomiretskiy14": {
+  "a": "Dragomiretskiy, K.; Zosso, D.",
+  "y": 2014,
+  "t": "Variational Mode Decomposition",
+  "v": "IEEE Transactions on Signal Processing",
+  "doi": "10.1109/TSP.2013.2288675"
+ },
+ "mallat89": {
+  "a": "Mallat, S. G.",
+  "y": 1989,
+  "t": "A theory for multiresolution signal decomposition: the wavelet representation",
+  "v": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+  "doi": "10.1109/34.192463"
+ },
+ "daubechies88": {
+  "a": "Daubechies, I.",
+  "y": 1988,
+  "t": "Orthonormal bases of compactly supported wavelets",
+  "v": "Communications on Pure and Applied Mathematics",
+  "doi": "10.1002/cpa.3160410705"
+ },
+ "torrence98": {
+  "a": "Torrence, C.; Compo, G. P.",
+  "y": 1998,
+  "t": "A Practical Guide to Wavelet Analysis",
+  "v": "Bulletin of the American Meteorological Society",
+  "doi": "10.1175/1520-0477(1998)079<0061:APGTWA>2.0.CO;2"
+ },
+ "widrow75": {
+  "a": "Widrow, B. et al.",
+  "y": 1975,
+  "t": "Adaptive noise cancelling: Principles and applications",
+  "v": "Proceedings of the IEEE",
+  "doi": "10.1109/PROC.1975.10036"
+ },
+ "comon94": {
+  "a": "Comon, P.",
+  "y": 1994,
+  "t": "Independent component analysis, A new concept?",
+  "v": "Signal Processing",
+  "doi": "10.1016/0165-1684(94)90029-9"
+ },
+ "capon69": {
+  "a": "Capon, J.",
+  "y": 1969,
+  "t": "High-resolution frequency-wavenumber spectrum analysis",
+  "v": "Proceedings of the IEEE",
+  "doi": "10.1109/PROC.1969.7278"
+ },
+ "schmidt86": {
+  "a": "Schmidt, R.",
+  "y": 1986,
+  "t": "Multiple emitter location and signal parameter estimation",
+  "v": "IEEE Transactions on Antennas and Propagation",
+  "doi": "10.1109/TAP.1986.1143830"
+ },
+ "hotelling36": {
+  "a": "Hotelling, H.",
+  "y": 1936,
+  "t": "Relations Between Two Sets of Variates",
+  "v": "Biometrika",
+  "doi": "10.1093/biomet/28.3-4.321"
+ },
+ "bandt02": {
+  "a": "Bandt, C.; Pompe, B.",
+  "y": 2002,
+  "t": "Permutation Entropy: A Natural Complexity Measure for Time Series",
+  "v": "Physical Review Letters",
+  "doi": "10.1103/PhysRevLett.88.174102"
+ },
+ "richman00": {
+  "a": "Richman, J. S.; Moorman, J. R.",
+  "y": 2000,
+  "t": "Physiological time-series analysis using approximate entropy and sample entropy",
+  "v": "American Journal of Physiology-Heart and Circulatory Physiology",
+  "doi": "10.1152/ajpheart.2000.278.6.H2039"
+ },
+ "rostaghi16": {
+  "a": "Rostaghi, M.; Azami, H.",
+  "y": 2016,
+  "t": "Dispersion Entropy: A Measure for Time-Series Analysis",
+  "v": "IEEE Signal Processing Letters",
+  "doi": "10.1109/LSP.2016.2542881"
+ },
+ "costa02": {
+  "a": "Costa, M.; Goldberger, A. L.; Peng, C.-K.",
+  "y": 2002,
+  "t": "Multiscale Entropy Analysis of Complex Physiologic Time Series",
+  "v": "Physical Review Letters",
+  "doi": "10.1103/PhysRevLett.89.068102"
+ },
+ "takens81": {
+  "a": "Takens, F.",
+  "y": 1981,
+  "t": "Detecting strange attractors in turbulence",
+  "v": "Lecture Notes in Mathematics",
+  "doi": "10.1007/BFb0091924"
+ },
+ "wolf85": {
+  "a": "Wolf, A.; Swift, J. B.; Swinney, H. L.; Vastano, J. A.",
+  "y": 1985,
+  "t": "Determining Lyapunov exponents from a time series",
+  "v": "Physica D",
+  "doi": "10.1016/0167-2789(85)90011-9"
+ },
+ "marwan07": {
+  "a": "Marwan, N. et al.",
+  "y": 2007,
+  "t": "Recurrence plots for the analysis of complex systems",
+  "v": "Physics Reports",
+  "doi": "10.1016/j.physrep.2006.11.001"
+ },
+ "shuman13": {
+  "a": "Shuman, D. I. et al.",
+  "y": 2013,
+  "t": "The emerging field of signal processing on graphs",
+  "v": "IEEE Signal Processing Magazine",
+  "doi": "10.1109/MSP.2012.2235192"
+ },
+ "ortega18": {
+  "a": "Ortega, A. et al.",
+  "y": 2018,
+  "t": "Graph Signal Processing: Overview, Challenges, and Applications",
+  "v": "Proceedings of the IEEE",
+  "doi": "10.1109/JPROC.2018.2820126"
+ },
+ "lecun15": {
+  "a": "LeCun, Y.; Bengio, Y.; Hinton, G.",
+  "y": 2015,
+  "t": "Deep learning",
+  "v": "Nature",
+  "doi": "10.1038/nature14539"
+ },
+ "raissi19": {
+  "a": "Raissi, M.; Perdikaris, P.; Karniadakis, G. E.",
+  "y": 2019,
+  "t": "Physics-informed neural networks",
+  "v": "Journal of Computational Physics",
+  "doi": "10.1016/j.jcp.2018.10.045"
+ },
+ "monga21": {
+  "a": "Monga, V.; Li, Y.; Eldar, Y. C.",
+  "y": 2021,
+  "t": "Algorithm Unrolling: Interpretable, Efficient Deep Learning for Signal and Image Processing",
+  "v": "IEEE Signal Processing Magazine",
+  "doi": "10.1109/MSP.2020.3016905"
+ },
+ "guyon03": {
+  "a": "Guyon, I.; Elisseeff, A.",
+  "y": 2003,
+  "t": "An Introduction to Variable and Feature Selection",
+  "v": "Journal of Machine Learning Research",
+  "url": "https://jmlr.org/papers/v3/guyon03a.html"
+ },
+ "butterworth30": {
+  "a": "Butterworth, S.",
+  "y": 1930,
+  "t": "On the Theory of Filter Amplifiers",
+  "v": "Experimental Wireless and the Wireless Engineer"
+ },
+ "oppenheim97": {
+  "a": "Oppenheim, A. V.; Willsky, A. S.; Nawab, S. H.",
+  "y": 1997,
+  "t": "Signals and Systems, 2nd edition",
+  "v": "Prentice Hall"
+ },
+ "oppenheim10": {
+  "a": "Oppenheim, A. V.; Schafer, R. W.",
+  "y": 2010,
+  "t": "Discrete-Time Signal Processing, 3rd edition",
+  "v": "Pearson"
+ },
+ "kay93": {
+  "a": "Kay, S. M.",
+  "y": 1993,
+  "t": "Fundamentals of Statistical Signal Processing, Volume I: Estimation Theory",
+  "v": "Prentice Hall"
+ },
+ "bracewell00": {
+  "a": "Bracewell, R. N.",
+  "y": 2000,
+  "t": "The Fourier Transform and Its Applications, 3rd edition",
+  "v": "McGraw-Hill"
+ },
+ "smith97": {
+  "a": "Smith, S. W.",
+  "y": 1997,
+  "t": "The Scientist and Engineer’s Guide to Digital Signal Processing",
+  "v": "California Technical Publishing, free to read",
+  "url": "https://www.dspguide.com/"
+ }
+}

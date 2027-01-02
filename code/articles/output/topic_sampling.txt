@@ -1,0 +1,6 @@
+at 40 Hz: largest difference between 10 and 30 Hz 0.000000
+10 Hz sampled at 40 Hz is seen at 10 Hz
+30 Hz sampled at 40 Hz is seen at 10 Hz
+45 Hz sampled at 40 Hz is seen at 5 Hz
+90 Hz sampled at 40 Hz is seen at 10 Hz
+largest error with sinc 0.0001, with straight lines 0.1389

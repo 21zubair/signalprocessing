@@ -1,0 +1,9 @@
+harmonic 1: amplitude 1.2732, rule 1.2732
+harmonic 2: amplitude 0.0000, rule 0.0000
+harmonic 3: amplitude 0.4244, rule 0.4244
+harmonic 4: amplitude 0.0000, rule 0.0000
+harmonic 5: amplitude 0.2546, rule 0.2546
+up to harmonic   9: overshoot 9.12 % of the jump, at t = 0.05000
+up to harmonic  99: overshoot 8.95 % of the jump, at t = 0.00500
+up to harmonic 999: overshoot 8.95 % of the jump, at t = 0.00050
+power in the harmonics up to 999: 0.9996 of 1

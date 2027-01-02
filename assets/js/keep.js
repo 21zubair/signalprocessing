@@ -17,4 +17,7 @@ export const quiz = () => read().quiz;
 export const passed = (c, n) => { if (!((read().quiz[c] || 0) >= n)) { read().quiz[c] = n; write(); } };
 export const seen = d => { if (d === undefined) return read().seen; if (d > read().seen) { read().seen = d; write(); } };
 /* after signing out nothing of this person stays in the browser */
-export const leave = () => { clearTimeout(wait); mem = EMPTY(); write(false); };
+export const leave = () => { clearTimeout(wait); mem = EMPTY(); write(false); try { localStorage.removeItem('se-last'); } catch { /* nothing to remove */ } };
+/* the last pages, only in this browser */
+export const last = () => { try { const L = JSON.parse(localStorage.getItem('se-last')); return Array.isArray(L) ? L.filter(x => Array.isArray(x) && /^[\w-]+$/.test(x[0])) : []; } catch { return []; } };
+export const visit = (h, t) => { if (!/^(topic|course|field|body|e|learn|lab|library|methods)-[\w-]+$/.test(h)) return; try { localStorage.setItem('se-last', JSON.stringify([[h, t], ...last().filter(x => x[0] !== h)].slice(0, 12))); } catch { /* not kept */ } };
