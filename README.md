@@ -29,7 +29,7 @@ Signal processing in every field that uses it, from tides to gamma rays.
 | Hands, eyes, voice | Turn, open and change the holograms with hand signs, with your eyes or by voice; record your own signs and words. Camera and microphone open only after a click, and everything is computed on the device | `senses/` |
 | Topics | A map of 158 topics in 17 areas with three levels, A to Z, learning paths, and ten full articles on one fixed plan: background, idea, mathematics, steps, live tool, Python and MATLAB, example, errors, limits, exercises, research, references | `data/map.json`, `data/articles.json`, `content/articles/`, `code/articles/`, `assets/js/topics.js` |
 | Research library | Settled, moving and open questions of each area; 49 works, DOIs compared with Crossref on every push | `data/map.json`, `data/refs.json`, `tools/refs.mjs` |
-| Laboratory | 31 live tools | `assets/js/labs.js`, `assets/js/labs2.js` |
+| Laboratory | 32 live tools | `assets/js/labs.js`, `assets/js/labs2.js` |
 | Search | One search over everything, also inside the texts. Press `/` | `assets/js/topics.js` |
 | Course | 24 chapters from sampling to honest testing, each with a live lab, a worked example, a Python program and a quiz. A final exam of 40 questions leads to a certificate with a number that anybody can check | `content/`, `data/course.json`, `data/quiz.json`, `assets/js/labs.js`, `assets/js/pages.js` |
 | Human body | 11 systems and 34 parts in real anatomy: signals, band, size, sensor, history, newest papers | `data/body.json`, `holo/anatomy.js` |

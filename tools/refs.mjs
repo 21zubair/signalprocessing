@@ -1,6 +1,6 @@
 // Compares every DOI in data/refs.json with the Crossref register: title and year must fit. Run: node tools/refs.mjs
 import fs from 'node:fs';
-const R = JSON.parse(fs.readFileSync(new URL('../data/refs.json', import.meta.url))), plain = s => s.normalize('NFD').toLowerCase().replace(/<[^>]+>/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim().split(' ');
+const R = JSON.parse(fs.readFileSync(new URL('../data/refs.json', import.meta.url))), plain = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/<[^>]+>/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim().split(' ');
 let bad = 0, none = 0, ok = 0;
 for (const [k, r] of Object.entries(R)) {
   if (!r.doi) continue; let m = null, why = '';
